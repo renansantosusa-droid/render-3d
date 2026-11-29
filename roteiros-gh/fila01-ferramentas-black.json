@@ -1,0 +1,120 @@
+{
+ "nome": "fila01-ferramentas-black",
+ "arquivo": "dados/veecriativos/falas/fila01-ferramentas-black-bruto.MOV",
+ "perguntas": [
+  {
+   "de": 0,
+   "ate": 5.3,
+   "texto": "Quero começar a produzir foto ímãs, mas não sei por onde começar."
+  },
+  {
+   "de": 19,
+   "ate": 26.9,
+   "texto": "Quero muito começar no foto ímã, mas não tenho dinheiro pra comprar a máquina. Tem outra alternativa?"
+  },
+  {
+   "de": 37.8,
+   "ate": 44.2,
+   "texto": "Quero fazer uma renda extra nesse Natal. Foto ímã, polaroid... o que você recomenda?"
+  },
+  {
+   "de": 56.3,
+   "ate": 61.7,
+   "texto": "Não entendo nada de marketing e nem sei mexer no Instagram direito. O que você recomenda?"
+  },
+  {
+   "de": 75.8,
+   "ate": 82.7,
+   "texto": "Já faço foto ímã, mas não sei se na minha cidade tem clientes suficientes pra escalar."
+  },
+  {
+   "de": 91.5,
+   "ate": 97.5,
+   "texto": "Já faço foto ímãs, mas tô perdendo muito insumo porque não consigo acertar as medidas."
+  },
+  {
+   "de": 109.5,
+   "ate": 117.9,
+   "texto": "Quero muito essas ferramentas, mas comprar todas vai sair muito caro pra mim."
+  }
+ ],
+ "produtos": [
+  {
+   "t": 5.41,
+   "nome": "RENDA MAGNÉTICA",
+   "img": "marketing/conteudo/pagina-vendas-calendario-2027-2026-11-02/img/capa-rm.webp"
+  },
+  {
+   "t": 27.03,
+   "nome": "GABARITO DE POLAROIDS",
+   "img": "marketing/conteudo/pagina-vendas-calendario-2027-2026-11-02/img/capa-polaroid.webp"
+  },
+  {
+   "t": 44.31,
+   "nome": "CALENDÁRIO 2027",
+   "img": "saidas/prototipo-ima-ideal/img/capa-calendario.webp"
+  },
+  {
+   "t": 61.81,
+   "nome": "PROTOCOLO 24H",
+   "img": "marketing/conteudo/pagina-vendas-calendario-2027-2026-11-02/img/capa-protocolo.webp"
+  },
+  {
+   "t": 82.83,
+   "nome": "DIAGNÓSTICO MAGNÉTICO",
+   "img": "marketing/conteudo/pagina-vendas-calendario-2027-2026-11-02/img/capa-diagnostico.webp"
+  },
+  {
+   "t": 97.61,
+   "nome": "GABARITO DE FOTO ÍMÃS",
+   "img": "marketing/conteudo/bio-gabaritos-capa-2026-11-10/gabaritos-moldes-quadrado.png",
+   "montarCapa": [
+    "GABARITO",
+    "FOTO ÍMÃS"
+   ]
+  }
+ ],
+ "vozFora": [
+  {
+   "de": 0,
+   "ate": 5.45,
+   "db": 6
+  },
+  {
+   "de": 18.85,
+   "ate": 27,
+   "db": 6.7
+  },
+  {
+   "de": 37.7,
+   "ate": 44.15,
+   "db": 5.6
+  },
+  {
+   "de": 56.2,
+   "ate": 61.95,
+   "db": 5.6
+  },
+  {
+   "de": 75.7,
+   "ate": 82.95,
+   "db": 7.6
+  },
+  {
+   "de": 91.5,
+   "ate": 97.85,
+   "db": 7.2
+  },
+  {
+   "de": 109.6,
+   "ate": 118,
+   "db": 5.7
+  }
+ ],
+ "final": {
+  "onze": 122.5,
+  "preco": 125.75,
+  "black": 127.51
+ },
+ "saida": "dados/veecriativos/videos-novos"
+}
