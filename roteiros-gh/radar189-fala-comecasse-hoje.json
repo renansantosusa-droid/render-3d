@@ -1,0 +1,100 @@
+{
+ "nome": "radar189-fala-comecasse-hoje",
+ "obs": "Fala V6 se eu comecasse hoje (GPL). Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-v6-0112e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3482_0_2.6.MOV",
+   "inicio": 0,
+   "duracao": 2.6,
+   "zoom": 1.18,
+   "ancoraY": 0
+  },
+  {
+   "arquivo": "IMG_3477_3_2.65.MOV",
+   "inicio": 0,
+   "duracao": 2.65
+  },
+  {
+   "arquivo": "IMG_3261_11_4.25.MOV",
+   "inicio": 0,
+   "duracao": 4.25
+  },
+  {
+   "arquivo": "IMG_3472_0_3.5.MOV",
+   "inicio": 0,
+   "duracao": 3.5
+  },
+  {
+   "arquivo": "IMG_2197_0_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "IMG_3558_0_3.3.MOV",
+   "inicio": 0,
+   "duracao": 3.3
+  },
+  {
+   "arquivo": "IMG_2210_3.5_3.9.MOV",
+   "inicio": 0,
+   "duracao": 3.9
+  },
+  {
+   "arquivo": "IMG_3731_2.5_3.MOV",
+   "inicio": 0,
+   "duracao": 3
+  },
+  {
+   "arquivo": "IMG_4713_0.5_2.3.MOV",
+   "inicio": 0,
+   "duracao": 2.3
+  },
+  {
+   "arquivo": "IMG_5135_0_2.8.MOV",
+   "inicio": 0,
+   "duracao": 2.8
+  },
+  {
+   "arquivo": "IMG_2316_2_3.1.MOV",
+   "inicio": 0,
+   "duracao": 3.1
+  },
+  {
+   "arquivo": "IMG_7137_6_3.33.MOV",
+   "inicio": 0,
+   "duracao": 3.33
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Se eu começasse hoje,\nfaria isso",
+   "y": 0.66,
+   "de": 0,
+   "ate": 9.5
+  },
+  {
+   "texto": "1. Escolher um nicho",
+   "y": 0.66,
+   "de": 9.5,
+   "ate": 19.5
+  },
+  {
+   "texto": "2. 10 peças pra mostrar",
+   "y": 0.66,
+   "de": 19.5,
+   "ate": 28.7
+  },
+  {
+   "texto": "3. Oferecer pra quem\nte conhece",
+   "y": 0.66,
+   "de": 28.7,
+   "ate": 34.6
+  },
+  {
+   "texto": "Comenta MÉTODO 👇",
+   "y": 0.66,
+   "de": 34.6
+  }
+ ]
+}

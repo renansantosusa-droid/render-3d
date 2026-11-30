@@ -1,0 +1,106 @@
+{
+ "nome": "radar187-fala-nao-e-so-foto",
+ "obs": "Fala V4 nao e so uma foto (frase emocional). Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-v4-0112e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_2197_0_1.6.MOV",
+   "inicio": 0,
+   "duracao": 1.6
+  },
+  {
+   "arquivo": "IMG_3470_0_3.04.MOV",
+   "inicio": 0,
+   "duracao": 3.04
+  },
+  {
+   "arquivo": "IMG_2202_0_1.76.MOV",
+   "inicio": 0,
+   "duracao": 1.76
+  },
+  {
+   "arquivo": "IMG_4767_0_3.04.MOV",
+   "inicio": 0,
+   "duracao": 3.04
+  },
+  {
+   "arquivo": "IMG_3741_0_2.76.MOV",
+   "inicio": 0,
+   "duracao": 2.76
+  },
+  {
+   "arquivo": "IMG_3235_16_3.3.MOV",
+   "inicio": 0,
+   "duracao": 3.3
+  },
+  {
+   "arquivo": "TNAR6378_7_2.9.MOV",
+   "inicio": 0,
+   "duracao": 2.9
+  },
+  {
+   "arquivo": "IMG_3558_0_3.1.MOV",
+   "inicio": 0,
+   "duracao": 3.1
+  },
+  {
+   "arquivo": "IMG_3032_1_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "IMG_3036_0_2.96.MOV",
+   "inicio": 0,
+   "duracao": 2.96
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Não é só uma foto",
+   "y": 0.66,
+   "de": 0,
+   "ate": 1.6
+  },
+  {
+   "texto": "É o primeiro sorriso",
+   "y": 0.66,
+   "de": 1.6,
+   "ate": 4.64
+  },
+  {
+   "texto": "É a avó",
+   "y": 0.66,
+   "de": 4.64,
+   "ate": 6.4
+  },
+  {
+   "texto": "É o desenho torto",
+   "y": 0.66,
+   "de": 6.4,
+   "ate": 9.44
+  },
+  {
+   "texto": "É a viagem do ano",
+   "y": 0.66,
+   "de": 9.44,
+   "ate": 12.2
+  },
+  {
+   "texto": "Todo dia na geladeira",
+   "y": 0.66,
+   "de": 12.2,
+   "ate": 18.4
+  },
+  {
+   "texto": "Por isso emociona",
+   "y": 0.66,
+   "de": 18.4,
+   "ate": 24.7
+  },
+  {
+   "texto": "Comenta NATAL 👇",
+   "y": 0.66,
+   "de": 24.7
+  }
+ ]
+}

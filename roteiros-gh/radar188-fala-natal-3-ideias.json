@@ -1,0 +1,93 @@
+{
+ "nome": "radar188-fala-natal-3-ideias",
+ "obs": "Fala V5 3 ideias pra vender no Natal (GPL). Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-v5-0112e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3560_0_3.17.MOV",
+   "inicio": 0,
+   "duracao": 3.17
+  },
+  {
+   "arquivo": "IMG_3431_0_2.96.MOV",
+   "inicio": 0,
+   "duracao": 2.96
+  },
+  {
+   "arquivo": "IMG_4168_44_3.67.MOV",
+   "inicio": 0,
+   "duracao": 3.67
+  },
+  {
+   "arquivo": "FCUE1620_7_5.68.MOV",
+   "inicio": 0,
+   "duracao": 5.68
+  },
+  {
+   "arquivo": "IMG_2663_0.5_2.64.MOV",
+   "inicio": 0,
+   "duracao": 2.64
+  },
+  {
+   "arquivo": "IMG_3256_0_3.78.MOV",
+   "inicio": 0,
+   "duracao": 3.78
+  },
+  {
+   "arquivo": "IMG_2182_2.5_2.6.MOV",
+   "inicio": 0,
+   "duracao": 2.6
+  },
+  {
+   "arquivo": "IMG_3427_37_2.4.MOV",
+   "inicio": 0,
+   "duracao": 2.4
+  },
+  {
+   "arquivo": "IMG_2888_0_3.1.MOV",
+   "inicio": 0,
+   "duracao": 3.1
+  },
+  {
+   "arquivo": "DNNV9901_0_3.76.MOV",
+   "inicio": 0,
+   "duracao": 3.76
+  },
+  {
+   "arquivo": "IMG_3035_0_2.42.MOV",
+   "inicio": 0,
+   "duracao": 2.42
+  }
+ ],
+ "textos": [
+  {
+   "texto": "3 ideias pra vender\nno Natal",
+   "y": 0.66,
+   "de": 0,
+   "ate": 9.8
+  },
+  {
+   "texto": "1. Kit da família",
+   "y": 0.66,
+   "de": 9.8,
+   "ate": 18.12
+  },
+  {
+   "texto": "2. Amigo secreto",
+   "y": 0.66,
+   "de": 18.12,
+   "ate": 24.5
+  },
+  {
+   "texto": "3. Empresas com a logo",
+   "y": 0.66,
+   "de": 24.5,
+   "ate": 33.76
+  },
+  {
+   "texto": "Comenta NATAL 👇",
+   "y": 0.66,
+   "de": 33.76
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "nome": "radar185-fala-voltar-comeco",
+ "obs": "Fala V2 se eu pudesse voltar no comeco (GPL). Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-v2-0112e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3478_2_5.1.MOV",
+   "inicio": 0,
+   "duracao": 5.1
+  },
+  {
+   "arquivo": "IMG_2317_13_4.4.MOV",
+   "inicio": 0,
+   "duracao": 4.4
+  },
+  {
+   "arquivo": "IMG_3256_0_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "IMG_4767_0_3.7.MOV",
+   "inicio": 0,
+   "duracao": 3.7
+  },
+  {
+   "arquivo": "IMG_3034_1_3.5.MOV",
+   "inicio": 0,
+   "duracao": 3.5
+  },
+  {
+   "arquivo": "IMG_3427_0_3.3.MOV",
+   "inicio": 0,
+   "duracao": 3.3
+  },
+  {
+   "arquivo": "IMG_3559_2.5_2.1.MOV",
+   "inicio": 0,
+   "duracao": 2.1
+  },
+  {
+   "arquivo": "IMG_4179_1_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "IMG_4178_0.5_2.1.MOV",
+   "inicio": 0,
+   "duracao": 2.1
+  },
+  {
+   "arquivo": "IMG_7137_6_3.67.MOV",
+   "inicio": 0,
+   "duracao": 3.67
+  }
+ ],
+ "textos": [
+  {
+   "texto": "3 coisas que eu\nfaria diferente",
+   "y": 0.66,
+   "de": 0,
+   "ate": 9.5
+  },
+  {
+   "texto": "1. Perder a vergonha",
+   "y": 0.66,
+   "de": 9.5,
+   "ate": 16.4
+  },
+  {
+   "texto": "2. Cobrar o preço certo",
+   "y": 0.66,
+   "de": 16.4,
+   "ate": 23.2
+  },
+  {
+   "texto": "3. Vender antes\nde comprar",
+   "y": 0.66,
+   "de": 23.2,
+   "ate": 30.6
+  },
+  {
+   "texto": "Comenta LISTA 👇",
+   "y": 0.66,
+   "de": 30.6
+  }
+ ]
+}

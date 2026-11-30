@@ -1,0 +1,91 @@
+{
+ "nome": "radar186-fala-20-conhecidas",
+ "obs": "Fala V3 mensagem pras 20 conhecidas. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-v3-0112e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3556_0_3.3.MOV",
+   "inicio": 0,
+   "duracao": 3.3
+  },
+  {
+   "arquivo": "IMG_3042_1_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "IMG_3228_0_3.7.MOV",
+   "inicio": 0,
+   "duracao": 3.7,
+   "zoom": 1.18,
+   "ancoraY": 0
+  },
+  {
+   "arquivo": "IMG_3486_4_3.MOV",
+   "inicio": 0,
+   "duracao": 3
+  },
+  {
+   "arquivo": "IMG_3731_2.2_3.3.MOV",
+   "inicio": 0,
+   "duracao": 3.3
+  },
+  {
+   "arquivo": "IMG_2194_0_2.9.MOV",
+   "inicio": 0,
+   "duracao": 2.9
+  },
+  {
+   "arquivo": "IMG_3743_3_2.8.MOV",
+   "inicio": 0,
+   "duracao": 2.8
+  },
+  {
+   "arquivo": "IMG_2316_2_2.6.MOV",
+   "inicio": 0,
+   "duracao": 2.6
+  },
+  {
+   "arquivo": "IMG_3586_9_4.35.MOV",
+   "inicio": 0,
+   "duracao": 4.35
+  }
+ ],
+ "textos": [
+  {
+   "texto": "A mensagem que eu mandaria\npra 20 conhecidas",
+   "y": 0.66,
+   "de": 0,
+   "ate": 6.5
+  },
+  {
+   "texto": "\"Oi, amiga! Comecei a fazer\nfoto ímã personalizado\"",
+   "y": 0.66,
+   "de": 6.5,
+   "ate": 13.2
+  },
+  {
+   "texto": "\"Lembrei de você e daquela\nfoto linda da sua família\"",
+   "y": 0.66,
+   "de": 13.2,
+   "ate": 16.5
+  },
+  {
+   "texto": "\"Quer ver como fica?\"",
+   "y": 0.66,
+   "de": 16.5,
+   "ate": 19.4
+  },
+  {
+   "texto": "Uma vai amar e o próximo\npedido vem de quem viu",
+   "y": 0.66,
+   "de": 19.4,
+   "ate": 24.8
+  },
+  {
+   "texto": "Salva e comenta\nMÉTODO 👇",
+   "y": 0.66,
+   "de": 24.8
+  }
+ ]
+}

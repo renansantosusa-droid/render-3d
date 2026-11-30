@@ -1,0 +1,91 @@
+{
+ "nome": "radar184-fala-historia",
+ "obs": "Fala V1 (30/11) historia carteira assinada->foto ima. Barriga so nos 3 primeiros s (Eu estava gravida, regra 30/11). Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-v1-0112e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3250_1_3.MOV",
+   "inicio": 0,
+   "duracao": 3
+  },
+  {
+   "arquivo": "IMG_4500_0.5_3.6.MOV",
+   "inicio": 0,
+   "duracao": 3.6
+  },
+  {
+   "arquivo": "IMG_3235_0_3.4.MOV",
+   "inicio": 0,
+   "duracao": 3.4
+  },
+  {
+   "arquivo": "IMG_3426_1_2.6.MOV",
+   "inicio": 0,
+   "duracao": 2.6
+  },
+  {
+   "arquivo": "IMG_2210_3_3.7.MOV",
+   "inicio": 0,
+   "duracao": 3.7
+  },
+  {
+   "arquivo": "IMG_9550_0_4.MOV",
+   "inicio": 0,
+   "duracao": 4,
+   "zoom": 1.3,
+   "ancoraY": 0
+  },
+  {
+   "arquivo": "IMG_7808_8_1.9.MOV",
+   "inicio": 0,
+   "duracao": 1.9
+  },
+  {
+   "arquivo": "IMG_7726_0_3.4.MOV",
+   "inicio": 0,
+   "duracao": 3.4
+  },
+  {
+   "arquivo": "IMG_3560_13_3.66.MOV",
+   "inicio": 0,
+   "duracao": 3.66
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Carteira assinada,\na vida passando",
+   "y": 0.66,
+   "de": 0,
+   "ate": 6.6
+  },
+  {
+   "texto": "Meu 1º foto ímã na\nmesa da cozinha",
+   "y": 0.66,
+   "de": 6.6,
+   "ate": 12.6
+  },
+  {
+   "texto": "Alguém comprou.\nDepois veio outro.",
+   "y": 0.66,
+   "de": 12.6,
+   "ate": 16.3
+  },
+  {
+   "texto": "Hoje, no meu horário",
+   "y": 0.66,
+   "de": 16.3,
+   "ate": 22.2
+  },
+  {
+   "texto": "Começar pequeno\ne não parar",
+   "y": 0.66,
+   "de": 22.2,
+   "ate": 25.6
+  },
+  {
+   "texto": "Comenta MÉTODO 👇",
+   "y": 0.66,
+   "de": 25.6
+  }
+ ]
+}
