@@ -1,0 +1,111 @@
+{
+ "nome": "radar192-fala-detalhes-voltar",
+ "obs": "Fala V9 (30/11) detalhes que fazem a cliente voltar. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-v9-0112e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3431_0_2.4.MOV",
+   "inicio": 0,
+   "duracao": 2.4
+  },
+  {
+   "arquivo": "IMG_3235_20_3.32.MOV",
+   "inicio": 0,
+   "duracao": 3.32
+  },
+  {
+   "arquivo": "IMG_3036_0_2.96.MOV",
+   "inicio": 0,
+   "duracao": 2.96
+  },
+  {
+   "arquivo": "IMG_3034_4_2.62.MOV",
+   "inicio": 0,
+   "duracao": 2.62
+  },
+  {
+   "arquivo": "IMG_3032_1_3.45.MOV",
+   "inicio": 0,
+   "duracao": 3.45
+  },
+  {
+   "arquivo": "IMG_3035_0_3.03.MOV",
+   "inicio": 0,
+   "duracao": 3.03
+  },
+  {
+   "arquivo": "IMG_3256_0_2.82.MOV",
+   "inicio": 0,
+   "duracao": 2.82
+  },
+  {
+   "arquivo": "FCUE1620_7_3.66.MOV",
+   "inicio": 0,
+   "duracao": 3.66
+  },
+  {
+   "arquivo": "IMG_3559_2.5_1.94.MOV",
+   "inicio": 0,
+   "duracao": 1.94
+  },
+  {
+   "arquivo": "IMG_2194_0_2.2.MOV",
+   "inicio": 0,
+   "duracao": 2.2
+  },
+  {
+   "arquivo": "IMG_3478_8_2.48.MOV",
+   "inicio": 0,
+   "duracao": 2.48
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Por que ela compra\nde novo?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 5.72
+  },
+  {
+   "texto": "A caixinha bonita",
+   "y": 0.66,
+   "de": 5.72,
+   "ate": 8.68
+  },
+  {
+   "texto": "O cartão escrito à mão",
+   "y": 0.66,
+   "de": 8.68,
+   "ate": 11.3
+  },
+  {
+   "texto": "O laço e o lacre",
+   "y": 0.66,
+   "de": 11.3,
+   "ate": 14.75
+  },
+  {
+   "texto": "A mensagem no dia seguinte",
+   "y": 0.66,
+   "de": 14.75,
+   "ate": 17.78
+  },
+  {
+   "texto": "Coisas pequenas,\nque custam quase nada",
+   "y": 0.66,
+   "de": 17.78,
+   "ate": 24.26
+  },
+  {
+   "texto": "Quem sente isso volta",
+   "y": 0.66,
+   "de": 24.26,
+   "ate": 28.4
+  },
+  {
+   "texto": "Comenta LISTA 👇",
+   "y": 0.66,
+   "de": 28.4
+  }
+ ]
+}
