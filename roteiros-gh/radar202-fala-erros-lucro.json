@@ -1,0 +1,90 @@
+{
+ "nome": "radar202-fala-erros-lucro",
+ "obs": "D3-3 03/12 erros que comem o lucro. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d3-3-0312e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3477_3_3.1.MOV",
+   "inicio": 0,
+   "duracao": 3.1
+  },
+  {
+   "arquivo": "IMG_3482_0_3.4.MOV",
+   "inicio": 0,
+   "duracao": 3.4,
+   "zoom": 1.18,
+   "ancoraY": 0
+  },
+  {
+   "arquivo": "IMG_2210_3.5_5.9.MOV",
+   "inicio": 0,
+   "duracao": 5.9
+  },
+  {
+   "arquivo": "IMG_4179_1_3.8.MOV",
+   "inicio": 0,
+   "duracao": 3.8
+  },
+  {
+   "arquivo": "IMG_2666_0.5_3.5.MOV",
+   "inicio": 0,
+   "duracao": 3.5
+  },
+  {
+   "arquivo": "IMG_3032_1_3.9.MOV",
+   "inicio": 0,
+   "duracao": 3.9
+  },
+  {
+   "arquivo": "FCUE1620_7_3.6.MOV",
+   "inicio": 0,
+   "duracao": 3.6
+  },
+  {
+   "arquivo": "IMG_3559_2.5_4.1.MOV",
+   "inicio": 0,
+   "duracao": 4.1
+  },
+  {
+   "arquivo": "IMG_7137_6_2.8.MOV",
+   "inicio": 0,
+   "duracao": 2.8
+  },
+  {
+   "arquivo": "IMG_3560_13_3.43.MOV",
+   "inicio": 0,
+   "duracao": 3.43
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Erros que comem\no seu lucro",
+   "y": 0.66,
+   "de": 0,
+   "ate": 12.4
+  },
+  {
+   "texto": "1. Perda nos testes",
+   "y": 0.66,
+   "de": 12.4,
+   "ate": 19.7
+  },
+  {
+   "texto": "2. Embalagem fora\ndo preço",
+   "y": 0.66,
+   "de": 19.7,
+   "ate": 27.2
+  },
+  {
+   "texto": "3. Não cobrar o seu tempo",
+   "y": 0.66,
+   "de": 27.2,
+   "ate": 34.1
+  },
+  {
+   "texto": "Comenta SIMULADOR 👇",
+   "y": 0.66,
+   "de": 34.1
+  }
+ ]
+}

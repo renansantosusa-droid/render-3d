@@ -1,0 +1,83 @@
+{
+ "nome": "radar201-fala-perfeito-primeira",
+ "obs": "D3-2 03/12 perfeito de primeira. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d3-2-0312e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_2316_2_3.1.MOV",
+   "inicio": 0,
+   "duracao": 3.1
+  },
+  {
+   "arquivo": "IMG_3042_1_5.3.MOV",
+   "inicio": 0,
+   "duracao": 5.3
+  },
+  {
+   "arquivo": "DNNV9901_0_3.6.MOV",
+   "inicio": 0,
+   "duracao": 3.6
+  },
+  {
+   "arquivo": "IMG_2888_0_3.6.MOV",
+   "inicio": 0,
+   "duracao": 3.6
+  },
+  {
+   "arquivo": "IMG_4711_0.6_3.3.MOV",
+   "inicio": 0,
+   "duracao": 3.3
+  },
+  {
+   "arquivo": "IMG_2732_0_4.5.MOV",
+   "inicio": 0,
+   "duracao": 4.5
+  },
+  {
+   "arquivo": "IMG_3427_0_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "IMG_3235_0_2.9.MOV",
+   "inicio": 0,
+   "duracao": 2.9
+  },
+  {
+   "arquivo": "IMG_3558_0_2.68.MOV",
+   "inicio": 0,
+   "duracao": 2.68
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Perfeito de primeira",
+   "y": 0.66,
+   "de": 0,
+   "ate": 8.4
+  },
+  {
+   "texto": "1. Espera a tinta secar",
+   "y": 0.66,
+   "de": 8.4,
+   "ate": 15.6
+  },
+  {
+   "texto": "2. Corta com gabarito",
+   "y": 0.66,
+   "de": 15.6,
+   "ate": 21.6
+  },
+  {
+   "texto": "3. Confere antes\nde apertar",
+   "y": 0.66,
+   "de": 21.6,
+   "ate": 29.5
+  },
+  {
+   "texto": "Comenta GABARITO 👇",
+   "y": 0.66,
+   "de": 29.5
+  }
+ ]
+}

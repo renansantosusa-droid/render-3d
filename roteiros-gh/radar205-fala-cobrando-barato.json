@@ -1,0 +1,83 @@
+{
+ "nome": "radar205-fala-cobrando-barato",
+ "obs": "D3-6 03/12 sinais de cobrar barato. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d3-6-0312e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3559_2.5_4.MOV",
+   "inicio": 0,
+   "duracao": 4
+  },
+  {
+   "arquivo": "IMG_3042_1_3.5.MOV",
+   "inicio": 0,
+   "duracao": 3.5
+  },
+  {
+   "arquivo": "IMG_2732_0_5.3.MOV",
+   "inicio": 0,
+   "duracao": 5.3
+  },
+  {
+   "arquivo": "IMG_3486_4_2.6.MOV",
+   "inicio": 0,
+   "duracao": 2.6
+  },
+  {
+   "arquivo": "IMG_2197_0_2.7.MOV",
+   "inicio": 0,
+   "duracao": 2.7
+  },
+  {
+   "arquivo": "IMG_2202_0_2.5.MOV",
+   "inicio": 0,
+   "duracao": 2.5
+  },
+  {
+   "arquivo": "IMG_4716_0_4.1.MOV",
+   "inicio": 0,
+   "duracao": 4.1
+  },
+  {
+   "arquivo": "IMG_3262_13_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "IMG_3743_3_4.33.MOV",
+   "inicio": 0,
+   "duracao": 4.33
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Você cobra barato\ndemais?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 7.5
+  },
+  {
+   "texto": "1. Não sobra nada",
+   "y": 0.66,
+   "de": 7.5,
+   "ate": 15.4
+  },
+  {
+   "texto": "2. Ninguém reclama\ndo preço",
+   "y": 0.66,
+   "de": 15.4,
+   "ate": 20.6
+  },
+  {
+   "texto": "3. Vergonha de aumentar",
+   "y": 0.66,
+   "de": 20.6,
+   "ate": 27.9
+  },
+  {
+   "texto": "Comenta SIMULADOR 👇",
+   "y": 0.66,
+   "de": 27.9
+  }
+ ]
+}
