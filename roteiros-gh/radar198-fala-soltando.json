@@ -1,0 +1,95 @@
+{
+ "nome": "radar198-fala-soltando",
+ "obs": "D2-6 02/12 Foto ima soltando. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d2-6-0212e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3042_0_3.MOV",
+   "inicio": 0,
+   "duracao": 3
+  },
+  {
+   "arquivo": "IMG_3232_4_3.4.MOV",
+   "inicio": 0,
+   "duracao": 3.4
+  },
+  {
+   "arquivo": "IMG_5178_0_3.92.MOV",
+   "inicio": 0,
+   "duracao": 3.92
+  },
+  {
+   "arquivo": "IMG_4767_0_3.08.MOV",
+   "inicio": 0,
+   "duracao": 3.08
+  },
+  {
+   "arquivo": "IMG_3539_0_3.1.MOV",
+   "inicio": 0,
+   "duracao": 3.1
+  },
+  {
+   "arquivo": "IMG_7806_0_3.5.MOV",
+   "inicio": 0,
+   "duracao": 3.5
+  },
+  {
+   "arquivo": "IMG_7807_0_3.68.MOV",
+   "inicio": 0,
+   "duracao": 3.68,
+   "zoom": 1.35,
+   "ancoraY": 0
+  },
+  {
+   "arquivo": "IMG_3731_2.2_1.72.MOV",
+   "inicio": 0,
+   "duracao": 1.72
+  },
+  {
+   "arquivo": "IMG_2666_0.5_3.MOV",
+   "inicio": 0,
+   "duracao": 3
+  },
+  {
+   "arquivo": "IMG_3265_0_2.MOV",
+   "inicio": 0,
+   "duracao": 2
+  },
+  {
+   "arquivo": "IMG_7808_6.5_3.43.MOV",
+   "inicio": 0,
+   "duracao": 3.43
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Foto ímã soltando?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 10.32
+  },
+  {
+   "texto": "1. Foto maior\nque o molde",
+   "y": 0.66,
+   "de": 10.32,
+   "ate": 17.52
+  },
+  {
+   "texto": "2. Pouca força\nna máquina",
+   "y": 0.66,
+   "de": 17.52,
+   "ate": 23.68
+  },
+  {
+   "texto": "3. Papel grosso\ndemais",
+   "y": 0.66,
+   "de": 23.68,
+   "ate": 30.4
+  },
+  {
+   "texto": "Comenta GABARITO 👇",
+   "y": 0.66,
+   "de": 30.4
+  }
+ ]
+}

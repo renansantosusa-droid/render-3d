@@ -1,0 +1,85 @@
+{
+ "nome": "radar193-fala-medo",
+ "obs": "D2-1 02/12 Eu tambem tive medo. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d2-1-0212e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_4500_0_3.14.MOV",
+   "inicio": 0,
+   "duracao": 3.14
+  },
+  {
+   "arquivo": "IMG_3431_0_3.88.MOV",
+   "inicio": 0,
+   "duracao": 3.88
+  },
+  {
+   "arquivo": "IMG_3559_2.5_4.81.MOV",
+   "inicio": 0,
+   "duracao": 4.81
+  },
+  {
+   "arquivo": "IMG_2316_0_4.07.MOV",
+   "inicio": 0,
+   "duracao": 4.07
+  },
+  {
+   "arquivo": "IMG_3478_2_3.1.MOV",
+   "inicio": 0,
+   "duracao": 3.1
+  },
+  {
+   "arquivo": "IMG_3426_1_4.58.MOV",
+   "inicio": 0,
+   "duracao": 4.58
+  },
+  {
+   "arquivo": "IMG_3560_13_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Eu também tive\nmedo",
+   "y": 0.66,
+   "de": 0,
+   "ate": 3.14
+  },
+  {
+   "texto": "Medo de ninguém\ncomprar",
+   "y": 0.66,
+   "de": 3.14,
+   "ate": 7
+  },
+  {
+   "texto": "O medo vai embora\ndepois",
+   "y": 0.66,
+   "de": 7,
+   "ate": 16
+  },
+  {
+   "texto": "Eu comecei\ncom medo",
+   "y": 0.66,
+   "de": 16,
+   "ate": 19
+  },
+  {
+   "texto": "Esperando o medo\npassar?",
+   "y": 0.66,
+   "de": 19,
+   "ate": 23.5
+  },
+  {
+   "texto": "Começa com ele",
+   "y": 0.66,
+   "de": 23.5,
+   "ate": 24.55
+  },
+  {
+   "texto": "Comenta MÉTODO 👇",
+   "y": 0.66,
+   "de": 24.55
+  }
+ ]
+}
