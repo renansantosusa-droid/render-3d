@@ -1,0 +1,88 @@
+{
+ "nome": "radar206-fala-calendario-2027",
+ "obs": "D3-7 03/12 calendario 2027 (sem take de calendario: foto ima/embalagem). Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d3-7-0312e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3560_0_4.7.MOV",
+   "inicio": 0,
+   "duracao": 4.7
+  },
+  {
+   "arquivo": "IMG_2194_0_2.2.MOV",
+   "inicio": 0,
+   "duracao": 2.2
+  },
+  {
+   "arquivo": "IMG_3731_2.2_4.6.MOV",
+   "inicio": 0,
+   "duracao": 4.6
+  },
+  {
+   "arquivo": "IMG_2758_0_5.1.MOV",
+   "inicio": 0,
+   "duracao": 5.1
+  },
+  {
+   "arquivo": "IMG_3036_0_1.8.MOV",
+   "inicio": 0,
+   "duracao": 1.8
+  },
+  {
+   "arquivo": "IMG_3470_0_3.MOV",
+   "inicio": 0,
+   "duracao": 3
+  },
+  {
+   "arquivo": "IMG_3256_0_2.MOV",
+   "inicio": 0,
+   "duracao": 2
+  },
+  {
+   "arquivo": "IMG_3035_0_2.MOV",
+   "inicio": 0,
+   "duracao": 2
+  },
+  {
+   "arquivo": "IMG_3032_1_3.6.MOV",
+   "inicio": 0,
+   "duracao": 3.6
+  },
+  {
+   "arquivo": "IMG_3478_2_3.1.MOV",
+   "inicio": 0,
+   "duracao": 3.1
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Calendário 2027",
+   "y": 0.66,
+   "de": 0,
+   "ate": 11.5
+  },
+  {
+   "texto": "1. Dezembro é a época",
+   "y": 0.66,
+   "de": 11.5,
+   "ate": 18.4
+  },
+  {
+   "texto": "2. Com foto vira presente",
+   "y": 0.66,
+   "de": 18.4,
+   "ate": 23.4
+  },
+  {
+   "texto": "3. Empresas com a logo",
+   "y": 0.66,
+   "de": 23.4,
+   "ate": 29
+  },
+  {
+   "texto": "Comenta 2027 👇",
+   "y": 0.66,
+   "de": 29
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "nome": "radar200-fala-diploma",
+ "obs": "D3-1 03/12 diploma eternizar momentos. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d3-1-0312e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_4500_0.3_3.6.MOV",
+   "inicio": 0,
+   "duracao": 3.6
+  },
+  {
+   "arquivo": "IMG_3426_1_2.7.MOV",
+   "inicio": 0,
+   "duracao": 2.7
+  },
+  {
+   "arquivo": "IMG_3431_0_2.8.MOV",
+   "inicio": 0,
+   "duracao": 2.8
+  },
+  {
+   "arquivo": "IMG_3560_0_3.7.MOV",
+   "inicio": 0,
+   "duracao": 3.7
+  },
+  {
+   "arquivo": "IMG_3470_0_2.4.MOV",
+   "inicio": 0,
+   "duracao": 2.4
+  },
+  {
+   "arquivo": "IMG_3256_0_2.3.MOV",
+   "inicio": 0,
+   "duracao": 2.3
+  },
+  {
+   "arquivo": "IMG_3472_0_2.9.MOV",
+   "inicio": 0,
+   "duracao": 2.9
+  },
+  {
+   "arquivo": "IMG_3035_0_1.6.MOV",
+   "inicio": 0,
+   "duracao": 1.6
+  },
+  {
+   "arquivo": "IMG_3478_2_3.MOV",
+   "inicio": 0,
+   "duracao": 3
+  },
+  {
+   "arquivo": "IMG_3743_3_2.32.MOV",
+   "inicio": 0,
+   "duracao": 2.32
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Emprego de verdade?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 9.1
+  },
+  {
+   "texto": "Eu eternizo momentos",
+   "y": 0.66,
+   "de": 9.1,
+   "ate": 17.5
+  },
+  {
+   "texto": "Anos na geladeira\nde alguém",
+   "y": 0.66,
+   "de": 17.5,
+   "ate": 25
+  },
+  {
+   "texto": "Comenta MÉTODO 👇",
+   "y": 0.66,
+   "de": 25
+  }
+ ]
+}
