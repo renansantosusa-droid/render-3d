@@ -1,0 +1,98 @@
+{
+ "nome": "radar195-fala-empresas-logo",
+ "obs": "D2-3 02/12 Empresas compram com logo. Voz nova.",
+ "audio": "dados/veecriativos/audios/fala-d2-3-0212e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_2210_3_2.7.MOV",
+   "inicio": 0,
+   "duracao": 2.7
+  },
+  {
+   "arquivo": "IMG_3256_0_3.1.MOV",
+   "inicio": 0,
+   "duracao": 3.1
+  },
+  {
+   "arquivo": "IMG_3731_2.2_2.9.MOV",
+   "inicio": 0,
+   "duracao": 2.9
+  },
+  {
+   "arquivo": "IMG_7806_0_2.9.MOV",
+   "inicio": 0,
+   "duracao": 2.9
+  },
+  {
+   "arquivo": "TNAR6378_0.8_3.8.MOV",
+   "inicio": 0,
+   "duracao": 3.8
+  },
+  {
+   "arquivo": "IMG_2202_0_3.8.MOV",
+   "inicio": 0,
+   "duracao": 3.8
+  },
+  {
+   "arquivo": "IMG_3472_0_2.6.MOV",
+   "inicio": 0,
+   "duracao": 2.6
+  },
+  {
+   "arquivo": "IMG_2316_2_2.6.MOV",
+   "inicio": 0,
+   "duracao": 2.6
+  },
+  {
+   "arquivo": "IMG_3557_0_2.8.MOV",
+   "inicio": 0,
+   "duracao": 2.8
+  },
+  {
+   "arquivo": "IMG_3478_2_3.4.MOV",
+   "inicio": 0,
+   "duracao": 3.4
+  },
+  {
+   "arquivo": "IMG_3265_3_2.6.MOV",
+   "inicio": 0,
+   "duracao": 2.6
+  },
+  {
+   "arquivo": "IMG_7808_6.5_2.9.MOV",
+   "inicio": 0,
+   "duracao": 2.9
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Empresa também\ncompra",
+   "y": 0.66,
+   "de": 0,
+   "ate": 11.6
+  },
+  {
+   "texto": "1. Pizzaria e\nlanchonete",
+   "y": 0.66,
+   "de": 11.6,
+   "ate": 21.8
+  },
+  {
+   "texto": "2. Salão e\nestética",
+   "y": 0.66,
+   "de": 21.8,
+   "ate": 27.2
+  },
+  {
+   "texto": "3. Imobiliária",
+   "y": 0.66,
+   "de": 27.2,
+   "ate": 33.2
+  },
+  {
+   "texto": "Comenta LISTA 👇",
+   "y": 0.66,
+   "de": 33.2
+  }
+ ]
+}

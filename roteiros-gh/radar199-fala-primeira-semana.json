@@ -1,0 +1,85 @@
+{
+ "nome": "radar199-fala-primeira-semana",
+ "obs": "D2-7 02/12 Primeira semana. Voz nova.",
+ "audio": "dados/veecriativos/audios/fala-d2-7-0212e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3560_0_4.6.MOV",
+   "inicio": 0,
+   "duracao": 4.6
+  },
+  {
+   "arquivo": "IMG_3741_0_4.3.MOV",
+   "inicio": 0,
+   "duracao": 4.3
+  },
+  {
+   "arquivo": "IMG_3486_4_4.MOV",
+   "inicio": 0,
+   "duracao": 4
+  },
+  {
+   "arquivo": "IMG_4770_6.3_4.9.MOV",
+   "inicio": 0,
+   "duracao": 4.9,
+   "zoom": 1.5,
+   "ancoraY": 0.15
+  },
+  {
+   "arquivo": "IMG_5172_3_4.MOV",
+   "inicio": 0,
+   "duracao": 4
+  },
+  {
+   "arquivo": "IMG_3470_0_2.1.MOV",
+   "inicio": 0,
+   "duracao": 2.1
+  },
+  {
+   "arquivo": "IMG_3428_0_2.9.MOV",
+   "inicio": 0,
+   "duracao": 2.9
+  },
+  {
+   "arquivo": "IMG_3558_0_4.6.MOV",
+   "inicio": 0,
+   "duracao": 4.6
+  },
+  {
+   "arquivo": "IMG_2316_2_3.19.MOV",
+   "inicio": 0,
+   "duracao": 3.19
+  }
+ ],
+ "textos": [
+  {
+   "texto": "A minha primeira\nsemana",
+   "y": 0.66,
+   "de": 0,
+   "ate": 8.9
+  },
+  {
+   "texto": "Treinar com\nas suas fotos",
+   "y": 0.66,
+   "de": 8.9,
+   "ate": 17.8
+  },
+  {
+   "texto": "Fotografar e postar",
+   "y": 0.66,
+   "de": 17.8,
+   "ate": 23.9
+  },
+  {
+   "texto": "Oferecer pra quem\nvocê conhece",
+   "y": 0.66,
+   "de": 23.9,
+   "ate": 31.4
+  },
+  {
+   "texto": "Comenta MÉTODO 👇",
+   "y": 0.66,
+   "de": 31.4
+  }
+ ]
+}
