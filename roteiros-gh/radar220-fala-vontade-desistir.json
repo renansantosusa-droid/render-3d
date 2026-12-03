@@ -1,0 +1,80 @@
+{
+ "nome": "radar220-fala-vontade-desistir",
+ "obs": "D5-6 0512 Vontade de desistir. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d5-6-0512e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3426_1_3.45.MOV",
+   "inicio": 0,
+   "duracao": 3.45
+  },
+  {
+   "arquivo": "IMG_2210_3_3.6.MOV",
+   "inicio": 0,
+   "duracao": 3.6
+  },
+  {
+   "arquivo": "IMG_3409_0_2.74.MOV",
+   "inicio": 0,
+   "duracao": 2.74,
+   "zoom": 1.2,
+   "ancoraY": 0
+  },
+  {
+   "arquivo": "IMG_3470_0_2.52.MOV",
+   "inicio": 0,
+   "duracao": 2.52
+  },
+  {
+   "arquivo": "IMG_5135_0_2.79.MOV",
+   "inicio": 0,
+   "duracao": 2.79
+  },
+  {
+   "arquivo": "IMG_2194_0_3.05.MOV",
+   "inicio": 0,
+   "duracao": 3.05
+  },
+  {
+   "arquivo": "IMG_3559_2.5_4.43.MOV",
+   "inicio": 0,
+   "duracao": 4.43
+  },
+  {
+   "arquivo": "IMG_3262_13_2.73.MOV",
+   "inicio": 0,
+   "duracao": 2.73
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Vontade de\ndesistir?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 7.05
+  },
+  {
+   "texto": "A primeira cliente",
+   "y": 0.66,
+   "de": 7.05,
+   "ate": 12.31
+  },
+  {
+   "texto": "Você fez alguém\nsorrir",
+   "y": 0.66,
+   "de": 12.31,
+   "ate": 18.15
+  },
+  {
+   "texto": "Segura mais\num pouquinho",
+   "y": 0.66,
+   "de": 18.15,
+   "ate": 22.58
+  },
+  {
+   "texto": "Comenta MÉTODO 👇",
+   "y": 0.66,
+   "de": 22.58
+  }
+ ]
+}

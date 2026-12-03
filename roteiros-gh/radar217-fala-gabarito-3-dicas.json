@@ -1,0 +1,92 @@
+{
+ "nome": "radar217-fala-gabarito-3-dicas",
+ "obs": "D5-3 0512 Gabarito 3 dicas. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d5-3-0512e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3428_0_2.86.MOV",
+   "inicio": 0,
+   "duracao": 2.86
+  },
+  {
+   "arquivo": "IMG_3426_1_2.71.MOV",
+   "inicio": 0,
+   "duracao": 2.71
+  },
+  {
+   "arquivo": "IMG_7726_0_2.83.MOV",
+   "inicio": 0,
+   "duracao": 2.83
+  },
+  {
+   "arquivo": "IMG_3256_0_3.54.MOV",
+   "inicio": 0,
+   "duracao": 3.54
+  },
+  {
+   "arquivo": "IMG_3261_11_3.88.MOV",
+   "inicio": 0,
+   "duracao": 3.88
+  },
+  {
+   "arquivo": "IMG_3559_2.5_3.03.MOV",
+   "inicio": 0,
+   "duracao": 3.03
+  },
+  {
+   "arquivo": "DNNV9901_0_3.19.MOV",
+   "inicio": 0,
+   "duracao": 3.19
+  },
+  {
+   "arquivo": "IMG_3482_0_2.88.MOV",
+   "inicio": 0,
+   "duracao": 2.88,
+   "zoom": 1.18,
+   "ancoraY": 0
+  },
+  {
+   "arquivo": "IMG_4767_0_3.46.MOV",
+   "inicio": 0,
+   "duracao": 3.46
+  },
+  {
+   "arquivo": "IMG_3409_0_2.65.MOV",
+   "inicio": 0,
+   "duracao": 2.65,
+   "zoom": 1.2,
+   "ancoraY": 0
+  }
+ ],
+ "textos": [
+  {
+   "texto": "3 dicas pro seu\ngabarito",
+   "y": 0.66,
+   "de": 0,
+   "ate": 8.4
+  },
+  {
+   "texto": "1. Um por tamanho",
+   "y": 0.66,
+   "de": 8.4,
+   "ate": 15.82
+  },
+  {
+   "texto": "2. Folha de teste",
+   "y": 0.66,
+   "de": 15.82,
+   "ate": 22.04
+  },
+  {
+   "texto": "3. Tamanho escrito no molde",
+   "y": 0.66,
+   "de": 22.04,
+   "ate": 28.38
+  },
+  {
+   "texto": "Comenta GABARITO 👇",
+   "y": 0.66,
+   "de": 28.38
+  }
+ ]
+}

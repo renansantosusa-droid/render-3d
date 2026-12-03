@@ -1,0 +1,95 @@
+{
+ "nome": "radar216-fala-natal-o-que-postar",
+ "obs": "D5-2 0512 Natal o que postar. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d5-2-0512e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3235_20_3.12.MOV",
+   "inicio": 0,
+   "duracao": 3.12
+  },
+  {
+   "arquivo": "IMG_3470_0_3.04.MOV",
+   "inicio": 0,
+   "duracao": 3.04
+  },
+  {
+   "arquivo": "IMG_3478_2_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "IMG_3036_0_2.97.MOV",
+   "inicio": 0,
+   "duracao": 2.97
+  },
+  {
+   "arquivo": "IMG_2197_0_3.24.MOV",
+   "inicio": 0,
+   "duracao": 3.24
+  },
+  {
+   "arquivo": "IMG_3038_0_3.11.MOV",
+   "inicio": 0,
+   "duracao": 3.11,
+   "zoom": 1.2,
+   "ancoraY": 0
+  },
+  {
+   "arquivo": "IMG_2210_3_2.21.MOV",
+   "inicio": 0,
+   "duracao": 2.21
+  },
+  {
+   "arquivo": "IMG_4168_44_3.01.MOV",
+   "inicio": 0,
+   "duracao": 3.01
+  },
+  {
+   "arquivo": "IMG_3034_0_3.51.MOV",
+   "inicio": 0,
+   "duracao": 3.51
+  },
+  {
+   "arquivo": "IMG_2316_0_3.67.MOV",
+   "inicio": 0,
+   "duracao": 3.67
+  },
+  {
+   "arquivo": "IMG_3265_3_2.46.MOV",
+   "inicio": 0,
+   "duracao": 2.46
+  }
+ ],
+ "textos": [
+  {
+   "texto": "O que postar\nde Natal",
+   "y": 0.66,
+   "de": 0,
+   "ate": 9.36
+  },
+  {
+   "texto": "1. Foto ímã embalado",
+   "y": 0.66,
+   "de": 9.36,
+   "ate": 18.68
+  },
+  {
+   "texto": "2. Prazo da encomenda",
+   "y": 0.66,
+   "de": 18.68,
+   "ate": 23.9
+  },
+  {
+   "texto": "3. A reação de quem recebeu",
+   "y": 0.66,
+   "de": 23.9,
+   "ate": 31.08
+  },
+  {
+   "texto": "Comenta NATAL 👇",
+   "y": 0.66,
+   "de": 31.08
+  }
+ ]
+}
