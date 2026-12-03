@@ -1,0 +1,95 @@
+{
+ "nome": "radar213-fala-saindo-torto",
+ "obs": "D4-7 0412 Saindo torto. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d4-7-0412e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_7806_0_3.29.MOV",
+   "inicio": 0,
+   "duracao": 3.29
+  },
+  {
+   "arquivo": "IMG_4179_1_3.28.MOV",
+   "inicio": 0,
+   "duracao": 3.28
+  },
+  {
+   "arquivo": "IMG_3470_0_3.09.MOV",
+   "inicio": 0,
+   "duracao": 3.09
+  },
+  {
+   "arquivo": "IMG_3431_0_3.08.MOV",
+   "inicio": 0,
+   "duracao": 3.08
+  },
+  {
+   "arquivo": "IMG_2194_0_2.99.MOV",
+   "inicio": 0,
+   "duracao": 2.99
+  },
+  {
+   "arquivo": "IMG_3038_0_3.17.MOV",
+   "inicio": 0,
+   "duracao": 3.17,
+   "zoom": 1.2,
+   "ancoraY": 0
+  },
+  {
+   "arquivo": "IMG_2182_2.5_2.62.MOV",
+   "inicio": 0,
+   "duracao": 2.62
+  },
+  {
+   "arquivo": "IMG_3042_0_2.86.MOV",
+   "inicio": 0,
+   "duracao": 2.86
+  },
+  {
+   "arquivo": "IMG_3560_13_3.23.MOV",
+   "inicio": 0,
+   "duracao": 3.23
+  },
+  {
+   "arquivo": "IMG_5172_3_3.77.MOV",
+   "inicio": 0,
+   "duracao": 3.77
+  },
+  {
+   "arquivo": "IMG_3731_2.5_2.92.MOV",
+   "inicio": 0,
+   "duracao": 2.92
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Foto ímã saindo\ntorto?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 9.66
+  },
+  {
+   "texto": "1. Sem conferir o centro",
+   "y": 0.66,
+   "de": 9.66,
+   "ate": 18.9
+  },
+  {
+   "texto": "2. Mexer depois de encaixar",
+   "y": 0.66,
+   "de": 18.9,
+   "ate": 24.38
+  },
+  {
+   "texto": "3. Molde de outro tamanho",
+   "y": 0.66,
+   "de": 24.38,
+   "ate": 31.38
+  },
+  {
+   "texto": "Comenta GABARITO 👇",
+   "y": 0.66,
+   "de": 31.38
+  }
+ ]
+}

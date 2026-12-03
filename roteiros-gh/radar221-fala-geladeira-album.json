@@ -1,0 +1,74 @@
+{
+ "nome": "radar221-fala-geladeira-album",
+ "obs": "D5-7 0512 Geladeira album. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d5-7-0512e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_2316_0_3.18.MOV",
+   "inicio": 0,
+   "duracao": 3.18
+  },
+  {
+   "arquivo": "IMG_9550_0_3.3.MOV",
+   "inicio": 0,
+   "duracao": 3.3,
+   "zoom": 1.3,
+   "ancoraY": 0
+  },
+  {
+   "arquivo": "IMG_3034_1_3.23.MOV",
+   "inicio": 0,
+   "duracao": 3.23
+  },
+  {
+   "arquivo": "IMG_7726_0_3.47.MOV",
+   "inicio": 0,
+   "duracao": 3.47
+  },
+  {
+   "arquivo": "IMG_3256_0_3.79.MOV",
+   "inicio": 0,
+   "duracao": 3.79
+  },
+  {
+   "arquivo": "IMG_4716_0_3.84.MOV",
+   "inicio": 0,
+   "duracao": 3.84
+  },
+  {
+   "arquivo": "IMG_2888_0_3.65.MOV",
+   "inicio": 0,
+   "duracao": 3.65
+  },
+  {
+   "arquivo": "IMG_2184_2.2_2.47.MOV",
+   "inicio": 0,
+   "duracao": 2.47
+  }
+ ],
+ "textos": [
+  {
+   "texto": "A geladeira é um\nálbum de família",
+   "y": 0.66,
+   "de": 0,
+   "ate": 3.18
+  },
+  {
+   "texto": "Cada foto ímã\nconta uma história",
+   "y": 0.66,
+   "de": 3.18,
+   "ate": 13.18
+  },
+  {
+   "texto": "Um presente que\nfica anos",
+   "y": 0.66,
+   "de": 13.18,
+   "ate": 24.46
+  },
+  {
+   "texto": "Comenta NATAL 👇",
+   "y": 0.66,
+   "de": 24.46
+  }
+ ]
+}
