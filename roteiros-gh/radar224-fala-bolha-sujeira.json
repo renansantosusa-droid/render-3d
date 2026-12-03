@@ -1,0 +1,97 @@
+{
+ "nome": "radar224-fala-bolha-sujeira",
+ "obs": "D6-2 0612 Bolha ou sujeira. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d6-2-0612e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3470_0_3.04.MOV",
+   "inicio": 0,
+   "duracao": 3.04
+  },
+  {
+   "arquivo": "IMG_3256_0_3.75.MOV",
+   "inicio": 0,
+   "duracao": 3.75
+  },
+  {
+   "arquivo": "IMG_7806_0_3.17.MOV",
+   "inicio": 0,
+   "duracao": 3.17
+  },
+  {
+   "arquivo": "IMG_3409_0_2.71.MOV",
+   "inicio": 0,
+   "duracao": 2.71,
+   "zoom": 1.2,
+   "ancoraY": 0
+  },
+  {
+   "arquivo": "IMG_2729_0_2.64.MOV",
+   "inicio": 0,
+   "duracao": 2.64,
+   "zoom": 1.3,
+   "ancoraY": 0
+  },
+  {
+   "arquivo": "IMG_3426_1_3.23.MOV",
+   "inicio": 0,
+   "duracao": 3.23
+  },
+  {
+   "arquivo": "IMG_3539_0_2.73.MOV",
+   "inicio": 0,
+   "duracao": 2.73
+  },
+  {
+   "arquivo": "IMG_2194_0_2.85.MOV",
+   "inicio": 0,
+   "duracao": 2.85
+  },
+  {
+   "arquivo": "IMG_3556_0_3.72.MOV",
+   "inicio": 0,
+   "duracao": 3.72
+  },
+  {
+   "arquivo": "IMG_3743_3_3.8.MOV",
+   "inicio": 0,
+   "duracao": 3.8
+  },
+  {
+   "arquivo": "IMG_4168_44_3.1.MOV",
+   "inicio": 0,
+   "duracao": 3.1
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Bolha ou sujeira\nno foto ímã?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 9.96
+  },
+  {
+   "texto": "1. Mesa e molde sujos",
+   "y": 0.66,
+   "de": 9.96,
+   "ate": 18.54
+  },
+  {
+   "texto": "2. Mão suja na foto",
+   "y": 0.66,
+   "de": 18.54,
+   "ate": 24.12
+  },
+  {
+   "texto": "3. Prensar com pressa",
+   "y": 0.66,
+   "de": 24.12,
+   "ate": 31.64
+  },
+  {
+   "texto": "Comenta LISTA 👇",
+   "y": 0.66,
+   "de": 31.64
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "nome": "radar226-fala-natal-professora",
+ "obs": "D6-4 0612 Natal professora. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d6-4-0612e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3235_20_3.11.MOV",
+   "inicio": 0,
+   "duracao": 3.11
+  },
+  {
+   "arquivo": "IMG_3482_0_3.18.MOV",
+   "inicio": 0,
+   "duracao": 3.18,
+   "zoom": 1.18,
+   "ancoraY": 0
+  },
+  {
+   "arquivo": "IMG_4168_44_3.47.MOV",
+   "inicio": 0,
+   "duracao": 3.47
+  },
+  {
+   "arquivo": "IMG_3428_0_2.8.MOV",
+   "inicio": 0,
+   "duracao": 2.8
+  },
+  {
+   "arquivo": "IMG_3477_3_2.82.MOV",
+   "inicio": 0,
+   "duracao": 2.82
+  },
+  {
+   "arquivo": "IMG_5172_3_2.78.MOV",
+   "inicio": 0,
+   "duracao": 2.78
+  },
+  {
+   "arquivo": "IMG_2732_0_4.74.MOV",
+   "inicio": 0,
+   "duracao": 4.74
+  },
+  {
+   "arquivo": "IMG_4711_0.6_2.75.MOV",
+   "inicio": 0,
+   "duracao": 2.75
+  },
+  {
+   "arquivo": "IMG_2729_0_3.03.MOV",
+   "inicio": 0,
+   "duracao": 3.03,
+   "zoom": 1.3,
+   "ancoraY": 0
+  },
+  {
+   "arquivo": "IMG_9550_0_2.74.MOV",
+   "inicio": 0,
+   "duracao": 2.74,
+   "zoom": 1.3,
+   "ancoraY": 0
+  },
+  {
+   "arquivo": "TNAR6378_7_2.51.MOV",
+   "inicio": 0,
+   "duracao": 2.51
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Presente de Natal\npra professora",
+   "y": 0.66,
+   "de": 0,
+   "ate": 9.76
+  },
+  {
+   "texto": "1. Foto da turma",
+   "y": 0.66,
+   "de": 9.76,
+   "ate": 18.16
+  },
+  {
+   "texto": "2. Seu filho com ela",
+   "y": 0.66,
+   "de": 18.16,
+   "ate": 22.9
+  },
+  {
+   "texto": "3. A festa de fim de ano",
+   "y": 0.66,
+   "de": 22.9,
+   "ate": 31.42
+  },
+  {
+   "texto": "Comenta NATAL 👇",
+   "y": 0.66,
+   "de": 31.42
+  }
+ ]
+}

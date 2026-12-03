@@ -1,0 +1,93 @@
+{
+ "nome": "radar225-fala-foto-do-produto",
+ "obs": "D6-3 0612 Foto do produto. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d6-3-0612e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3034_0_3.31.MOV",
+   "inicio": 0,
+   "duracao": 3.31
+  },
+  {
+   "arquivo": "IMG_2210_3_2.61.MOV",
+   "inicio": 0,
+   "duracao": 2.61
+  },
+  {
+   "arquivo": "IMG_3741_0_3.1.MOV",
+   "inicio": 0,
+   "duracao": 3.1
+  },
+  {
+   "arquivo": "IMG_2317_13_3.86.MOV",
+   "inicio": 0,
+   "duracao": 3.86
+  },
+  {
+   "arquivo": "IMG_3731_2.2_3.82.MOV",
+   "inicio": 0,
+   "duracao": 3.82
+  },
+  {
+   "arquivo": "IMG_7808_6.5_2.66.MOV",
+   "inicio": 0,
+   "duracao": 2.66
+  },
+  {
+   "arquivo": "IMG_2663_0.5_2.64.MOV",
+   "inicio": 0,
+   "duracao": 2.64
+  },
+  {
+   "arquivo": "IMG_3042_0_2.75.MOV",
+   "inicio": 0,
+   "duracao": 2.75
+  },
+  {
+   "arquivo": "IMG_5135_0_2.77.MOV",
+   "inicio": 0,
+   "duracao": 2.77
+  },
+  {
+   "arquivo": "IMG_3471_0_2.82.MOV",
+   "inicio": 0,
+   "duracao": 2.82
+  },
+  {
+   "arquivo": "IMG_2666_0.5_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Foto do seu produto\nnão fica bonita?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 9.02
+  },
+  {
+   "texto": "1. Luz da janela",
+   "y": 0.66,
+   "de": 9.02,
+   "ate": 16.7
+  },
+  {
+   "texto": "2. Fundo simples",
+   "y": 0.66,
+   "de": 16.7,
+   "ate": 22
+  },
+  {
+   "texto": "3. Na mão ou na geladeira",
+   "y": 0.66,
+   "de": 22,
+   "ate": 30.34
+  },
+  {
+   "texto": "Comenta LISTA 👇",
+   "y": 0.66,
+   "de": 30.34
+  }
+ ]
+}

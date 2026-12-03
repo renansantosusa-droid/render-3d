@@ -1,0 +1,82 @@
+{
+ "nome": "radar228-fala-mae-sem-tempo",
+ "obs": "D6-6 0612 Mãe sem tempo. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d6-6-0612e.mp3",
+ "trechos": [
+  {
+   "arquivo": "FCUE1620_7_4.6.MOV",
+   "inicio": 0,
+   "duracao": 4.6
+  },
+  {
+   "arquivo": "IMG_4770_6.3_4.39.MOV",
+   "inicio": 0,
+   "duracao": 4.39,
+   "zoom": 1.5,
+   "ancoraY": 0.15
+  },
+  {
+   "arquivo": "IMG_2729_0_2.91.MOV",
+   "inicio": 0,
+   "duracao": 2.91,
+   "zoom": 1.3,
+   "ancoraY": 0
+  },
+  {
+   "arquivo": "DNNV9901_0_2.89.MOV",
+   "inicio": 0,
+   "duracao": 2.89
+  },
+  {
+   "arquivo": "IMG_7808_6.5_3.16.MOV",
+   "inicio": 0,
+   "duracao": 3.16
+  },
+  {
+   "arquivo": "IMG_3558_0_3.69.MOV",
+   "inicio": 0,
+   "duracao": 3.69
+  },
+  {
+   "arquivo": "IMG_3472_0_3.42.MOV",
+   "inicio": 0,
+   "duracao": 3.42
+  },
+  {
+   "arquivo": "IMG_2210_3_2.76.MOV",
+   "inicio": 0,
+   "duracao": 2.76
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Mãe e sem tempo\npra começar?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 4.6
+  },
+  {
+   "texto": "Eu também achei",
+   "y": 0.66,
+   "de": 4.6,
+   "ate": 8.99
+  },
+  {
+   "texto": "No horário em que\na casa fica quieta",
+   "y": 0.66,
+   "de": 8.99,
+   "ate": 14.79
+  },
+  {
+   "texto": "Só um primeiro passo",
+   "y": 0.66,
+   "de": 14.79,
+   "ate": 25.06
+  },
+  {
+   "texto": "Comenta MÉTODO 👇",
+   "y": 0.66,
+   "de": 25.06
+  }
+ ]
+}

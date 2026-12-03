@@ -1,0 +1,72 @@
+{
+ "nome": "radar230-fala-presente-mae",
+ "obs": "D6-8 0612 Presente pra mãe. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d6-8-0612e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_7137_6_4.44.MOV",
+   "inicio": 0,
+   "duracao": 4.44
+  },
+  {
+   "arquivo": "IMG_3559_2.5_3.15.MOV",
+   "inicio": 0,
+   "duracao": 3.15
+  },
+  {
+   "arquivo": "IMG_3431_0_2.99.MOV",
+   "inicio": 0,
+   "duracao": 2.99
+  },
+  {
+   "arquivo": "IMG_3560_13_3.33.MOV",
+   "inicio": 0,
+   "duracao": 3.33
+  },
+  {
+   "arquivo": "IMG_2317_13_3.09.MOV",
+   "inicio": 0,
+   "duracao": 3.09
+  },
+  {
+   "arquivo": "IMG_3556_0_3.6.MOV",
+   "inicio": 0,
+   "duracao": 3.6
+  },
+  {
+   "arquivo": "IMG_3486_4_3.84.MOV",
+   "inicio": 0,
+   "duracao": 3.84
+  },
+  {
+   "arquivo": "TNAR6378_6.9_2.65.MOV",
+   "inicio": 0,
+   "duracao": 2.65
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Presente pra mãe\nque diz que\nnão quer nada",
+   "y": 0.66,
+   "de": 0,
+   "ate": 4.44
+  },
+  {
+   "texto": "A foto dos\nfilhos juntos",
+   "y": 0.66,
+   "de": 4.44,
+   "ate": 17
+  },
+  {
+   "texto": "Uma lembrança,\nnão uma coisa",
+   "y": 0.66,
+   "de": 17,
+   "ate": 24.44
+  },
+  {
+   "texto": "Comenta NATAL 👇",
+   "y": 0.66,
+   "de": 24.44
+  }
+ ]
+}
