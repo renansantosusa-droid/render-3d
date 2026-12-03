@@ -1,0 +1,95 @@
+{
+ "nome": "radar238-fala-aproveitar-folha",
+ "obs": "D7-8 0712 Aproveitar a folha. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d7-8-0712e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_2202_0_3.12.MOV",
+   "inicio": 0,
+   "duracao": 3.12
+  },
+  {
+   "arquivo": "IMG_3265_3_2.54.MOV",
+   "inicio": 0,
+   "duracao": 2.54
+  },
+  {
+   "arquivo": "IMG_3034_1_2.78.MOV",
+   "inicio": 0,
+   "duracao": 2.78
+  },
+  {
+   "arquivo": "IMG_4179_1_3.24.MOV",
+   "inicio": 0,
+   "duracao": 3.24
+  },
+  {
+   "arquivo": "IMG_3477_3_2.82.MOV",
+   "inicio": 0,
+   "duracao": 2.82
+  },
+  {
+   "arquivo": "IMG_3256_0_3.46.MOV",
+   "inicio": 0,
+   "duracao": 3.46
+  },
+  {
+   "arquivo": "IMG_3431_0_2.92.MOV",
+   "inicio": 0,
+   "duracao": 2.92
+  },
+  {
+   "arquivo": "IMG_3482_0_2.76.MOV",
+   "inicio": 0,
+   "duracao": 2.76,
+   "zoom": 1.18,
+   "ancoraY": 0
+  },
+  {
+   "arquivo": "IMG_3261_11_3.29.MOV",
+   "inicio": 0,
+   "duracao": 3.29
+  },
+  {
+   "arquivo": "DNNV9901_0_3.69.MOV",
+   "inicio": 0,
+   "duracao": 3.69
+  },
+  {
+   "arquivo": "IMG_3470_0_2.95.MOV",
+   "inicio": 0,
+   "duracao": 2.95
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Aproveitando\ncada folha",
+   "y": 0.66,
+   "de": 0,
+   "ate": 8.44
+  },
+  {
+   "texto": "1. Planejar a folha",
+   "y": 0.66,
+   "de": 8.44,
+   "ate": 17.96
+  },
+  {
+   "texto": "2. Juntar pedidos pequenos",
+   "y": 0.66,
+   "de": 17.96,
+   "ate": 23.64
+  },
+  {
+   "texto": "3. Sobra vira teste",
+   "y": 0.66,
+   "de": 23.64,
+   "ate": 30.62
+  },
+  {
+   "texto": "Comenta GABARITO 👇",
+   "y": 0.66,
+   "de": 30.62
+  }
+ ]
+}

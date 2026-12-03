@@ -1,0 +1,88 @@
+{
+ "nome": "radar232-fala-natal-longe",
+ "obs": "D7-2 0712 Natal pra quem mora longe. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d7-2-0712e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_5172_3_3.53.MOV",
+   "inicio": 0,
+   "duracao": 3.53
+  },
+  {
+   "arquivo": "IMG_2202_0_3.83.MOV",
+   "inicio": 0,
+   "duracao": 3.83
+  },
+  {
+   "arquivo": "IMG_4168_44_3.44.MOV",
+   "inicio": 0,
+   "duracao": 3.44
+  },
+  {
+   "arquivo": "IMG_7137_6_3.94.MOV",
+   "inicio": 0,
+   "duracao": 3.94
+  },
+  {
+   "arquivo": "IMG_2317_13_4.06.MOV",
+   "inicio": 0,
+   "duracao": 4.06
+  },
+  {
+   "arquivo": "IMG_3428_0_2.48.MOV",
+   "inicio": 0,
+   "duracao": 2.48
+  },
+  {
+   "arquivo": "IMG_3557_0_2.82.MOV",
+   "inicio": 0,
+   "duracao": 2.82
+  },
+  {
+   "arquivo": "IMG_2888_0_3.63.MOV",
+   "inicio": 0,
+   "duracao": 3.63
+  },
+  {
+   "arquivo": "IMG_3426_1_4.07.MOV",
+   "inicio": 0,
+   "duracao": 4.07
+  },
+  {
+   "arquivo": "IMG_2663_0.5_2.39.MOV",
+   "inicio": 0,
+   "duracao": 2.39
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Presente pra quem\nmora longe",
+   "y": 0.66,
+   "de": 0,
+   "ate": 10.8
+  },
+  {
+   "texto": "1. Família reunida",
+   "y": 0.66,
+   "de": 10.8,
+   "ate": 18.8
+  },
+  {
+   "texto": "2. Crianças crescendo",
+   "y": 0.66,
+   "de": 18.8,
+   "ate": 24.1
+  },
+  {
+   "texto": "3. Vocês dois juntos",
+   "y": 0.66,
+   "de": 24.1,
+   "ate": 31.8
+  },
+  {
+   "texto": "Comenta NATAL 👇",
+   "y": 0.66,
+   "de": 31.8
+  }
+ ]
+}

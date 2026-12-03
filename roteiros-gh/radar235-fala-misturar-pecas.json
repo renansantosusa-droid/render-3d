@@ -1,0 +1,95 @@
+{
+ "nome": "radar235-fala-misturar-pecas",
+ "obs": "D7-5 0712 Misturar peças. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d7-5-0712e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3586_9_3.35.MOV",
+   "inicio": 0,
+   "duracao": 3.35
+  },
+  {
+   "arquivo": "IMG_2666_0.5_3.13.MOV",
+   "inicio": 0,
+   "duracao": 3.13
+  },
+  {
+   "arquivo": "IMG_3235_16_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "IMG_3036_0_3.01.MOV",
+   "inicio": 0,
+   "duracao": 3.01
+  },
+  {
+   "arquivo": "IMG_3731_2.5_2.98.MOV",
+   "inicio": 0,
+   "duracao": 2.98
+  },
+  {
+   "arquivo": "IMG_3426_1_3.01.MOV",
+   "inicio": 0,
+   "duracao": 3.01
+  },
+  {
+   "arquivo": "IMG_3741_0_2.8.MOV",
+   "inicio": 0,
+   "duracao": 2.8
+  },
+  {
+   "arquivo": "IMG_2663_0.5_2.42.MOV",
+   "inicio": 0,
+   "duracao": 2.42
+  },
+  {
+   "arquivo": "IMG_3558_0_2.8.MOV",
+   "inicio": 0,
+   "duracao": 2.8
+  },
+  {
+   "arquivo": "IMG_3034_1_2.96.MOV",
+   "inicio": 0,
+   "duracao": 2.96
+  },
+  {
+   "arquivo": "IMG_3482_0_2.55.MOV",
+   "inicio": 0,
+   "duracao": 2.55,
+   "zoom": 1.18,
+   "ancoraY": 0
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Misturando as peças\ndos pedidos?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 9.68
+  },
+  {
+   "texto": "1. Um pedido por vez",
+   "y": 0.66,
+   "de": 9.68,
+   "ate": 18.68
+  },
+  {
+   "texto": "2. Caixinha com nome",
+   "y": 0.66,
+   "de": 18.68,
+   "ate": 23.9
+  },
+  {
+   "texto": "3. Contar antes de embalar",
+   "y": 0.66,
+   "de": 23.9,
+   "ate": 29.66
+  },
+  {
+   "texto": "Comenta GABARITO 👇",
+   "y": 0.66,
+   "de": 29.66
+  }
+ ]
+}

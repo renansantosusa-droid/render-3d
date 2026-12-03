@@ -1,0 +1,87 @@
+{
+ "nome": "radar233-fala-anotar-pedido",
+ "obs": "D7-3 0712 Anotar o pedido. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d7-3-0712e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3256_0_3.05.MOV",
+   "inicio": 0,
+   "duracao": 3.05
+  },
+  {
+   "arquivo": "IMG_3235_16_3.28.MOV",
+   "inicio": 0,
+   "duracao": 3.28
+  },
+  {
+   "arquivo": "IMG_3038_0_3.09.MOV",
+   "inicio": 0,
+   "duracao": 3.09,
+   "zoom": 1.2,
+   "ancoraY": 0
+  },
+  {
+   "arquivo": "IMG_3556_0_4.04.MOV",
+   "inicio": 0,
+   "duracao": 4.04
+  },
+  {
+   "arquivo": "IMG_3032_1_3.86.MOV",
+   "inicio": 0,
+   "duracao": 3.86
+  },
+  {
+   "arquivo": "IMG_4770_6.3_4.74.MOV",
+   "inicio": 0,
+   "duracao": 4.74,
+   "zoom": 1.5,
+   "ancoraY": 0.15
+  },
+  {
+   "arquivo": "IMG_4767_0_3.66.MOV",
+   "inicio": 0,
+   "duracao": 3.66
+  },
+  {
+   "arquivo": "IMG_3261_11_3.73.MOV",
+   "inicio": 0,
+   "duracao": 3.73
+  },
+  {
+   "arquivo": "IMG_3034_0_3.12.MOV",
+   "inicio": 0,
+   "duracao": 3.12
+  }
+ ],
+ "textos": [
+  {
+   "texto": "3 coisas pra anotar\nem todo pedido",
+   "y": 0.66,
+   "de": 0,
+   "ate": 9.42
+  },
+  {
+   "texto": "1. Nome e tamanho",
+   "y": 0.66,
+   "de": 9.42,
+   "ate": 17.32
+  },
+  {
+   "texto": "2. Data de entrega",
+   "y": 0.66,
+   "de": 17.32,
+   "ate": 22.06
+  },
+  {
+   "texto": "3. Como ela quer receber",
+   "y": 0.66,
+   "de": 22.06,
+   "ate": 29.45
+  },
+  {
+   "texto": "Comenta LISTA 👇",
+   "y": 0.66,
+   "de": 29.45
+  }
+ ]
+}

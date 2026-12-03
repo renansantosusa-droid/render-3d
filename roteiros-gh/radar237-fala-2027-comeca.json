@@ -1,0 +1,77 @@
+{
+ "nome": "radar237-fala-2027-comeca",
+ "obs": "D7-7 0712 2027 começar. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d7-7-0712e.mp3",
+ "trechos": [
+  {
+   "arquivo": "TNAR6378_0.8_3.35.MOV",
+   "inicio": 0,
+   "duracao": 3.35
+  },
+  {
+   "arquivo": "IMG_4767_0_3.5.MOV",
+   "inicio": 0,
+   "duracao": 3.5
+  },
+  {
+   "arquivo": "IMG_2317_13_3.47.MOV",
+   "inicio": 0,
+   "duracao": 3.47
+  },
+  {
+   "arquivo": "IMG_3428_0_2.79.MOV",
+   "inicio": 0,
+   "duracao": 2.79
+  },
+  {
+   "arquivo": "IMG_5178_0_3.28.MOV",
+   "inicio": 0,
+   "duracao": 3.28
+  },
+  {
+   "arquivo": "IMG_7806_0_2.8.MOV",
+   "inicio": 0,
+   "duracao": 2.8
+  },
+  {
+   "arquivo": "IMG_2194_0_2.97.MOV",
+   "inicio": 0,
+   "duracao": 2.97
+  },
+  {
+   "arquivo": "IMG_3741_0_3.MOV",
+   "inicio": 0,
+   "duracao": 3
+  },
+  {
+   "arquivo": "IMG_3235_0_2.9.MOV",
+   "inicio": 0,
+   "duracao": 2.9
+  }
+ ],
+ "textos": [
+  {
+   "texto": "E se 2027 fosse\no ano em que\nvocê começa?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 10.32
+  },
+  {
+   "texto": "O ano passa\nde qualquer jeito",
+   "y": 0.66,
+   "de": 10.32,
+   "ate": 22.16
+  },
+  {
+   "texto": "Daqui a um ano,\nvocê vai agradecer",
+   "y": 0.66,
+   "de": 22.16,
+   "ate": 25.16
+  },
+  {
+   "texto": "Comenta MÉTODO 👇",
+   "y": 0.66,
+   "de": 25.16
+  }
+ ]
+}
