@@ -1,0 +1,93 @@
+{
+ "nome": "radar210-fala-natal-quem-tem-tudo",
+ "obs": "D4-4 0412 Natal quem tem tudo. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d4-4-0412e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3232_4_3.41.MOV",
+   "inicio": 0,
+   "duracao": 3.41
+  },
+  {
+   "arquivo": "IMG_3426_1_3.6.MOV",
+   "inicio": 0,
+   "duracao": 3.6
+  },
+  {
+   "arquivo": "IMG_2210_3_3.49.MOV",
+   "inicio": 0,
+   "duracao": 3.49
+  },
+  {
+   "arquivo": "IMG_2184_2.2_2.37.MOV",
+   "inicio": 0,
+   "duracao": 2.37
+  },
+  {
+   "arquivo": "IMG_2316_2_2.93.MOV",
+   "inicio": 0,
+   "duracao": 2.93
+  },
+  {
+   "arquivo": "IMG_3477_0_2.55.MOV",
+   "inicio": 0,
+   "duracao": 2.55
+  },
+  {
+   "arquivo": "IMG_3559_2.5_2.66.MOV",
+   "inicio": 0,
+   "duracao": 2.66
+  },
+  {
+   "arquivo": "IMG_3470_0_3.05.MOV",
+   "inicio": 0,
+   "duracao": 3.05
+  },
+  {
+   "arquivo": "IMG_2317_13_2.64.MOV",
+   "inicio": 0,
+   "duracao": 2.64
+  },
+  {
+   "arquivo": "DNNV9901_0_3.38.MOV",
+   "inicio": 0,
+   "duracao": 3.38
+  },
+  {
+   "arquivo": "IMG_3036_0_2.55.MOV",
+   "inicio": 0,
+   "duracao": 2.55
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Presente pra quem\njá tem tudo",
+   "y": 0.66,
+   "de": 0,
+   "ate": 10.5
+  },
+  {
+   "texto": "1. Foto da família",
+   "y": 0.66,
+   "de": 10.5,
+   "ate": 15.8
+  },
+  {
+   "texto": "2. Foto do pet",
+   "y": 0.66,
+   "de": 15.8,
+   "ate": 21.01
+  },
+  {
+   "texto": "3. Foto de viagem",
+   "y": 0.66,
+   "de": 21.01,
+   "ate": 30.08
+  },
+  {
+   "texto": "Comenta NATAL 👇",
+   "y": 0.66,
+   "de": 30.08
+  }
+ ]
+}

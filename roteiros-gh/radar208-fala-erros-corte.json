@@ -1,0 +1,90 @@
+{
+ "nome": "radar208-fala-erros-corte",
+ "obs": "D4-2 0412 Erros de corte. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d4-2-0412e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3558_0_3.03.MOV",
+   "inicio": 0,
+   "duracao": 3.03
+  },
+  {
+   "arquivo": "IMG_3232_4_3.32.MOV",
+   "inicio": 0,
+   "duracao": 3.32
+  },
+  {
+   "arquivo": "IMG_3743_3_3.33.MOV",
+   "inicio": 0,
+   "duracao": 3.33
+  },
+  {
+   "arquivo": "IMG_3556_0_3.87.MOV",
+   "inicio": 0,
+   "duracao": 3.87
+  },
+  {
+   "arquivo": "IMG_4770_6.3_4.21.MOV",
+   "inicio": 0,
+   "duracao": 4.21,
+   "zoom": 1.5,
+   "ancoraY": 0.15
+  },
+  {
+   "arquivo": "IMG_3560_13_3.29.MOV",
+   "inicio": 0,
+   "duracao": 3.29
+  },
+  {
+   "arquivo": "IMG_2317_13_3.38.MOV",
+   "inicio": 0,
+   "duracao": 3.38
+  },
+  {
+   "arquivo": "IMG_4716_0_3.71.MOV",
+   "inicio": 0,
+   "duracao": 3.71
+  },
+  {
+   "arquivo": "IMG_2732_0_4.38.MOV",
+   "inicio": 0,
+   "duracao": 4.38
+  },
+  {
+   "arquivo": "IMG_3034_1_3.5.MOV",
+   "inicio": 0,
+   "duracao": 3.5
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Perdendo papel\nno corte?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 9.68
+  },
+  {
+   "texto": "1. Cortar no olho",
+   "y": 0.66,
+   "de": 9.68,
+   "ate": 17.76
+  },
+  {
+   "texto": "2. Imprimir sem testar",
+   "y": 0.66,
+   "de": 17.76,
+   "ate": 24.43
+  },
+  {
+   "texto": "3. Papel sem proteção",
+   "y": 0.66,
+   "de": 24.43,
+   "ate": 32.52
+  },
+  {
+   "texto": "Comenta GABARITO 👇",
+   "y": 0.66,
+   "de": 32.52
+  }
+ ]
+}

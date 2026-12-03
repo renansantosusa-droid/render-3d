@@ -1,0 +1,88 @@
+{
+ "nome": "radar214-fala-tirar-da-lista",
+ "obs": "D4-8 0412 Tirar da lista. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d4-8-0412e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3235_0_3.38.MOV",
+   "inicio": 0,
+   "duracao": 3.38
+  },
+  {
+   "arquivo": "IMG_2210_3_2.95.MOV",
+   "inicio": 0,
+   "duracao": 2.95
+  },
+  {
+   "arquivo": "IMG_2316_0_3.43.MOV",
+   "inicio": 0,
+   "duracao": 3.43
+  },
+  {
+   "arquivo": "TNAR6378_0.8_3.64.MOV",
+   "inicio": 0,
+   "duracao": 3.64
+  },
+  {
+   "arquivo": "IMG_2666_0.5_4.MOV",
+   "inicio": 0,
+   "duracao": 4
+  },
+  {
+   "arquivo": "IMG_3743_3_3.3.MOV",
+   "inicio": 0,
+   "duracao": 3.3
+  },
+  {
+   "arquivo": "IMG_3262_13_3.24.MOV",
+   "inicio": 0,
+   "duracao": 3.24
+  },
+  {
+   "arquivo": "IMG_4767_0_3.35.MOV",
+   "inicio": 0,
+   "duracao": 3.35
+  },
+  {
+   "arquivo": "IMG_3426_1_3.39.MOV",
+   "inicio": 0,
+   "duracao": 3.39
+  },
+  {
+   "arquivo": "IMG_3034_0_3.12.MOV",
+   "inicio": 0,
+   "duracao": 3.12
+  }
+ ],
+ "textos": [
+  {
+   "texto": "3 coisas que eu\ntiraria da lista",
+   "y": 0.66,
+   "de": 0,
+   "ate": 9.76
+  },
+  {
+   "texto": "1. Estoque gigante de papel",
+   "y": 0.66,
+   "de": 9.76,
+   "ate": 17.4
+  },
+  {
+   "texto": "2. Acessório que não precisa",
+   "y": 0.66,
+   "de": 17.4,
+   "ate": 23.94
+  },
+  {
+   "texto": "3. Molde que não usa",
+   "y": 0.66,
+   "de": 23.94,
+   "ate": 30.68
+  },
+  {
+   "texto": "Comenta LISTA 👇",
+   "y": 0.66,
+   "de": 30.68
+  }
+ ]
+}

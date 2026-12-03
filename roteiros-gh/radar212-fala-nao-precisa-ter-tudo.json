@@ -1,0 +1,82 @@
+{
+ "nome": "radar212-fala-nao-precisa-ter-tudo",
+ "obs": "D4-6 0412 Nao precisa ter tudo. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d4-6-0412e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3256_0_3.88.MOV",
+   "inicio": 0,
+   "duracao": 3.88
+  },
+  {
+   "arquivo": "IMG_3261_11_4.2.MOV",
+   "inicio": 0,
+   "duracao": 4.2
+  },
+  {
+   "arquivo": "IMG_2316_2_3.14.MOV",
+   "inicio": 0,
+   "duracao": 3.14
+  },
+  {
+   "arquivo": "IMG_3539_0_3.23.MOV",
+   "inicio": 0,
+   "duracao": 3.23
+  },
+  {
+   "arquivo": "IMG_2729_0_3.07.MOV",
+   "inicio": 0,
+   "duracao": 3.07,
+   "zoom": 1.3,
+   "ancoraY": 0
+  },
+  {
+   "arquivo": "IMG_3478_8_2.53.MOV",
+   "inicio": 0,
+   "duracao": 2.53
+  },
+  {
+   "arquivo": "IMG_3482_0_3.27.MOV",
+   "inicio": 0,
+   "duracao": 3.27,
+   "zoom": 1.18,
+   "ancoraY": 0
+  },
+  {
+   "arquivo": "IMG_2210_3_2.67.MOV",
+   "inicio": 0,
+   "duracao": 2.67
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Você não precisa\nter tudo pronto",
+   "y": 0.66,
+   "de": 0,
+   "ate": 8.08
+  },
+  {
+   "texto": "Uma mesa e\numa máquina",
+   "y": 0.66,
+   "de": 8.08,
+   "ate": 11.22
+  },
+  {
+   "texto": "Vendendo pra quem\neu conhecia",
+   "y": 0.66,
+   "de": 11.22,
+   "ate": 17.52
+  },
+  {
+   "texto": "Começa pequeno",
+   "y": 0.66,
+   "de": 17.52,
+   "ate": 23.32
+  },
+  {
+   "texto": "Comenta MÉTODO 👇",
+   "y": 0.66,
+   "de": 23.32
+  }
+ ]
+}
