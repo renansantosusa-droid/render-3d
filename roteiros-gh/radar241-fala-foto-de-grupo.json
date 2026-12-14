@@ -1,0 +1,80 @@
+{
+ "nome": "radar241-fala-foto-de-grupo",
+ "obs": "D8-3 1412 foto-de-grupo. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d8-3-1412e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3560_13_3.21.MOV",
+   "inicio": 0,
+   "duracao": 3.21
+  },
+  {
+   "arquivo": "IMG_3743_3_3.83.MOV",
+   "inicio": 0,
+   "duracao": 3.83
+  },
+  {
+   "arquivo": "IMG_3586_9_3.84.MOV",
+   "inicio": 0,
+   "duracao": 3.84
+  },
+  {
+   "arquivo": "IMG_3741_0_3.64.MOV",
+   "inicio": 0,
+   "duracao": 3.64
+  },
+  {
+   "arquivo": "IMG_3409_0_2.42.MOV",
+   "inicio": 0,
+   "duracao": 2.42,
+   "zoom": 1.2,
+   "ancoraY": 0
+  },
+  {
+   "arquivo": "IMG_3471_0_2.83.MOV",
+   "inicio": 0,
+   "duracao": 2.83
+  },
+  {
+   "arquivo": "IMG_7808_6.5_2.99.MOV",
+   "inicio": 0,
+   "duracao": 2.99
+  },
+  {
+   "arquivo": "IMG_3235_16_2.21.MOV",
+   "inicio": 0,
+   "duracao": 2.21
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Foto de grupo\nno foto ímã?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 7.04
+  },
+  {
+   "texto": "1. Gente pequena demais",
+   "y": 0.66,
+   "de": 7.04,
+   "ate": 14.52
+  },
+  {
+   "texto": "2. Todo mundo olhando",
+   "y": 0.66,
+   "de": 14.52,
+   "ate": 16.94
+  },
+  {
+   "texto": "3. Ninguém na borda",
+   "y": 0.66,
+   "de": 16.94,
+   "ate": 22.76
+  },
+  {
+   "texto": "Comenta GABARITO 👇",
+   "y": 0.66,
+   "de": 22.76
+  }
+ ]
+}

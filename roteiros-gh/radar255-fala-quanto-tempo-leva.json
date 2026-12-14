@@ -1,0 +1,70 @@
+{
+ "nome": "radar255-fala-quanto-tempo-leva",
+ "obs": "D8-17 1412 quanto-tempo-leva. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d8-17-1412e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_4770_6.3_4.33.MOV",
+   "inicio": 0,
+   "duracao": 4.33,
+   "zoom": 1.5,
+   "ancoraY": 0.15
+  },
+  {
+   "arquivo": "IMG_3426_1_3.89.MOV",
+   "inicio": 0,
+   "duracao": 3.89
+  },
+  {
+   "arquivo": "IMG_7137_6_4.8.MOV",
+   "inicio": 0,
+   "duracao": 4.8
+  },
+  {
+   "arquivo": "IMG_7808_6.5_2.92.MOV",
+   "inicio": 0,
+   "duracao": 2.92
+  },
+  {
+   "arquivo": "IMG_2758_0_4.74.MOV",
+   "inicio": 0,
+   "duracao": 4.74
+  },
+  {
+   "arquivo": "IMG_4713_0.5_2.12.MOV",
+   "inicio": 0,
+   "duracao": 2.12
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Quanto tempo leva\num pedido?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 8.22
+  },
+  {
+   "texto": "1. Moldes separados",
+   "y": 0.66,
+   "de": 8.22,
+   "ate": 13.02
+  },
+  {
+   "texto": "2. Fotos organizadas",
+   "y": 0.66,
+   "de": 13.02,
+   "ate": 15.94
+  },
+  {
+   "texto": "3. Passo a passo fixo",
+   "y": 0.66,
+   "de": 15.94,
+   "ate": 20.68
+  },
+  {
+   "texto": "Comenta MÉTODO 👇",
+   "y": 0.66,
+   "de": 20.68
+  }
+ ]
+}

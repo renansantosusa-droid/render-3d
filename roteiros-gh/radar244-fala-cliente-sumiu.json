@@ -1,0 +1,82 @@
+{
+ "nome": "radar244-fala-cliente-sumiu",
+ "obs": "D8-6 1412 cliente-sumiu. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d8-6-1412e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3032_1_3.93.MOV",
+   "inicio": 0,
+   "duracao": 3.93
+  },
+  {
+   "arquivo": "IMG_4770_6.3_4.07.MOV",
+   "inicio": 0,
+   "duracao": 4.07,
+   "zoom": 1.5,
+   "ancoraY": 0.15
+  },
+  {
+   "arquivo": "IMG_2197_0_3.21.MOV",
+   "inicio": 0,
+   "duracao": 3.21
+  },
+  {
+   "arquivo": "DNNV9901_0_3.03.MOV",
+   "inicio": 0,
+   "duracao": 3.03
+  },
+  {
+   "arquivo": "TNAR6378_0.8_3.72.MOV",
+   "inicio": 0,
+   "duracao": 3.72
+  },
+  {
+   "arquivo": "IMG_2888_0_2.91.MOV",
+   "inicio": 0,
+   "duracao": 2.91
+  },
+  {
+   "arquivo": "IMG_4711_0.6_3.01.MOV",
+   "inicio": 0,
+   "duracao": 3.01
+  },
+  {
+   "arquivo": "IMG_3409_0_2.58.MOV",
+   "inicio": 0,
+   "duracao": 2.58,
+   "zoom": 1.2,
+   "ancoraY": 0
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Cliente sumiu\ndepois do orçamento?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 8
+  },
+  {
+   "texto": "1. Mostra um pedido pronto",
+   "y": 0.66,
+   "de": 8,
+   "ate": 14.24
+  },
+  {
+   "texto": "2. Pergunta se tem dúvida",
+   "y": 0.66,
+   "de": 14.24,
+   "ate": 17.96
+  },
+  {
+   "texto": "3. Avisa o prazo",
+   "y": 0.66,
+   "de": 17.96,
+   "ate": 23.88
+  },
+  {
+   "texto": "Comenta MÉTODO 👇",
+   "y": 0.66,
+   "de": 23.88
+  }
+ ]
+}

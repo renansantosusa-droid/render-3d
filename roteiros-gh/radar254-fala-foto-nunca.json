@@ -1,0 +1,68 @@
+{
+ "nome": "radar254-fala-foto-nunca",
+ "obs": "D8-16 1412 foto-nunca. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d8-16-1412e.mp3",
+ "trechos": [
+  {
+   "arquivo": "TNAR6378_0.8_3.61.MOV",
+   "inicio": 0,
+   "duracao": 3.61
+  },
+  {
+   "arquivo": "IMG_3262_13_3.55.MOV",
+   "inicio": 0,
+   "duracao": 3.55
+  },
+  {
+   "arquivo": "IMG_3558_0_4.6.MOV",
+   "inicio": 0,
+   "duracao": 4.6
+  },
+  {
+   "arquivo": "IMG_2210_3_2.54.MOV",
+   "inicio": 0,
+   "duracao": 2.54
+  },
+  {
+   "arquivo": "IMG_3478_2_4.46.MOV",
+   "inicio": 0,
+   "duracao": 4.46
+  },
+  {
+   "arquivo": "IMG_2316_2_3.26.MOV",
+   "inicio": 0,
+   "duracao": 3.26
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Qual foto você\nnunca usaria?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 7.16
+  },
+  {
+   "texto": "1. Print de rede social",
+   "y": 0.66,
+   "de": 7.16,
+   "ate": 11.76
+  },
+  {
+   "texto": "2. Foto de tela de TV",
+   "y": 0.66,
+   "de": 11.76,
+   "ate": 14.3
+  },
+  {
+   "texto": "3. Muita gente ao fundo",
+   "y": 0.66,
+   "de": 14.3,
+   "ate": 18.76
+  },
+  {
+   "texto": "Comenta MÉTODO 👇",
+   "y": 0.66,
+   "de": 18.76
+  }
+ ]
+}

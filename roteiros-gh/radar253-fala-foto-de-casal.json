@@ -1,0 +1,75 @@
+{
+ "nome": "radar253-fala-foto-de-casal",
+ "obs": "D8-15 1412 foto-de-casal. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d8-15-1412e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3034_1_3.13.MOV",
+   "inicio": 0,
+   "duracao": 3.13
+  },
+  {
+   "arquivo": "IMG_3032_1_3.29.MOV",
+   "inicio": 0,
+   "duracao": 3.29
+  },
+  {
+   "arquivo": "IMG_3470_0_2.54.MOV",
+   "inicio": 0,
+   "duracao": 2.54
+  },
+  {
+   "arquivo": "IMG_5135_0_2.58.MOV",
+   "inicio": 0,
+   "duracao": 2.58
+  },
+  {
+   "arquivo": "IMG_3256_0_3.26.MOV",
+   "inicio": 0,
+   "duracao": 3.26
+  },
+  {
+   "arquivo": "IMG_4770_6.3_4.62.MOV",
+   "inicio": 0,
+   "duracao": 4.62,
+   "zoom": 1.5,
+   "ancoraY": 0.15
+  },
+  {
+   "arquivo": "IMG_2182_2.5_2.21.MOV",
+   "inicio": 0,
+   "duracao": 2.21
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Foto de casal\npro foto ímã?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 6.42
+  },
+  {
+   "texto": "1. Sorrindo pertinho",
+   "y": 0.66,
+   "de": 6.42,
+   "ate": 11.54
+  },
+  {
+   "texto": "2. Rindo de verdade",
+   "y": 0.66,
+   "de": 11.54,
+   "ate": 14.8
+  },
+  {
+   "texto": "3. A viagem especial",
+   "y": 0.66,
+   "de": 14.8,
+   "ate": 19.42
+  },
+  {
+   "texto": "Comenta LISTA 👇",
+   "y": 0.66,
+   "de": 19.42
+  }
+ ]
+}

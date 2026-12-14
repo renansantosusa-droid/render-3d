@@ -1,0 +1,73 @@
+{
+ "nome": "radar250-fala-foto-de-crianca",
+ "obs": "D8-12 1412 foto-de-crianca. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d8-12-1412e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3426_1_3.49.MOV",
+   "inicio": 0,
+   "duracao": 3.49
+  },
+  {
+   "arquivo": "IMG_2317_13_3.89.MOV",
+   "inicio": 0,
+   "duracao": 3.89
+  },
+  {
+   "arquivo": "IMG_3471_0_2.47.MOV",
+   "inicio": 0,
+   "duracao": 2.47
+  },
+  {
+   "arquivo": "IMG_3034_4_2.53.MOV",
+   "inicio": 0,
+   "duracao": 2.53
+  },
+  {
+   "arquivo": "IMG_3486_4_3.68.MOV",
+   "inicio": 0,
+   "duracao": 3.68
+  },
+  {
+   "arquivo": "IMG_3559_2.5_3.6.MOV",
+   "inicio": 0,
+   "duracao": 3.6
+  },
+  {
+   "arquivo": "IMG_4178_0.5_2.02.MOV",
+   "inicio": 0,
+   "duracao": 2.02
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Foto de criança\npro foto ímã?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 7.38
+  },
+  {
+   "texto": "1. Sorrindo pra câmera",
+   "y": 0.66,
+   "de": 7.38,
+   "ate": 12.38
+  },
+  {
+   "texto": "2. Na altura dos olhos",
+   "y": 0.66,
+   "de": 12.38,
+   "ate": 16.06
+  },
+  {
+   "texto": "3. Brincando de verdade",
+   "y": 0.66,
+   "de": 16.06,
+   "ate": 19.66
+  },
+  {
+   "texto": "Comenta LISTA 👇",
+   "y": 0.66,
+   "de": 19.66
+  }
+ ]
+}

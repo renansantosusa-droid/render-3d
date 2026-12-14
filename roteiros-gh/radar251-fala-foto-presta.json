@@ -1,0 +1,80 @@
+{
+ "nome": "radar251-fala-foto-presta",
+ "obs": "D8-13 1412 foto-presta. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d8-13-1412e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_2210_3_3.71.MOV",
+   "inicio": 0,
+   "duracao": 3.71
+  },
+  {
+   "arquivo": "IMG_9227_1.8_3.15.MOV",
+   "inicio": 0,
+   "duracao": 3.15
+  },
+  {
+   "arquivo": "IMG_3539_0_2.4.MOV",
+   "inicio": 0,
+   "duracao": 2.4
+  },
+  {
+   "arquivo": "IMG_3477_3_2.66.MOV",
+   "inicio": 0,
+   "duracao": 2.66
+  },
+  {
+   "arquivo": "IMG_7726_0_3.6.MOV",
+   "inicio": 0,
+   "duracao": 3.6
+  },
+  {
+   "arquivo": "IMG_2316_2_2.53.MOV",
+   "inicio": 0,
+   "duracao": 2.53
+  },
+  {
+   "arquivo": "IMG_3038_0_2.65.MOV",
+   "inicio": 0,
+   "duracao": 2.65,
+   "zoom": 1.2,
+   "ancoraY": 0
+  },
+  {
+   "arquivo": "TNAR6378_6.9_2.24.MOV",
+   "inicio": 0,
+   "duracao": 2.24
+  }
+ ],
+ "textos": [
+  {
+   "texto": "A foto presta\npro foto ímã?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 6.86
+  },
+  {
+   "texto": "1. Rosto nítido",
+   "y": 0.66,
+   "de": 6.86,
+   "ate": 11.92
+  },
+  {
+   "texto": "2. Luz sem sombra",
+   "y": 0.66,
+   "de": 11.92,
+   "ate": 15.52
+  },
+  {
+   "texto": "3. Pessoa inteira",
+   "y": 0.66,
+   "de": 15.52,
+   "ate": 20.7
+  },
+  {
+   "texto": "Comenta GABARITO 👇",
+   "y": 0.66,
+   "de": 20.7
+  }
+ ]
+}

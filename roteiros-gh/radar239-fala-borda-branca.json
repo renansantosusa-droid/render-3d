@@ -1,0 +1,78 @@
+{
+ "nome": "radar239-fala-borda-branca",
+ "obs": "D8-1 1412 borda-branca. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d8-1-1412e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_5172_3_3.65.MOV",
+   "inicio": 0,
+   "duracao": 3.65
+  },
+  {
+   "arquivo": "IMG_3426_1_3.97.MOV",
+   "inicio": 0,
+   "duracao": 3.97
+  },
+  {
+   "arquivo": "IMG_2316_2_2.6.MOV",
+   "inicio": 0,
+   "duracao": 2.6
+  },
+  {
+   "arquivo": "IMG_7806_0_3.06.MOV",
+   "inicio": 0,
+   "duracao": 3.06
+  },
+  {
+   "arquivo": "IMG_2197_0_3.11.MOV",
+   "inicio": 0,
+   "duracao": 3.11
+  },
+  {
+   "arquivo": "IMG_3731_2.5_3.04.MOV",
+   "inicio": 0,
+   "duracao": 3.04
+  },
+  {
+   "arquivo": "IMG_3559_2.5_4.63.MOV",
+   "inicio": 0,
+   "duracao": 4.63
+  },
+  {
+   "arquivo": "IMG_7808_6.5_3.MOV",
+   "inicio": 0,
+   "duracao": 3
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Foto ímã com\nborda branca?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 7.62
+  },
+  {
+   "texto": "1. Corte rente demais",
+   "y": 0.66,
+   "de": 7.62,
+   "ate": 13.28
+  },
+  {
+   "texto": "2. Sem sobra na borda",
+   "y": 0.66,
+   "de": 13.28,
+   "ate": 19.43
+  },
+  {
+   "texto": "3. Molde fora do centro",
+   "y": 0.66,
+   "de": 19.43,
+   "ate": 24.06
+  },
+  {
+   "texto": "Comenta GABARITO 👇",
+   "y": 0.66,
+   "de": 24.06
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "nome": "radar252-fala-pedido-grande",
+ "obs": "D8-14 1412 pedido-grande. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d8-14-1412e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_2197_0_3.25.MOV",
+   "inicio": 0,
+   "duracao": 3.25
+  },
+  {
+   "arquivo": "IMG_3472_0_3.43.MOV",
+   "inicio": 0,
+   "duracao": 3.43
+  },
+  {
+   "arquivo": "IMG_3235_16_2.59.MOV",
+   "inicio": 0,
+   "duracao": 2.59
+  },
+  {
+   "arquivo": "IMG_3035_0_3.33.MOV",
+   "inicio": 0,
+   "duracao": 3.33
+  },
+  {
+   "arquivo": "IMG_3559_2.5_3.98.MOV",
+   "inicio": 0,
+   "duracao": 3.98
+  },
+  {
+   "arquivo": "IMG_3431_0_3.8.MOV",
+   "inicio": 0,
+   "duracao": 3.8
+  },
+  {
+   "arquivo": "IMG_7137_0_2.45.MOV",
+   "inicio": 0,
+   "duracao": 2.45
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Pedido grande\ndeu medo?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 6.68
+  },
+  {
+   "texto": "1. Pastas por pessoa",
+   "y": 0.66,
+   "de": 6.68,
+   "ate": 12.6
+  },
+  {
+   "texto": "2. Lista com quantidade",
+   "y": 0.66,
+   "de": 12.6,
+   "ate": 16.58
+  },
+  {
+   "texto": "3. Conferir antes de embalar",
+   "y": 0.66,
+   "de": 16.58,
+   "ate": 20.38
+  },
+  {
+   "texto": "Comenta MÉTODO 👇",
+   "y": 0.66,
+   "de": 20.38
+  }
+ ]
+}

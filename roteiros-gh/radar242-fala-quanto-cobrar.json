@@ -1,0 +1,75 @@
+{
+ "nome": "radar242-fala-quanto-cobrar",
+ "obs": "D8-4 1412 quanto-cobrar. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d8-4-1412e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_9550_0_3.79.MOV",
+   "inicio": 0,
+   "duracao": 3.79,
+   "zoom": 1.3,
+   "ancoraY": 0
+  },
+  {
+   "arquivo": "IMG_2758_0_3.89.MOV",
+   "inicio": 0,
+   "duracao": 3.89
+  },
+  {
+   "arquivo": "IMG_3559_2.5_4.74.MOV",
+   "inicio": 0,
+   "duracao": 4.74
+  },
+  {
+   "arquivo": "IMG_2210_3_3.68.MOV",
+   "inicio": 0,
+   "duracao": 3.68
+  },
+  {
+   "arquivo": "TNAR6378_0.8_3.59.MOV",
+   "inicio": 0,
+   "duracao": 3.59
+  },
+  {
+   "arquivo": "IMG_4168_44_3.63.MOV",
+   "inicio": 0,
+   "duracao": 3.63
+  },
+  {
+   "arquivo": "IMG_3486_4_2.25.MOV",
+   "inicio": 0,
+   "duracao": 2.25
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Quanto cobrar\npelo foto ímã?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 7.68
+  },
+  {
+   "texto": "1. O material",
+   "y": 0.66,
+   "de": 7.68,
+   "ate": 12.42
+  },
+  {
+   "texto": "2. O seu tempo",
+   "y": 0.66,
+   "de": 12.42,
+   "ate": 16.1
+  },
+  {
+   "texto": "3. Entrega e embalagem",
+   "y": 0.66,
+   "de": 16.1,
+   "ate": 23.32
+  },
+  {
+   "texto": "Comenta MÉTODO 👇",
+   "y": 0.66,
+   "de": 23.32
+  }
+ ]
+}

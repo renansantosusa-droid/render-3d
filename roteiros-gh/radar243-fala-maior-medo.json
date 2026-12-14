@@ -1,0 +1,78 @@
+{
+ "nome": "radar243-fala-maior-medo",
+ "obs": "D8-5 1412 maior-medo. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d8-5-1412e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3743_3_3.58.MOV",
+   "inicio": 0,
+   "duracao": 3.58
+  },
+  {
+   "arquivo": "IMG_2316_0_3.59.MOV",
+   "inicio": 0,
+   "duracao": 3.59
+  },
+  {
+   "arquivo": "IMG_3470_0_3.13.MOV",
+   "inicio": 0,
+   "duracao": 3.13
+  },
+  {
+   "arquivo": "IMG_2194_0_2.5.MOV",
+   "inicio": 0,
+   "duracao": 2.5
+  },
+  {
+   "arquivo": "IMG_2184_2.2_2.65.MOV",
+   "inicio": 0,
+   "duracao": 2.65
+  },
+  {
+   "arquivo": "IMG_3235_0_3.42.MOV",
+   "inicio": 0,
+   "duracao": 3.42
+  },
+  {
+   "arquivo": "IMG_3261_11_2.77.MOV",
+   "inicio": 0,
+   "duracao": 2.77
+  },
+  {
+   "arquivo": "IMG_3477_0_2.92.MOV",
+   "inicio": 0,
+   "duracao": 2.92
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Seu maior medo\nantes de começar?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 7.17
+  },
+  {
+   "texto": "1. A foto sair feia",
+   "y": 0.66,
+   "de": 7.17,
+   "ate": 10.3
+  },
+  {
+   "texto": "2. A cliente não gostar",
+   "y": 0.66,
+   "de": 10.3,
+   "ate": 12.8
+  },
+  {
+   "texto": "3. Ninguém comprar",
+   "y": 0.66,
+   "de": 12.8,
+   "ate": 21.64
+  },
+  {
+   "texto": "Comenta MÉTODO 👇",
+   "y": 0.66,
+   "de": 21.64
+  }
+ ]
+}

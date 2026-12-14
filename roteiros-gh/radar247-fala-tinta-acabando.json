@@ -1,0 +1,78 @@
+{
+ "nome": "radar247-fala-tinta-acabando",
+ "obs": "D8-9 1412 tinta-acabando. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d8-9-1412e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3256_0_3.99.MOV",
+   "inicio": 0,
+   "duracao": 3.99
+  },
+  {
+   "arquivo": "TNAR6378_0.8_3.65.MOV",
+   "inicio": 0,
+   "duracao": 3.65
+  },
+  {
+   "arquivo": "IMG_2732_0_4.68.MOV",
+   "inicio": 0,
+   "duracao": 4.68
+  },
+  {
+   "arquivo": "IMG_2182_2.5_2.45.MOV",
+   "inicio": 0,
+   "duracao": 2.45
+  },
+  {
+   "arquivo": "IMG_3235_16_2.94.MOV",
+   "inicio": 0,
+   "duracao": 2.94
+  },
+  {
+   "arquivo": "IMG_3034_4_2.48.MOV",
+   "inicio": 0,
+   "duracao": 2.48
+  },
+  {
+   "arquivo": "IMG_4767_0_3.13.MOV",
+   "inicio": 0,
+   "duracao": 3.13
+  },
+  {
+   "arquivo": "IMG_3036_0_2.1.MOV",
+   "inicio": 0,
+   "duracao": 2.1
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Tinta acabando\nrápido?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 7.64
+  },
+  {
+   "texto": "1. Várias fotos na folha",
+   "y": 0.66,
+   "de": 7.64,
+   "ate": 12.32
+  },
+  {
+   "texto": "2. Qualidade certa",
+   "y": 0.66,
+   "de": 12.32,
+   "ate": 17.71
+  },
+  {
+   "texto": "3. Usar de vez em quando",
+   "y": 0.66,
+   "de": 17.71,
+   "ate": 23.32
+  },
+  {
+   "texto": "Comenta LISTA 👇",
+   "y": 0.66,
+   "de": 23.32
+  }
+ ]
+}

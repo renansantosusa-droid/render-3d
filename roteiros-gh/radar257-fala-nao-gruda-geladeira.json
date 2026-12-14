@@ -1,0 +1,75 @@
+{
+ "nome": "radar257-fala-nao-gruda-geladeira",
+ "obs": "D8-19 1412 nao-gruda-geladeira. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d8-19-1412e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_9227_1.8_3.37.MOV",
+   "inicio": 0,
+   "duracao": 3.37
+  },
+  {
+   "arquivo": "IMG_7726_0_3.29.MOV",
+   "inicio": 0,
+   "duracao": 3.29
+  },
+  {
+   "arquivo": "IMG_3470_0_3.12.MOV",
+   "inicio": 0,
+   "duracao": 3.12
+  },
+  {
+   "arquivo": "IMG_5135_0_2.36.MOV",
+   "inicio": 0,
+   "duracao": 2.36
+  },
+  {
+   "arquivo": "IMG_2202_0_3.28.MOV",
+   "inicio": 0,
+   "duracao": 3.28
+  },
+  {
+   "arquivo": "IMG_3559_2.5_4.78.MOV",
+   "inicio": 0,
+   "duracao": 4.78
+  },
+  {
+   "arquivo": "IMG_3409_0_2.53.MOV",
+   "inicio": 0,
+   "duracao": 2.53,
+   "zoom": 1.2,
+   "ancoraY": 0
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Foto ímã\nnão gruda?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 6.66
+  },
+  {
+   "texto": "1. Porta suja",
+   "y": 0.66,
+   "de": 6.66,
+   "ate": 12.14
+  },
+  {
+   "texto": "2. Superfície com textura",
+   "y": 0.66,
+   "de": 12.14,
+   "ate": 15.42
+  },
+  {
+   "texto": "3. Peça grande demais",
+   "y": 0.66,
+   "de": 15.42,
+   "ate": 20.2
+  },
+  {
+   "texto": "Comenta LISTA 👇",
+   "y": 0.66,
+   "de": 20.2
+  }
+ ]
+}

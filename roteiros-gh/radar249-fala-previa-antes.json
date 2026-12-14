@@ -1,0 +1,68 @@
+{
+ "nome": "radar249-fala-previa-antes",
+ "obs": "D8-11 1412 previa-antes. Audio enxuto.",
+ "audio": "dados/veecriativos/audios/fala-d8-11-1412e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3035_0_3.62.MOV",
+   "inicio": 0,
+   "duracao": 3.62
+  },
+  {
+   "arquivo": "IMG_4179_1_3.6.MOV",
+   "inicio": 0,
+   "duracao": 3.6
+  },
+  {
+   "arquivo": "IMG_3558_0_4.6.MOV",
+   "inicio": 0,
+   "duracao": 4.6
+  },
+  {
+   "arquivo": "IMG_7726_0_3.84.MOV",
+   "inicio": 0,
+   "duracao": 3.84
+  },
+  {
+   "arquivo": "IMG_3560_0_4.66.MOV",
+   "inicio": 0,
+   "duracao": 4.66
+  },
+  {
+   "arquivo": "IMG_3235_16_3.27.MOV",
+   "inicio": 0,
+   "duracao": 3.27
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Cliente mudou\ndepois de pronto?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 7.22
+  },
+  {
+   "texto": "1. Manda a prévia",
+   "y": 0.66,
+   "de": 7.22,
+   "ate": 11.82
+  },
+  {
+   "texto": "2. Confirma por escrito",
+   "y": 0.66,
+   "de": 11.82,
+   "ate": 15.66
+  },
+  {
+   "texto": "3. Avisa que não troca",
+   "y": 0.66,
+   "de": 15.66,
+   "ate": 20.32
+  },
+  {
+   "texto": "Comenta MÉTODO 👇",
+   "y": 0.66,
+   "de": 20.32
+  }
+ ]
+}
