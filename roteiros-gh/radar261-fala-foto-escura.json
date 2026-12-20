@@ -1,0 +1,70 @@
+{
+ "nome": "radar261-fala-foto-escura",
+ "obs": "20/12 leva dor/erro concreto. Voz Vee (ElevenLabs) enxuta. Palavra GABARITO.",
+ "audio": "dados/veecriativos/audios/fala-d9-261-2012e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3731_2.2_3.01.MOV",
+   "inicio": 0,
+   "duracao": 3.01
+  },
+  {
+   "arquivo": "IMG_5178_0_3.01.MOV",
+   "inicio": 0,
+   "duracao": 3.01
+  },
+  {
+   "arquivo": "IMG_3482_0_3.28.MOV",
+   "inicio": 0,
+   "duracao": 3.28,
+   "zoom": 1.18,
+   "ancoraY": 0
+  },
+  {
+   "arquivo": "IMG_2888_0_2.12.MOV",
+   "inicio": 0,
+   "duracao": 2.12
+  },
+  {
+   "arquivo": "IMG_2316_2_3.3.MOV",
+   "inicio": 0,
+   "duracao": 3.3
+  },
+  {
+   "arquivo": "IMG_2666_0.5_2.81.MOV",
+   "inicio": 0,
+   "duracao": 2.81
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Cliente mandou\nfoto escura?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 6.02
+  },
+  {
+   "texto": "1. Pede outra com luz",
+   "y": 0.66,
+   "de": 6.02,
+   "ate": 9.3
+  },
+  {
+   "texto": "2. Clareia no celular",
+   "y": 0.66,
+   "de": 9.3,
+   "ate": 11.42
+  },
+  {
+   "texto": "3. Avisa antes",
+   "y": 0.66,
+   "de": 11.42,
+   "ate": 14.72
+  },
+  {
+   "texto": "Comenta GABARITO 👇",
+   "y": 0.66,
+   "de": 14.72
+  }
+ ]
+}

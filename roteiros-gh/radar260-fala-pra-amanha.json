@@ -1,0 +1,70 @@
+{
+ "nome": "radar260-fala-pra-amanha",
+ "obs": "20/12 leva dor/erro concreto. Voz Vee (ElevenLabs) enxuta. Palavra MÉTODO.",
+ "audio": "dados/veecriativos/audios/fala-d9-260-2012e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3478_2_3.MOV",
+   "inicio": 0,
+   "duracao": 3
+  },
+  {
+   "arquivo": "IMG_3032_1_3.MOV",
+   "inicio": 0,
+   "duracao": 3
+  },
+  {
+   "arquivo": "IMG_4770_6.3_2.MOV",
+   "inicio": 0,
+   "duracao": 2,
+   "zoom": 1.5,
+   "ancoraY": 0.15
+  },
+  {
+   "arquivo": "IMG_3556_0_2.MOV",
+   "inicio": 0,
+   "duracao": 2
+  },
+  {
+   "arquivo": "IMG_3559_2.5_4.MOV",
+   "inicio": 0,
+   "duracao": 4
+  },
+  {
+   "arquivo": "IMG_4179_1_2.64.MOV",
+   "inicio": 0,
+   "duracao": 2.64
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Cliente quer\npra amanhã?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 6
+  },
+  {
+   "texto": "1. Confere a fila",
+   "y": 0.66,
+   "de": 6,
+   "ate": 8
+  },
+  {
+   "texto": "2. Prazo real",
+   "y": 0.66,
+   "de": 8,
+   "ate": 10
+  },
+  {
+   "texto": "3. Pede a foto agora",
+   "y": 0.66,
+   "de": 10,
+   "ate": 14
+  },
+  {
+   "texto": "Comenta MÉTODO 👇",
+   "y": 0.66,
+   "de": 14
+  }
+ ]
+}

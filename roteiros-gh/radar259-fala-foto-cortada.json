@@ -1,0 +1,68 @@
+{
+ "nome": "radar259-fala-foto-cortada",
+ "obs": "20/12 leva dor/erro concreto. Voz Vee (ElevenLabs) enxuta. Palavra GABARITO.",
+ "audio": "dados/veecriativos/audios/fala-d9-259-2012e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_7137_6_3.4.MOV",
+   "inicio": 0,
+   "duracao": 3.4
+  },
+  {
+   "arquivo": "IMG_3731_2.2_3.4.MOV",
+   "inicio": 0,
+   "duracao": 3.4
+  },
+  {
+   "arquivo": "IMG_2210_3_1.64.MOV",
+   "inicio": 0,
+   "duracao": 1.64
+  },
+  {
+   "arquivo": "IMG_5178_0_3.16.MOV",
+   "inicio": 0,
+   "duracao": 3.16
+  },
+  {
+   "arquivo": "IMG_3539_0_2.44.MOV",
+   "inicio": 0,
+   "duracao": 2.44
+  },
+  {
+   "arquivo": "IMG_2317_13_2.89.MOV",
+   "inicio": 0,
+   "duracao": 2.89
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Foto com a\ncabeça cortada?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 6.8
+  },
+  {
+   "texto": "1. Pede a foto inteira",
+   "y": 0.66,
+   "de": 6.8,
+   "ate": 8.44
+  },
+  {
+   "texto": "2. Molde com mais espaço",
+   "y": 0.66,
+   "de": 8.44,
+   "ate": 11.6
+  },
+  {
+   "texto": "3. Manda a prévia",
+   "y": 0.66,
+   "de": 11.6,
+   "ate": 14.04
+  },
+  {
+   "texto": "Comenta GABARITO 👇",
+   "y": 0.66,
+   "de": 14.04
+  }
+ ]
+}

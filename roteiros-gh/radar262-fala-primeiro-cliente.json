@@ -1,0 +1,68 @@
+{
+ "nome": "radar262-fala-primeiro-cliente",
+ "obs": "20/12 leva dor/erro concreto. Voz Vee (ElevenLabs) enxuta. Palavra MÉTODO.",
+ "audio": "dados/veecriativos/audios/fala-d9-262-2012e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3431_0_3.31.MOV",
+   "inicio": 0,
+   "duracao": 3.31
+  },
+  {
+   "arquivo": "IMG_7726_0_3.31.MOV",
+   "inicio": 0,
+   "duracao": 3.31
+  },
+  {
+   "arquivo": "IMG_2732_0_3.24.MOV",
+   "inicio": 0,
+   "duracao": 3.24
+  },
+  {
+   "arquivo": "IMG_3560_0_2.38.MOV",
+   "inicio": 0,
+   "duracao": 2.38
+  },
+  {
+   "arquivo": "IMG_3042_0_2.7.MOV",
+   "inicio": 0,
+   "duracao": 2.7
+  },
+  {
+   "arquivo": "IMG_3035_0_2.77.MOV",
+   "inicio": 0,
+   "duracao": 2.77
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Sem o primeiro\ncliente?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 6.62
+  },
+  {
+   "texto": "1. Dá 5 de presente",
+   "y": 0.66,
+   "de": 6.62,
+   "ate": 9.86
+  },
+  {
+   "texto": "2. Mostra na geladeira",
+   "y": 0.66,
+   "de": 9.86,
+   "ate": 12.24
+  },
+  {
+   "texto": "3. Avisa da encomenda",
+   "y": 0.66,
+   "de": 12.24,
+   "ate": 14.94
+  },
+  {
+   "texto": "Comenta MÉTODO 👇",
+   "y": 0.66,
+   "de": 14.94
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "nome": "radar264-fala-plastico-descolando",
+ "obs": "20/12 leva dor/erro concreto. Voz Vee (ElevenLabs) enxuta. Palavra LISTA.",
+ "audio": "dados/veecriativos/audios/fala-d9-264-2012e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3042_1_2.62.MOV",
+   "inicio": 0,
+   "duracao": 2.62
+  },
+  {
+   "arquivo": "IMG_3557_0_2.62.MOV",
+   "inicio": 0,
+   "duracao": 2.62
+  },
+  {
+   "arquivo": "IMG_4179_1_2.4.MOV",
+   "inicio": 0,
+   "duracao": 2.4
+  },
+  {
+   "arquivo": "IMG_3560_13_2.7.MOV",
+   "inicio": 0,
+   "duracao": 2.7
+  },
+  {
+   "arquivo": "IMG_2888_0_2.16.MOV",
+   "inicio": 0,
+   "duracao": 2.16
+  },
+  {
+   "arquivo": "IMG_2184_2.2_2.15.MOV",
+   "inicio": 0,
+   "duracao": 2.15
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Plástico\ndescolando?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 5.24
+  },
+  {
+   "texto": "1. Peça saiu do lugar",
+   "y": 0.66,
+   "de": 5.24,
+   "ate": 7.64
+  },
+  {
+   "texto": "2. Alavanca até o fim",
+   "y": 0.66,
+   "de": 7.64,
+   "ate": 10.34
+  },
+  {
+   "texto": "3. Poeira por baixo",
+   "y": 0.66,
+   "de": 10.34,
+   "ate": 12.5
+  },
+  {
+   "texto": "Comenta LISTA 👇",
+   "y": 0.66,
+   "de": 12.5
+  }
+ ]
+}

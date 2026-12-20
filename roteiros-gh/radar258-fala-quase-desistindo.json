@@ -1,0 +1,68 @@
+{
+ "nome": "radar258-fala-quase-desistindo",
+ "obs": "20/12 leva dor/erro concreto. Voz Vee (ElevenLabs) enxuta. Palavra MÉTODO.",
+ "audio": "dados/veecriativos/audios/fala-d9-258-2012e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3478_2_3.72.MOV",
+   "inicio": 0,
+   "duracao": 3.72
+  },
+  {
+   "arquivo": "IMG_3486_4_3.72.MOV",
+   "inicio": 0,
+   "duracao": 3.72
+  },
+  {
+   "arquivo": "IMG_3586_9_2.54.MOV",
+   "inicio": 0,
+   "duracao": 2.54
+  },
+  {
+   "arquivo": "IMG_3262_13_2.06.MOV",
+   "inicio": 0,
+   "duracao": 2.06
+  },
+  {
+   "arquivo": "IMG_3741_0_2.64.MOV",
+   "inicio": 0,
+   "duracao": 2.64
+  },
+  {
+   "arquivo": "IMG_3232_4_2.56.MOV",
+   "inicio": 0,
+   "duracao": 2.56
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Quase desistindo\nde vender?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 7.44
+  },
+  {
+   "texto": "1. Mostra pedido pronto",
+   "y": 0.66,
+   "de": 7.44,
+   "ate": 9.98
+  },
+  {
+   "texto": "2. Preço bem claro",
+   "y": 0.66,
+   "de": 9.98,
+   "ate": 12.04
+  },
+  {
+   "texto": "3. Chama quem te conhece",
+   "y": 0.66,
+   "de": 12.04,
+   "ate": 14.68
+  },
+  {
+   "texto": "Comenta MÉTODO 👇",
+   "y": 0.66,
+   "de": 14.68
+  }
+ ]
+}
