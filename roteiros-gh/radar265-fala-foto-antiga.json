@@ -1,0 +1,68 @@
+{
+ "nome": "radar265-fala-foto-antiga",
+ "obs": "20/12 leva dor/erro concreto. Voz Vee (ElevenLabs) enxuta. Palavra GABARITO.",
+ "audio": "dados/veecriativos/audios/fala-d9-265-2012e.mp3",
+ "trechos": [
+  {
+   "arquivo": "DNNV9901_0_3.03.MOV",
+   "inicio": 0,
+   "duracao": 3.03
+  },
+  {
+   "arquivo": "IMG_3556_0_3.03.MOV",
+   "inicio": 0,
+   "duracao": 3.03
+  },
+  {
+   "arquivo": "IMG_3426_1_3.08.MOV",
+   "inicio": 0,
+   "duracao": 3.08
+  },
+  {
+   "arquivo": "IMG_5178_0_2.92.MOV",
+   "inicio": 0,
+   "duracao": 2.92
+  },
+  {
+   "arquivo": "IMG_3586_9_3.14.MOV",
+   "inicio": 0,
+   "duracao": 3.14
+  },
+  {
+   "arquivo": "IMG_2197_0_2.88.MOV",
+   "inicio": 0,
+   "duracao": 2.88
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Foto antiga\nvira foto ímã?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 6.06
+  },
+  {
+   "texto": "1. Foto sem reflexo",
+   "y": 0.66,
+   "de": 6.06,
+   "ate": 9.14
+  },
+  {
+   "texto": "2. Recorta o rosto",
+   "y": 0.66,
+   "de": 9.14,
+   "ate": 12.06
+  },
+  {
+   "texto": "3. Avisa a qualidade",
+   "y": 0.66,
+   "de": 12.06,
+   "ate": 15.2
+  },
+  {
+   "texto": "Comenta GABARITO 👇",
+   "y": 0.66,
+   "de": 15.2
+  }
+ ]
+}

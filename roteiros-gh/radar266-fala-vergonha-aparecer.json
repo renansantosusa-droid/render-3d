@@ -1,0 +1,68 @@
+{
+ "nome": "radar266-fala-vergonha-aparecer",
+ "obs": "20/12 leva dor/erro concreto. Voz Vee (ElevenLabs) enxuta. Palavra MÉTODO.",
+ "audio": "dados/veecriativos/audios/fala-d9-266-2012e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3034_0_3.54.MOV",
+   "inicio": 0,
+   "duracao": 3.54
+  },
+  {
+   "arquivo": "IMG_3032_1_3.54.MOV",
+   "inicio": 0,
+   "duracao": 3.54
+  },
+  {
+   "arquivo": "IMG_3232_4_2.6.MOV",
+   "inicio": 0,
+   "duracao": 2.6
+  },
+  {
+   "arquivo": "IMG_3731_2.5_2.8.MOV",
+   "inicio": 0,
+   "duracao": 2.8
+  },
+  {
+   "arquivo": "IMG_3539_0_2.48.MOV",
+   "inicio": 0,
+   "duracao": 2.48
+  },
+  {
+   "arquivo": "IMG_3256_0_2.57.MOV",
+   "inicio": 0,
+   "duracao": 2.57
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Vergonha de\naparecer?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 7.08
+  },
+  {
+   "texto": "1. Filma só as mãos",
+   "y": 0.66,
+   "de": 7.08,
+   "ate": 9.68
+  },
+  {
+   "texto": "2. Mostra o pronto",
+   "y": 0.66,
+   "de": 9.68,
+   "ate": 12.48
+  },
+  {
+   "texto": "3. Como pedir",
+   "y": 0.66,
+   "de": 12.48,
+   "ate": 14.96
+  },
+  {
+   "texto": "Comenta MÉTODO 👇",
+   "y": 0.66,
+   "de": 14.96
+  }
+ ]
+}

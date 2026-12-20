@@ -1,0 +1,65 @@
+{
+ "nome": "radar268-fala-medo-comprar",
+ "obs": "20/12 leva dor/erro concreto. Voz Vee (ElevenLabs) enxuta. Palavra MÉTODO.",
+ "audio": "dados/veecriativos/audios/fala-d9-268-2012e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_2732_0_4.52.MOV",
+   "inicio": 0,
+   "duracao": 4.52
+  },
+  {
+   "arquivo": "IMG_3556_0_3.54.MOV",
+   "inicio": 0,
+   "duracao": 3.54
+  },
+  {
+   "arquivo": "IMG_3482_0_2.48.MOV",
+   "inicio": 0,
+   "duracao": 2.48,
+   "zoom": 1.18,
+   "ancoraY": 0
+  },
+  {
+   "arquivo": "IMG_3741_0_3.18.MOV",
+   "inicio": 0,
+   "duracao": 3.18
+  },
+  {
+   "arquivo": "IMG_2194_0_2.79.MOV",
+   "inicio": 0,
+   "duracao": 2.79
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Medo de comprar\ne não vender?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 4.52
+  },
+  {
+   "texto": "1. Começa pelo básico",
+   "y": 0.66,
+   "de": 4.52,
+   "ate": 8.06
+  },
+  {
+   "texto": "2. Testa com conhecidos",
+   "y": 0.66,
+   "de": 8.06,
+   "ate": 10.54
+  },
+  {
+   "texto": "3. Compra com pedido",
+   "y": 0.66,
+   "de": 10.54,
+   "ate": 13.72
+  },
+  {
+   "texto": "Comenta MÉTODO 👇",
+   "y": 0.66,
+   "de": 13.72
+  }
+ ]
+}

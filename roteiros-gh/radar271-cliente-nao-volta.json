@@ -1,0 +1,62 @@
+{
+ "nome": "radar271-cliente-nao-volta",
+ "obs": "20/12 leva dor/erro concreto. SEM voz (creditos ElevenLabs acabando); musica entra no agendamento. Palavra MÉTODO",
+ "trechos": [
+  {
+   "arquivo": "IMG_3235_0_3.4.MOV",
+   "inicio": 0,
+   "duracao": 3.4
+  },
+  {
+   "arquivo": "IMG_3426_1_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "IMG_3035_0_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "IMG_4168_44_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "IMG_3558_0_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Cliente não\nvolta?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 3.4
+  },
+  {
+   "texto": "1. Msg quando receber",
+   "y": 0.66,
+   "de": 3.4,
+   "ate": 6.6
+  },
+  {
+   "texto": "2. Foto na geladeira",
+   "y": 0.66,
+   "de": 6.6,
+   "ate": 9.8
+  },
+  {
+   "texto": "3. Avisa das datas",
+   "y": 0.66,
+   "de": 9.8,
+   "ate": 13
+  },
+  {
+   "texto": "Comenta MÉTODO 👇",
+   "y": 0.66,
+   "de": 13
+  }
+ ]
+}

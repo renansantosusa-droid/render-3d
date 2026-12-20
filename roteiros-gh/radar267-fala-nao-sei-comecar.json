@@ -1,0 +1,63 @@
+{
+ "nome": "radar267-fala-nao-sei-comecar",
+ "obs": "20/12 leva dor/erro concreto. Voz Vee (ElevenLabs) enxuta. Palavra MÉTODO.",
+ "audio": "dados/veecriativos/audios/fala-d9-267-2012e.mp3",
+ "trechos": [
+  {
+   "arquivo": "IMG_3559_2.5_4.76.MOV",
+   "inicio": 0,
+   "duracao": 4.76
+  },
+  {
+   "arquivo": "IMG_3042_0_2.61.MOV",
+   "inicio": 0,
+   "duracao": 2.61
+  },
+  {
+   "arquivo": "IMG_2202_0_3.39.MOV",
+   "inicio": 0,
+   "duracao": 3.39
+  },
+  {
+   "arquivo": "IMG_3560_0_2.96.MOV",
+   "inicio": 0,
+   "duracao": 2.96
+  },
+  {
+   "arquivo": "IMG_4168_44_2.71.MOV",
+   "inicio": 0,
+   "duracao": 2.71
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Não sabe por\nonde começar?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 4.76
+  },
+  {
+   "texto": "1. Testa com 5 fotos",
+   "y": 0.66,
+   "de": 4.76,
+   "ate": 7.37
+  },
+  {
+   "texto": "2. Repete a montagem",
+   "y": 0.66,
+   "de": 7.37,
+   "ate": 10.76
+  },
+  {
+   "texto": "3. Entrega o primeiro",
+   "y": 0.66,
+   "de": 10.76,
+   "ate": 13.72
+  },
+  {
+   "texto": "Comenta MÉTODO 👇",
+   "y": 0.66,
+   "de": 13.72
+  }
+ ]
+}

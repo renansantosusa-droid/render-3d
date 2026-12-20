@@ -1,0 +1,62 @@
+{
+ "nome": "radar270-trocou-pedido",
+ "obs": "20/12 leva dor/erro concreto. SEM voz (creditos ElevenLabs acabando); musica entra no agendamento. Palavra MÉTODO",
+ "trechos": [
+  {
+   "arquivo": "IMG_2666_0.5_3.4.MOV",
+   "inicio": 0,
+   "duracao": 3.4
+  },
+  {
+   "arquivo": "IMG_3261_11_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "IMG_3478_2_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "IMG_3586_9_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "IMG_2316_2_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Trocou a foto\nde cliente?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 3.4
+  },
+  {
+   "texto": "1. Pasta por cliente",
+   "y": 0.66,
+   "de": 3.4,
+   "ate": 6.6
+  },
+  {
+   "texto": "2. Nome em cada folha",
+   "y": 0.66,
+   "de": 6.6,
+   "ate": 9.8
+  },
+  {
+   "texto": "3. Confere antes",
+   "y": 0.66,
+   "de": 9.8,
+   "ate": 13
+  },
+  {
+   "texto": "Comenta MÉTODO 👇",
+   "y": 0.66,
+   "de": 13
+  }
+ ]
+}
