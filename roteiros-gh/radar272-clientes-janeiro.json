@@ -1,0 +1,62 @@
+{
+ "nome": "radar272-clientes-janeiro",
+ "obs": "26/12 VPS fora: takes tirados dos compilados do PC. Sem voz, musica no agendamento, CTA link na bio",
+ "trechos": [
+  {
+   "arquivo": "compilado12_17.8_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado13_30.3_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado12_5_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado14_14.7_2.8.MOV",
+   "inicio": 0,
+   "duracao": 2.8
+  },
+  {
+   "arquivo": "compilado12_58.9_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Sem ideia de quem\nprocurar em janeiro?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 3.2
+  },
+  {
+   "texto": "1. Escolas",
+   "y": 0.66,
+   "de": 3.2,
+   "ate": 6.4
+  },
+  {
+   "texto": "2. Empresas",
+   "y": 0.66,
+   "de": 6.4,
+   "ate": 9.6
+  },
+  {
+   "texto": "3. Aniversários",
+   "y": 0.66,
+   "de": 9.6,
+   "ate": 12.4
+  },
+  {
+   "texto": "Leia a legenda 👇",
+   "y": 0.66,
+   "de": 12.4
+  }
+ ]
+}

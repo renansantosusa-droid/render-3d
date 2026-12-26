@@ -1,0 +1,62 @@
+{
+ "nome": "radar273-antes-de-2027",
+ "obs": "26/12 VPS fora: takes tirados dos compilados do PC. Sem voz, musica no agendamento, CTA link na bio",
+ "trechos": [
+  {
+   "arquivo": "compilado19_40.9_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado19_58.9_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado12_14.7_2.8.MOV",
+   "inicio": 0,
+   "duracao": 2.8
+  },
+  {
+   "arquivo": "compilado12_36.9_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado12_30.3_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Faz isso antes\nde 2027 começar",
+   "y": 0.66,
+   "de": 0,
+   "ate": 3.2
+  },
+  {
+   "texto": "1. Conta o estoque",
+   "y": 0.66,
+   "de": 3.2,
+   "ate": 6.4
+  },
+  {
+   "texto": "2. Separa as peças",
+   "y": 0.66,
+   "de": 6.4,
+   "ate": 9.2
+  },
+  {
+   "texto": "3. Revisa o preço",
+   "y": 0.66,
+   "de": 9.2,
+   "ate": 12.4
+  },
+  {
+   "texto": "Leia a legenda 👇",
+   "y": 0.66,
+   "de": 12.4
+  }
+ ]
+}

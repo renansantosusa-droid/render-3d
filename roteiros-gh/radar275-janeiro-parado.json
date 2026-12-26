@@ -1,0 +1,62 @@
+{
+ "nome": "radar275-janeiro-parado",
+ "obs": "26/12 VPS fora: takes tirados dos compilados do PC. Sem voz, musica no agendamento, CTA link na bio",
+ "trechos": [
+  {
+   "arquivo": "compilado12_25.5_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado19_21.5_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado19_25.5_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado13_5_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado12_62.4_2.3.MOV",
+   "inicio": 0,
+   "duracao": 2.3
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Janeiro parado\nno foto ímã?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 3.2
+  },
+  {
+   "texto": "1. Chama quem comprou",
+   "y": 0.66,
+   "de": 3.2,
+   "ate": 6.4
+  },
+  {
+   "texto": "2. Mostra os bastidores",
+   "y": 0.66,
+   "de": 6.4,
+   "ate": 9.6
+  },
+  {
+   "texto": "3. Monta uma oferta",
+   "y": 0.66,
+   "de": 9.6,
+   "ate": 12.8
+  },
+  {
+   "texto": "Leia a legenda 👇",
+   "y": 0.66,
+   "de": 12.8
+  }
+ ]
+}

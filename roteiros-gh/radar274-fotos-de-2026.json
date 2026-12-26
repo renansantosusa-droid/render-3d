@@ -1,0 +1,39 @@
+{
+ "nome": "radar274-fotos-de-2026",
+ "obs": "26/12 VPS fora: takes tirados dos compilados do PC. Sem voz, musica no agendamento, CTA link na bio",
+ "trechos": [
+  {
+   "arquivo": "compilado19_30.3_3.4.MOV",
+   "inicio": 0,
+   "duracao": 3.4
+  },
+  {
+   "arquivo": "compilado19_36.9_3.5.MOV",
+   "inicio": 0,
+   "duracao": 3.5
+  },
+  {
+   "arquivo": "compilado19_0.1_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado19_62.4_2.3.MOV",
+   "inicio": 0,
+   "duracao": 2.3
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Quantas fotos de 2026\nvão ficar só no celular?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 10.1
+  },
+  {
+   "texto": "Leia a legenda 👇",
+   "y": 0.66,
+   "de": 10.1
+  }
+ ]
+}

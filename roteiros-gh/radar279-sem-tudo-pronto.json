@@ -1,0 +1,39 @@
+{
+ "nome": "radar279-sem-tudo-pronto",
+ "obs": "26/12 VPS fora: takes tirados dos compilados do PC. Sem voz, musica no agendamento, CTA link na bio",
+ "trechos": [
+  {
+   "arquivo": "compilado12_21.5_3.4.MOV",
+   "inicio": 0,
+   "duracao": 3.4
+  },
+  {
+   "arquivo": "compilado13_11.6_2.8.MOV",
+   "inicio": 0,
+   "duracao": 2.8
+  },
+  {
+   "arquivo": "compilado12_36.9_3.4.MOV",
+   "inicio": 0,
+   "duracao": 3.4
+  },
+  {
+   "arquivo": "compilado14_58.9_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Você não precisa começar\n2027 com tudo pronto",
+   "y": 0.66,
+   "de": 0,
+   "ate": 9.6
+  },
+  {
+   "texto": "Leia a legenda 👇",
+   "y": 0.66,
+   "de": 9.6
+  }
+ ]
+}

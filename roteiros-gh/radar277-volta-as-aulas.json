@@ -1,0 +1,62 @@
+{
+ "nome": "radar277-volta-as-aulas",
+ "obs": "26/12 VPS fora: takes tirados dos compilados do PC. Sem voz, musica no agendamento, CTA link na bio",
+ "trechos": [
+  {
+   "arquivo": "compilado14_36.9_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado12_41_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado19_17.8_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado12_34_2.6.MOV",
+   "inicio": 0,
+   "duracao": 2.6
+  },
+  {
+   "arquivo": "compilado13_62.4_2.3.MOV",
+   "inicio": 0,
+   "duracao": 2.3
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Volta às aulas\ntambém vende foto ímã",
+   "y": 0.66,
+   "de": 0,
+   "ate": 3.2
+  },
+  {
+   "texto": "1. O primeiro dia",
+   "y": 0.66,
+   "de": 3.2,
+   "ate": 6.4
+  },
+  {
+   "texto": "2. A foto da turma",
+   "y": 0.66,
+   "de": 6.4,
+   "ate": 9.6
+  },
+  {
+   "texto": "3. A professora nova",
+   "y": 0.66,
+   "de": 9.6,
+   "ate": 12.2
+  },
+  {
+   "texto": "Leia a legenda 👇",
+   "y": 0.66,
+   "de": 12.2
+  }
+ ]
+}

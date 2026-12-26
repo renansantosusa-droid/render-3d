@@ -1,0 +1,62 @@
+{
+ "nome": "radar276-fotos-de-ferias",
+ "obs": "26/12 VPS fora: takes tirados dos compilados do PC. Sem voz, musica no agendamento, CTA link na bio",
+ "trechos": [
+  {
+   "arquivo": "compilado13_17.8_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado14_30.3_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado13_40.9_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado14_54.7_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado19_62.4_2.3.MOV",
+   "inicio": 0,
+   "duracao": 2.3
+  }
+ ],
+ "textos": [
+  {
+   "texto": "3 fotos de férias\npra virar foto ímã",
+   "y": 0.66,
+   "de": 0,
+   "ate": 3.2
+  },
+  {
+   "texto": "1. Todo mundo junto",
+   "y": 0.66,
+   "de": 3.2,
+   "ate": 6.4
+  },
+  {
+   "texto": "2. A mais espontânea",
+   "y": 0.66,
+   "de": 6.4,
+   "ate": 9.6
+  },
+  {
+   "texto": "3. A do último dia",
+   "y": 0.66,
+   "de": 9.6,
+   "ate": 12.8
+  },
+  {
+   "texto": "Leia a legenda 👇",
+   "y": 0.66,
+   "de": 12.8
+  }
+ ]
+}
