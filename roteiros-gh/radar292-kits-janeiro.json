@@ -1,0 +1,62 @@
+{
+ "nome": "radar292-kits-janeiro",
+ "obs": "27/12 VPS fora: takes dos compilados do PC. Sem voz, musica no agendamento, CTA link na bio",
+ "trechos": [
+  {
+   "arquivo": "compilado15_21.7_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado17_15.8_2.2.MOV",
+   "inicio": 0,
+   "duracao": 2.2
+  },
+  {
+   "arquivo": "compilado18_41.95_2.25.MOV",
+   "inicio": 0,
+   "duracao": 2.25
+  },
+  {
+   "arquivo": "compilado16_50.6_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado11_30.4_3.MOV",
+   "inicio": 0,
+   "duracao": 3
+  }
+ ],
+ "textos": [
+  {
+   "texto": "3 kits de foto ímã\npra oferecer em janeiro",
+   "y": 0.66,
+   "de": 0,
+   "ate": 3.2
+  },
+  {
+   "texto": "1. Kit férias",
+   "y": 0.66,
+   "de": 3.2,
+   "ate": 5.4
+  },
+  {
+   "texto": "2. Kit família",
+   "y": 0.66,
+   "de": 5.4,
+   "ate": 7.65
+  },
+  {
+   "texto": "3. Kit escola",
+   "y": 0.66,
+   "de": 7.65,
+   "ate": 10.85
+  },
+  {
+   "texto": "Leia a legenda 👇",
+   "y": 0.66,
+   "de": 10.85
+  }
+ ]
+}

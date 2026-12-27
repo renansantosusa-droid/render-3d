@@ -1,0 +1,62 @@
+{
+ "nome": "radar280-primeira-semana",
+ "obs": "27/12 VPS fora: takes dos compilados do PC. Sem voz, musica no agendamento, CTA link na bio",
+ "trechos": [
+  {
+   "arquivo": "compilado15_11.7_2.8.MOV",
+   "inicio": 0,
+   "duracao": 2.8
+  },
+  {
+   "arquivo": "compilado16_62.6_2.2.MOV",
+   "inicio": 0,
+   "duracao": 2.2
+  },
+  {
+   "arquivo": "compilado16_11.7_2.9.MOV",
+   "inicio": 0,
+   "duracao": 2.9
+  },
+  {
+   "arquivo": "compilado18_44.5_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado11_14.9_2.8.MOV",
+   "inicio": 0,
+   "duracao": 2.8
+  }
+ ],
+ "textos": [
+  {
+   "texto": "O que postar na\nprimeira semana do ano?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 2.8
+  },
+  {
+   "texto": "1. Um pedido pronto",
+   "y": 0.66,
+   "de": 2.8,
+   "ate": 5
+  },
+  {
+   "texto": "2. Você montando",
+   "y": 0.66,
+   "de": 5,
+   "ate": 7.9
+  },
+  {
+   "texto": "3. Como encomendar",
+   "y": 0.66,
+   "de": 7.9,
+   "ate": 11.1
+  },
+  {
+   "texto": "Leia a legenda 👇",
+   "y": 0.66,
+   "de": 11.1
+  }
+ ]
+}

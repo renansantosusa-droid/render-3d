@@ -1,0 +1,62 @@
+{
+ "nome": "radar288-antes-de-cortar",
+ "obs": "27/12 VPS fora: takes dos compilados do PC. Sem voz, musica no agendamento, CTA link na bio",
+ "trechos": [
+  {
+   "arquivo": "compilado17_46.4_3.3.MOV",
+   "inicio": 0,
+   "duracao": 3.3
+  },
+  {
+   "arquivo": "compilado18_53.7_2.5.MOV",
+   "inicio": 0,
+   "duracao": 2.5
+  },
+  {
+   "arquivo": "compilado18_67.2_2.3.MOV",
+   "inicio": 0,
+   "duracao": 2.3
+  },
+  {
+   "arquivo": "compilado17_57.1_2.6.MOV",
+   "inicio": 0,
+   "duracao": 2.6
+  },
+  {
+   "arquivo": "compilado17_53.4_3.MOV",
+   "inicio": 0,
+   "duracao": 3
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Antes de cortar a foto,\nconfere isso",
+   "y": 0.66,
+   "de": 0,
+   "ate": 3.3
+  },
+  {
+   "texto": "1. O tamanho",
+   "y": 0.66,
+   "de": 3.3,
+   "ate": 5.8
+  },
+  {
+   "texto": "2. A sobra na borda",
+   "y": 0.66,
+   "de": 5.8,
+   "ate": 8.1
+  },
+  {
+   "texto": "3. A posição do rosto",
+   "y": 0.66,
+   "de": 8.1,
+   "ate": 10.7
+  },
+  {
+   "texto": "Leia a legenda 👇",
+   "y": 0.66,
+   "de": 10.7
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "nome": "radar290-precisa-de-uma-mesa",
+ "obs": "27/12 VPS fora: takes dos compilados do PC. Sem voz, musica no agendamento, CTA link na bio",
+ "trechos": [
+  {
+   "arquivo": "compilado16_34.3_2.5.MOV",
+   "inicio": 0,
+   "duracao": 2.5
+  },
+  {
+   "arquivo": "compilado11_34.2_2.5.MOV",
+   "inicio": 0,
+   "duracao": 2.5
+  },
+  {
+   "arquivo": "compilado18_31.4_2.8.MOV",
+   "inicio": 0,
+   "duracao": 2.8
+  },
+  {
+   "arquivo": "compilado17_41.95_2.8.MOV",
+   "inicio": 0,
+   "duracao": 2.8
+  },
+  {
+   "arquivo": "compilado16_14.9_2.7.MOV",
+   "inicio": 0,
+   "duracao": 2.7
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Você não precisa de uma loja\npra começar",
+   "y": 0.66,
+   "de": 0,
+   "ate": 10.6
+  },
+  {
+   "texto": "Leia a legenda 👇",
+   "y": 0.66,
+   "de": 10.6
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "nome": "radar293-2026-em-uma-foto",
+ "obs": "27/12 VPS fora: takes dos compilados do PC. Sem voz, musica no agendamento, CTA link na bio",
+ "trechos": [
+  {
+   "arquivo": "compilado17_0.3_3.3.MOV",
+   "inicio": 0,
+   "duracao": 3.3
+  },
+  {
+   "arquivo": "compilado17_68.5_1.8.MOV",
+   "inicio": 0,
+   "duracao": 1.8
+  },
+  {
+   "arquivo": "compilado16_55.2_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado14_62.6_2.2.MOV",
+   "inicio": 0,
+   "duracao": 2.2
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Se 2026 coubesse em\numa foto, qual seria?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 8.3
+  },
+  {
+   "texto": "Leia a legenda 👇",
+   "y": 0.66,
+   "de": 8.3
+  }
+ ]
+}

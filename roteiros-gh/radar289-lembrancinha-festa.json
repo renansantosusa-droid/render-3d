@@ -1,0 +1,62 @@
+{
+ "nome": "radar289-lembrancinha-festa",
+ "obs": "27/12 VPS fora: takes dos compilados do PC. Sem voz, musica no agendamento, CTA link na bio",
+ "trechos": [
+  {
+   "arquivo": "compilado11_54.6_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado16_62.6_2.2.MOV",
+   "inicio": 0,
+   "duracao": 2.2
+  },
+  {
+   "arquivo": "compilado18_69.8_2.MOV",
+   "inicio": 0,
+   "duracao": 2
+  },
+  {
+   "arquivo": "compilado17_26.15_2.1.MOV",
+   "inicio": 0,
+   "duracao": 2.1
+  },
+  {
+   "arquivo": "compilado19_62.5_2.2.MOV",
+   "inicio": 0,
+   "duracao": 2.2
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Lembrancinha de festa\nque vai pra geladeira",
+   "y": 0.66,
+   "de": 0,
+   "ate": 3.2
+  },
+  {
+   "texto": "1. Foto do aniversariante",
+   "y": 0.66,
+   "de": 3.2,
+   "ate": 5.4
+  },
+  {
+   "texto": "2. Nome e data",
+   "y": 0.66,
+   "de": 5.4,
+   "ate": 7.4
+  },
+  {
+   "texto": "3. Foto com o convidado",
+   "y": 0.66,
+   "de": 7.4,
+   "ate": 9.5
+  },
+  {
+   "texto": "Leia a legenda 👇",
+   "y": 0.66,
+   "de": 9.5
+  }
+ ]
+}

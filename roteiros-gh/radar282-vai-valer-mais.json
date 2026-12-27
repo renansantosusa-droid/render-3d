@@ -1,0 +1,44 @@
+{
+ "nome": "radar282-vai-valer-mais",
+ "obs": "27/12 VPS fora: takes dos compilados do PC. Sem voz, musica no agendamento, CTA link na bio",
+ "trechos": [
+  {
+   "arquivo": "compilado17_68.5_1.8.MOV",
+   "inicio": 0,
+   "duracao": 1.8
+  },
+  {
+   "arquivo": "compilado18_69.8_2.MOV",
+   "inicio": 0,
+   "duracao": 2
+  },
+  {
+   "arquivo": "compilado17_26.15_2.1.MOV",
+   "inicio": 0,
+   "duracao": 2.1
+  },
+  {
+   "arquivo": "compilado16_37.1_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado14_62.6_2.2.MOV",
+   "inicio": 0,
+   "duracao": 2.2
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Um dia essa foto vai valer\nmais do que você imagina",
+   "y": 0.66,
+   "de": 0,
+   "ate": 9.1
+  },
+  {
+   "texto": "Leia a legenda 👇",
+   "y": 0.66,
+   "de": 9.1
+  }
+ ]
+}

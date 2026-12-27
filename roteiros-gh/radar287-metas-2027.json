@@ -1,0 +1,62 @@
+{
+ "nome": "radar287-metas-2027",
+ "obs": "27/12 VPS fora: takes dos compilados do PC. Sem voz, musica no agendamento, CTA link na bio",
+ "trechos": [
+  {
+   "arquivo": "compilado17_50.6_2.5.MOV",
+   "inicio": 0,
+   "duracao": 2.5
+  },
+  {
+   "arquivo": "compilado16_37.1_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado16_59.2_3.1.MOV",
+   "inicio": 0,
+   "duracao": 3.1
+  },
+  {
+   "arquivo": "compilado16_50.6_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado15_11.7_2.8.MOV",
+   "inicio": 0,
+   "duracao": 2.8
+  }
+ ],
+ "textos": [
+  {
+   "texto": "3 metas simples\nde foto ímã pra janeiro",
+   "y": 0.66,
+   "de": 0,
+   "ate": 2.5
+  },
+  {
+   "texto": "1. Praticar a montagem",
+   "y": 0.66,
+   "de": 2.5,
+   "ate": 5.7
+  },
+  {
+   "texto": "2. Mostrar pra 5 pessoas",
+   "y": 0.66,
+   "de": 5.7,
+   "ate": 8.8
+  },
+  {
+   "texto": "3. Fechar 1 encomenda",
+   "y": 0.66,
+   "de": 8.8,
+   "ate": 12
+  },
+  {
+   "texto": "Leia a legenda 👇",
+   "y": 0.66,
+   "de": 12
+  }
+ ]
+}

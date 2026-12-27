@@ -1,0 +1,62 @@
+{
+ "nome": "radar285-foto-do-pet",
+ "obs": "27/12 VPS fora: takes dos compilados do PC. Sem voz, musica no agendamento, CTA link na bio",
+ "trechos": [
+  {
+   "arquivo": "compilado11_37_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado18_4.4_2.4.MOV",
+   "inicio": 0,
+   "duracao": 2.4
+  },
+  {
+   "arquivo": "compilado15_30.5_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado18_9.7_2.5.MOV",
+   "inicio": 0,
+   "duracao": 2.5
+  },
+  {
+   "arquivo": "compilado17_65.9_2.3.MOV",
+   "inicio": 0,
+   "duracao": 2.3
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Foto de pet\nno foto ímã?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 3.2
+  },
+  {
+   "texto": "1. Perto da janela",
+   "y": 0.66,
+   "de": 3.2,
+   "ate": 5.6
+  },
+  {
+   "texto": "2. Na altura dos olhos",
+   "y": 0.66,
+   "de": 5.6,
+   "ate": 8.8
+  },
+  {
+   "texto": "3. Olhando pra câmera",
+   "y": 0.66,
+   "de": 8.8,
+   "ate": 11.3
+  },
+  {
+   "texto": "Leia a legenda 👇",
+   "y": 0.66,
+   "de": 11.3
+  }
+ ]
+}

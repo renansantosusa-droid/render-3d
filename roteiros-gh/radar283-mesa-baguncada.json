@@ -1,0 +1,62 @@
+{
+ "nome": "radar283-mesa-baguncada",
+ "obs": "27/12 VPS fora: takes dos compilados do PC. Sem voz, musica no agendamento, CTA link na bio",
+ "trechos": [
+  {
+   "arquivo": "compilado17_53.4_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado18_15.8_2.2.MOV",
+   "inicio": 0,
+   "duracao": 2.2
+  },
+  {
+   "arquivo": "compilado18_50_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado18_31.4_3.2.MOV",
+   "inicio": 0,
+   "duracao": 3.2
+  },
+  {
+   "arquivo": "compilado15_21.7_3.MOV",
+   "inicio": 0,
+   "duracao": 3
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Mesa bagunçada\natrasa o seu pedido?",
+   "y": 0.66,
+   "de": 0,
+   "ate": 3.2
+  },
+  {
+   "texto": "1. Bases num pote",
+   "y": 0.66,
+   "de": 3.2,
+   "ate": 5.4
+  },
+  {
+   "texto": "2. Fotos já cortadas",
+   "y": 0.66,
+   "de": 5.4,
+   "ate": 8.6
+  },
+  {
+   "texto": "3. Um pedido por vez",
+   "y": 0.66,
+   "de": 8.6,
+   "ate": 11.8
+  },
+  {
+   "texto": "Leia a legenda 👇",
+   "y": 0.66,
+   "de": 11.8
+  }
+ ]
+}
