@@ -1,0 +1,30 @@
+name: Render HQ
+on:
+  workflow_dispatch:
+    inputs:
+      cena: { required: true }
+      partes: { description: 'JSON: ["quadros 0.3 24","parte 0 15 48",...] (sem o nome da cena: modo e o resto)', required: true }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        p: ${{ fromJSON(inputs.partes) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install chromium
+      - env: { CENA: "${{ inputs.cena }}", P: "${{ matrix.p }}" }
+        run: |
+          set -- $P
+          M=$1; shift
+          node render-hq.mjs "$M" "$CENA" "$@"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hq-${{ strategy.job-index }}
+          path: saida/*.png
+          retention-days: 2
