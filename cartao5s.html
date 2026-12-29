@@ -5,7 +5,7 @@
 html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}canvas{display:block}
 #leg{position:absolute;left:0;top:286px;width:1080px;text-align:center;font:600 68px/95px Nunito;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.65),0 0 34px rgba(0,0,0,.4)}
 #leg .l{height:95px;white-space:nowrap}
-#leg .w{display:inline-block;position:relative;margin:0 9px}
+#leg .w{display:inline-block;position:relative;z-index:0;margin:0 10.5px}
 #leg .cx{position:absolute;left:-16px;top:7px;bottom:5px;background:rgba(52,62,150,.42);border:3px solid #5f82e8;box-sizing:border-box;z-index:-1}
 #leg .cx i{position:absolute;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid #4a6fe0;margin:-10px}
 </style>
@@ -59,16 +59,16 @@ const injeta = (m, corpo, emis) => { m.onBeforeCompile = (s) => { Object.assign(
   s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vObj;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvObj=position;");
   s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\n" + comum).replace("#include <clipping_planes_fragment>", corpo).replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\n" + emis); };
   m.customProgramCacheKey = () => corpo + emis; return m; };
-const LUZ = "totalEmissiveRadiance += vec3(1.,.62,.24)*(1.25*smoothstep(.17,.08,abs(d))+.55*exp(-d*d*9.));";
+const LUZ = "totalEmissiveRadiance += vec3(1.,.50,.17)*(.78*smoothstep(.2,.07,abs(d))+.16*exp(-d*d*7.));";
 const escovado = tela(2048, 1292, (c, w, h) => {
   c.fillStyle = "#8d8f96"; c.fillRect(0, 0, w, h);
-  for (let i = 0; i < 15000; i++) { const cl = rnd() < .5; c.fillStyle = cl ? `rgba(255,255,255,${rnd() * .13})` : `rgba(0,0,0,${rnd() * .17})`; c.fillRect(rnd() * w * 1.3 - w * .3, rnd() * h, 80 + rnd() * 750, .6 + rnd() * 1.5); }
+  for (let i = 0; i < 15000; i++) { const cl = rnd() < .5; c.fillStyle = cl ? `rgba(255,255,255,${rnd() * .10})` : `rgba(0,0,0,${rnd() * .12})`; c.fillRect(rnd() * w * 1.3 - w * .3, rnd() * h, 80 + rnd() * 750, .6 + rnd() * 1.5); }
 });
 add(new THREE.ExtrudeGeometry(ret(CW - .02, CH - .02, .34), { depth: .05, bevelEnabled: true, bevelSize: .01, bevelThickness: .01, curveSegments: 16 }), mat(0x23242a, { metalness: .8, roughness: .35 }), 0, 0, -.06, cartao);
-add(placa(CW, CH, .34), injeta(mat(0x5a5d68, { map: escovado, bumpMap: escovado, bumpScale: .6, metalness: .92, roughness: .46, anisotropy: .75, anisotropyRotation: Math.PI / 2 }),
+add(placa(CW, CH, .34), injeta(mat(0x4c515f, { map: escovado, bumpMap: escovado, bumpScale: .6, metalness: .92, roughness: .46, anisotropy: .75, anisotropyRotation: Math.PI / 2 }),
   "float d=dLinha(); if(d<0.) discard;",
   `float ri=texture2D(map,vMapUv).g; float e=vObj.x*.8+vObj.y*.75;
-   totalEmissiveRadiance += vec3(.30,.31,.35)*exp(-pow((e+uBrilho)/1.9,2.))*pow(ri*2.1,1.6)*.55;
+   totalEmissiveRadiance += vec3(.25,.275,.34)*exp(-pow((e+uBrilho)/2.1,2.))*pow(ri*1.9,1.2)*.62 + vec3(.012,.016,.028);
    float f=(vObj.x+vObj.y*.5-uFaixa); totalEmissiveRadiance += vec3(.62,.58,.52)*exp(-pow(f/.62,2.))*(.35+ri*1.1);
    ${LUZ}`), 0, 0, .02, cartao);
 add(placa(CW, CH, .34), injeta(mat(0x0d070b, { roughness: .3, clearcoat: .6, clearcoatRoughness: .2 }), "float d=dLinha(); if(d>0.) discard;", LUZ), 0, 0, .012, cartao);
@@ -76,23 +76,23 @@ add(placa(CW, CH, .34), injeta(mat(0x0d070b, { roughness: .3, clearcoat: .6, cle
 const cobre = injeta(mat(0xb8431a, { metalness: .85, roughness: .3 }), "float d=dLinha(); if(d>-.02) discard;",
   `float a=atan(vObj.y*1.6,vObj.x); float o1=.5+.5*sin(a*9.-uT*7.+vObj.x*2.), o2=.5+.5*sin(a*23.+uT*5.+vObj.y*9.);
    float topo=.45+.55*clamp(normalize(vNormal).z,0.,1.);
-   vec3 fria=vec3(.78,.13,.035), quente=vec3(1.,.40,.10)+vec3(1.1,.75,.38)*pow(o1*o2,2.5);
-   totalEmissiveRadiance += mix(fria,quente,uEnergia)*topo*topo*.95; ${LUZ}`);
+   vec3 fria=vec3(.66,.10,.022), quente=vec3(.86,.27,.055)+vec3(.9,.68,.36)*pow(o1*o2,2.2);
+   totalEmissiveRadiance += mix(fria,quente,uEnergia)*topo*topo*topo*.9; ${LUZ}`);
 const tuboDe = (pts, fechado, seg = 420) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, fechado, "centripetal"), seg, .05, 8, fechado);
 for (let i = 0; i < 5; i++) add(tuboDe(ret(7.98 - i * .33, 4.84 - i * .33, .52 - i * .06).getSpacedPoints(150).slice(0, -1).map((p) => new THREE.Vector3(p.x, p.y, .05)), true), cobre, 0, 0, 0, cartao);
 for (const [y, x] of [[.62, -3.3], [.2, -3.75]]) add(tuboDe([[-3.05, y], [x + .1, y], [x, y - .12], [x, y - .7]].map(([a, b]) => new THREE.Vector3(a, b, .075)), false, 40), cobre, 0, 0, 0, cartao);
 // chip
-const chipTex = (lin, bg) => tela(512, 496, (c, w, h) => { c.fillStyle = bg; c.fillRect(0, 0, w, h); if (lin !== "#3a2408") { c.fillStyle = "#fff"; c.fillRect(0, 0, w, h); }
+const chipTex = (lin, bg) => tela(512, 496, (c, w, h) => { c.fillStyle = bg; c.fillRect(0, 0, w, h); if (lin === "#000") { c.fillStyle = "#fff"; c.fillRect(0, 0, w, h); }
   c.strokeStyle = lin; c.lineWidth = 9; c.lineJoin = "round"; const L = (...p) => { c.beginPath(); p.forEach(([x, y], i) => i ? c.lineTo(x * w, y * h) : c.moveTo(x * w, y * h)); c.stroke(); };
   L([.33, .36], [.45, .22], [.55, .22], [.67, .36], [.67, .64], [.55, .78], [.45, .78], [.33, .64], [.33, .36]);
   L([.45, 0], [.45, .22]); L([.55, 0], [.55, .22]); L([.45, 1], [.45, .78]); L([.55, 1], [.55, .78]);
   L([0, .33], [.33, .33]); L([0, .67], [.33, .67]); L([.67, .33], [1, .33]); L([.67, .67], [1, .67]); L([.33, .5], [.67, .5]); });
 const gChip = new THREE.ExtrudeGeometry(ret(1.44, 1.4, .2), { depth: .03, bevelEnabled: true, bevelSize: .02, bevelThickness: .02, curveSegments: 10 });
 add(gChip, mat(0xb98429, { metalness: 1, roughness: .35 }), -2.42, .42, .03, cartao);
-add(placa(1.45, 1.41, .2), mat(0xffffff, { map: chipTex("#3a2408", "#d9a137"), bumpMap: chipTex("#000", "#fff"), bumpScale: 2.5, metalness: .75, roughness: .38, emissive: 0x3a2205, emissiveIntensity: .55 }), -2.42, .42, .083, cartao);
+add(placa(1.45, 1.41, .2), mat(0xffffff, { map: chipTex("#5a3a10", "#e3ac3c"), bumpMap: chipTex("#000", "#fff"), bumpScale: 2, metalness: .45, roughness: .36, emissive: 0xffffff, emissiveMap: chipTex("#5a3a10", "#e3ac3c"), emissiveIntensity: .38 }), -2.42, .42, .083, cartao);
 // textos do cartao
 const impresso = tela(2048, 1292, (c, w, h) => { const X = (x) => (x / CW + .5) * w, Y = (y) => (.5 - y / CH) * h;
-  c.strokeStyle = "#d9cfc0"; c.lineCap = "round"; c.lineWidth = 19; [.42, .72, 1.02, 1.32].forEach((r) => { c.beginPath(); c.arc(X(-1.93), Y(.42), r * w / CW * .82, -.62, .62); if (r > .42 || 1) c.stroke(); });
+  c.strokeStyle = "#d9cfc0"; c.lineCap = "round"; c.lineWidth = 17; [.32, .51, .7, .89].forEach((r) => { c.beginPath(); c.arc(X(-1.78), Y(.42), r * w / CW, -.62, .62); c.stroke(); });
   c.fillStyle = "#f4f2ee"; c.font = "900 116px Nunito"; c.textAlign = "right"; c.fillText("black", X(3.86), Y(1.82));
   c.fillStyle = "#c0ab90"; c.font = "600 78px Nunito"; c.fillText("12/30", X(3.82), Y(-2.02));
   c.textAlign = "left"; c.font = "600 90px Nunito"; c.letterSpacing = "5px"; c.fillText("SEU NOME AQUI", X(-3.72), Y(-2.2)); });
@@ -100,14 +100,14 @@ const mImp = injeta(mat(0xffffff, { map: impresso, transparent: true, roughness:
 add(placa(CW, CH, .34), mImp, 0, 0, .11, cartao).castShadow = false;
 
 // ---------- maquininha ----------
-const maq = new THREE.Group(); inclin.add(maq);
+const maq = new THREE.Group(); inclin.add(maq); maq.position.set(0, -.35, -1.5); maq.scale.setScalar(1.04);
 const plastico = mat(0x17191e, { roughness: .42, clearcoat: .35, clearcoatRoughness: .35 });
 add(new RoundedBoxGeometry(6.3, 19, 1.8, 6, .55), plastico, 0, -9.1, -1.75, maq);
 add(new RoundedBoxGeometry(7.6, 6, 3, 5, .8), mat(0x0c0c10, { roughness: .6 }), 0, -13.4, -2.9, maq);
 add(placa(5.5, 7.1, .45), mat(0x04060c, { roughness: .16, clearcoat: 1 }), 0, -3.65, -.835, maq);
-const visor = tela(960, 1240, (c, w, h) => { const g = c.createRadialGradient(w / 2, h * .62, 60, w / 2, h * .6, 800); g.addColorStop(0, "#04102e"); g.addColorStop(1, "#010515"); c.fillStyle = g; c.fillRect(0, 0, w, h);
+const visor = tela(960, 1240, (c, w, h) => { const g = c.createRadialGradient(w / 2, h * .62, 60, w / 2, h * .6, 800); g.addColorStop(0, "#020a22"); g.addColorStop(1, "#010515"); c.fillStyle = g; c.fillRect(0, 0, w, h);
   c.textAlign = "center"; c.fillStyle = "#aeb6c6"; c.font = "600 66px Nunito"; c.fillText("Valor da compra", w / 2, 640);
-  c.fillStyle = "#fff"; c.font = "900 168px Nunito"; c.fillText("R$ 49,90", w / 2, 822); c.fillStyle = "#2fd3e6"; c.font = "800 72px Nunito"; c.fillText("Aproxime o cartão", w / 2, 990); });
+  c.fillStyle = "#e9ecf2"; c.font = "900 168px Nunito"; c.fillText("R$ 49,90", w / 2, 822); c.fillStyle = "#2fd3e6"; c.font = "800 72px Nunito"; c.fillText("Aproxime o cartão", w / 2, 990); });
 add(placa(4.9, 6.33, .25), new THREE.MeshBasicMaterial({ map: visor }), 0, -3.62, -.82, maq).castShadow = false;
 ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", ""].forEach((n, i) => { const x = (i % 3 - 1) * 1.62, y = -8.35 - Math.floor(i / 3) * 1.06;
   add(new RoundedBoxGeometry(1.28, .76, .36, 5, .13), i === 9 ? mat(0xb3061c, { roughness: .4 }) : i === 11 ? mat(0x0fa52e, { roughness: .4 }) : mat(0x24262c, { roughness: .45 }), x, y, -.8, maq);
@@ -120,21 +120,22 @@ const parede = tela(2048, 1365, (c, w, h) => {
   for (const x of [830, 1330]) { c.fillStyle = "#43201a"; c.fillRect(x, 0, 82, h); c.fillStyle = "#e09a44"; c.fillRect(x - 13, 0, 13, h); }
   const b = c.createLinearGradient(0, h * .5, 0, h * .8); b.addColorStop(0, "rgba(70,36,20,0)"); b.addColorStop(1, "rgba(70,36,20,.7)"); c.fillStyle = b; c.fillRect(0, 0, w, h); });
 add(new THREE.PlaneGeometry(105, 70), new THREE.MeshBasicMaterial({ map: parede }), 0, 4, -40, fundo).castShadow = false;
-const tampo = tela(1024, 512, (c, w, h) => { c.fillStyle = "#b9a184"; c.fillRect(0, 0, w, h); c.fillStyle = "rgba(44,28,22,.8)"; for (const x of [60, 420, 760]) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x + 130, 0); c.lineTo(x + 330, h); c.lineTo(x + 90, h); c.fill(); } });
-const mesa = add(new THREE.BoxGeometry(100, 1, 42), mat(0xffffff, { map: tampo, roughness: .5, clearcoat: .25 }), 0, -13.5, 2, fundo); mesa.castShadow = false;
+const tampo = tela(1024, 1024, (c, w, h) => { c.fillStyle = "#c9b194"; c.fillRect(0, 0, w, h); c.fillStyle = "#4a3527"; c.beginPath(); c.moveTo(0, h * .24); c.lineTo(w, h * .15); c.lineTo(w, h); c.lineTo(0, h); c.fill();
+  c.fillStyle = "rgba(201,177,148,.75)"; for (const x of [330, 640]) { c.beginPath(); c.moveTo(x, h * .24); c.lineTo(x + 70, h * .24); c.lineTo(x + 170, h * .6); c.lineTo(x + 60, h * .6); c.fill(); } });
+const mesa = add(new THREE.BoxGeometry(100, 1, 42), mat(0xffffff, { map: tampo, roughness: .55, clearcoat: .2, emissive: 0xffffff, emissiveMap: tampo, emissiveIntensity: .35 }), 0, -13.5, 2, fundo); mesa.castShadow = false;
 const garrafa = (cor, x, z, e = 1) => { const p = [[0, 0], [1.9, 0], [2, .3], [2, 8.5], [1.75, 9.8], [.85, 11.6], [.68, 12.6], [.66, 16], [.86, 16.1], [.86, 17], [.6, 17.2], [0, 17.2]].map(([a, b]) => new THREE.Vector2(a, b)); const o = add(new THREE.LatheGeometry(p, 40), mat(cor, { roughness: .12, clearcoat: 1, metalness: .1 }), x, -13, z, fundo); o.scale.setScalar(e); };
-garrafa(0x7a0f1e, 6.6, -13, 1.25); garrafa(0x3a0c18, -10.2, -11, .95); garrafa(0x0b3a34, -13.5, -15, 1.05);
-const louca = mat(0xe9dcc4, { roughness: .3, clearcoat: .5, side: 2 });
+garrafa(0x7a0f1e, 11.3, -24, 1.37); garrafa(0x3a0c18, -7.6, -11, .74); garrafa(0x0b3a34, -10.6, -16, .86);
+const louca = mat(0xf3ead8, { roughness: .35, clearcoat: .4, side: 2, emissive: 0xe8d6b8, emissiveIntensity: .16 });
 add(new THREE.LatheGeometry([[0, .3], [1.3, .3], [1.7, .8], [2.25, 2.6], [2.4, 4.6], [2.28, 4.6], [2.1, 2.7], [1.5, 1], [0, .8]].map(([a, b]) => new THREE.Vector2(a, b)), 48), louca, 8.3, -13, -8.5, fundo);
 add(new THREE.LatheGeometry([[0, .15], [2, .15], [3.7, .7], [3.75, .8], [2, .35], [0, .3]].map(([a, b]) => new THREE.Vector2(a, b)), 48), louca, 8.3, -13, -8.5, fundo);
 add(new THREE.TorusGeometry(1.05, .24, 12, 32), louca, 10.9, -10.2, -8.5, fundo);
 
 // ---------- movimento (medido no original) ----------
 //        t    giro  dist   x     y    rolagem
-const K = [[0, -25, 13.4, .77, .565, 0], [1, -19, 17.3, .605, .56, 0], [2, -11, 22, .5, .54, 0], [3, -7, 25.4, .505, .485, .4], [4, -3, 28, .5, .435, .3], [5, 4, 29.4, .495, .41, 0], [6.6, 11, 30, .485, .395, -.5]];
+const K = [[0, -28, 13.4, .77, .565, 0], [1, -17, 17.3, .605, .555, 0], [2, -7, 22, .5, .54, .4], [3, -4, 25.4, .505, .485, .5], [4, -1, 28, .5, .435, .3], [5, 4, 29.4, .495, .41, 0], [6.6, 11, 30, .485, .395, -.5]];
 const chave = (t, c) => { let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++; const a = K[i], b = K[i + 1], p = K[i - 1] || a, n = K[i + 2] || b, h = b[0] - a[0], u = clamp((t - a[0]) / h);
   const m0 = (b[c] - p[c]) / (b[0] - p[0]) * h, m1 = (n[c] - a[c]) / (n[0] - a[0]) * h, u2 = u * u, u3 = u2 * u; return (2 * u3 - 3 * u2 + 1) * a[c] + (u3 - 2 * u2 + u) * m0 + (3 * u2 - 2 * u3) * b[c] + (u3 - u2) * m1; };
-const TAN = Math.tan(FOV * Math.PI / 360), dir = new THREE.Vector3(), up = new THREE.Vector3();
+const EX = new THREE.Vector3(1, 0, 0), TAN = Math.tan(FOV * Math.PI / 360), dir = new THREE.Vector3(), up = new THREE.Vector3();
 function estado(t) {
   uni.uT.value = t; uni.uFaixa.value = -4.6 + (t - .1) * 12; uni.uBrilho.value = -.2 + t * .55;
   uni.uLinha.value = t < 1.95 ? -9 : -6.1 + 12.4 * (.35 * clamp((t - 1.95) / 1.8) + .65 * suave(t, 1.7, 3.85)); uni.uEnergia.value = suave(t, 3.6, 4.5);
@@ -142,7 +143,7 @@ function estado(t) {
 }
 function camera_(t, lx, ly, jx, jy, w, h) {
   const g = chave(t, 1) * Math.PI / 180, d = chave(t, 2), pi = .21;
-  dir.set(Math.sin(g) * Math.cos(pi), Math.sin(pi), Math.cos(g) * Math.cos(pi)); cam.position.copy(dir).multiplyScalar(d); cam.up.set(Math.sin(chave(t, 5) * Math.PI / 180), 1, 0); cam.lookAt(0, 0, 0); cam.updateMatrix();
+  dir.set(Math.sin(g), 0, Math.cos(g)).applyAxisAngle(EX, -pi); cam.position.copy(dir).multiplyScalar(d); cam.up.set(Math.sin(chave(t, 5) * Math.PI / 180), 1, 0).applyAxisAngle(EX, -pi); cam.lookAt(0, 0, 0); cam.updateMatrix();
   dir.setFromMatrixColumn(cam.matrix, 0); up.setFromMatrixColumn(cam.matrix, 1); cam.position.addScaledVector(dir, lx).addScaledVector(up, ly);
   const fh = 2 * TAN * d, fw = fh * W / H; // tamanho do quadro no plano de foco (o cartao)
   cam.setViewOffset(w, h, (.5 - chave(t, 3) - lx / fw) * w + jx, (.5 - chave(t, 4) + ly / fh) * h + jy, w, h); cam.updateMatrixWorld();
@@ -164,10 +165,10 @@ const final = passe(`uniform sampler2D a,g,k;uniform float t;
  float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+t*37.)*43758.5453);}
  vec3 s(vec3 x){return mix(12.92*x,1.055*pow(max(x,0.),vec3(1./2.4))-.055,step(.0031308,x));}
  void main(){vec2 q=v-.5;vec2 ca=q*dot(q,q)*.003;vec3 c=vec3(texture2D(a,v+ca).r,texture2D(a,v).g,texture2D(a,v-ca).b);
- c+=texture2D(g,v).rgb*.30+texture2D(k,v).rgb*.32; c*=1.-.62*dot(q*vec2(.95,.85),q*vec2(.95,.85))*2.; 
+ c+=texture2D(g,v).rgb*.17+texture2D(k,v).rgb*.15; c*=1.-.62*dot(q*vec2(.95,.85),q*vec2(.95,.85))*2.; 
  c=mix(c,.62+.38*(1.-exp(-(c-.62)/.38)),step(.62,c)); c=s(c); c=mix(c,c*c*(3.-2.*c),.18); c=mix(vec3(.012,.012,.03),vec3(1.),c); c+=(h(gl_FragCoord.xy)-.5)*.014; gl_FragColor=vec4(c,1.);}`, { a: c0.texture, g: g1.texture, k: g3.texture, t: 0 });
 const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
-const ABERTURA = .34, OBT = .55 / 30;
+const ABERTURA = .42, OBT = .55 / 30;
 function acumula(t, n, grupo, dst, saida, w, h) {
   frente.visible = grupo === frente; fundo.visible = grupo === fundo;
   R.setRenderTarget(saida); R.clear();
@@ -186,7 +187,7 @@ const FR = [[0, 2.42, [["Seu", .05], ["cartão", .22], ["do", .6], ["banco", .74
   [2.42, 4.22, [["Então", 2.45], ["como", 2.72], ["ele", 3.0]], [["liga", 3.22], ["sozinho", 3.5, 1]]],
   [4.24, 9, [["só", 4.26], ["de", 4.4], ["encostar", 4.54], ["perto", 5.2]], [["da", 5.5], ["maquininha?", 5.64, 1]]]];
 const leg = document.getElementById("leg");
-function legenda(t) {
+function legenda(t) { t -= .09;
   const f = FR.find((x) => t >= x[0] && t < x[1]); if (!f) { leg.innerHTML = ""; return; }
   const todas = [...f[2], ...f[3]], sai = f[1] < 9 ? 1 - suave(t, f[1] - .14, f[1]) : 1;
   leg.style.opacity = sai;
