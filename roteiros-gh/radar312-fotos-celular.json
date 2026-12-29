@@ -1,0 +1,20 @@
+{
+ "nome": "radar312-fotos-celular",
+ "obs": "29/12: takes novos do baby spa, estilo blocos. Mudo.",
+ "trechos": [
+  {
+   "arquivo": "IMG_0086_0_5.MOV",
+   "inicio": 0,
+   "duracao": 5
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Mãe tem mil fotos no celular 📱\nE quase nenhuma na geladeira.\n\n1 - Escolha a foto preferida.\n\n2 - Transforme em *foto ímã*.\n\n3 - Faça pra outras mães e *venda*.\n\n> Comenta *GABARITO* que eu te mando",
+   "estilo": "blocos",
+   "x": 0.07,
+   "y": 0.5,
+   "tamanho": 36
+  }
+ ]
+}
