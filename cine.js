@@ -14,9 +14,9 @@ export const tela = (w, h, f, srgb = true) => { const c = document.createElement
 const CEU = `
  uniform vec3 uSol; 
  vec3 ceu(vec3 d){ float h=max(d.y,0.), mu=max(dot(d,uSol),0.);
-  vec3 c=mix(vec3(.86,.56,.38),vec3(.36,.45,.60),smoothstep(-.01,.16,h)); c=mix(c,vec3(.085,.19,.40),smoothstep(.10,.62,h));
+  vec3 c=mix(vec3(.82,.40,.20),vec3(.40,.31,.42),smoothstep(-.01,.17,h)); c=mix(c,vec3(.045,.10,.27),smoothstep(.08,.55,h));
   c=mix(c,c*vec3(.72,.80,1.02),smoothstep(.2,-.9,dot(d,uSol))*.7);
-  return c+vec3(1.,.50,.20)*(pow(mu,5.)*.30+pow(mu,40.)*.45)+vec3(1.,.80,.52)*(pow(mu,500.)*2.+pow(mu,5000.)*14.); }`;
+  return c+vec3(1.,.50,.20)*(pow(mu,6.)*.20+pow(mu,48.)*.34)+vec3(1.,.78,.48)*(pow(mu,700.)*1.3+pow(mu,6000.)*14.); }`;
 
 function ruido3D() { // R = formas grandes, G = detalhe (perlin/worley repetivel)
   const S = 64, rnd = sorteio(77), out = new Uint8Array(S * S * S * 2);
@@ -37,7 +37,7 @@ export function criar({ N = 32, obturador = .55 / 30 } = {}) {
   Object.assign(sol.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 60 }); sol.shadow.bias = -.0006; sol.shadow.normalBias = .02; cena.add(sol, contra);
   const pm = new THREE.PMREMGenerator(R), envs = {};
   const envCeu = (v) => { const k = "c" + v.toArray().map((x) => x.toFixed(2)); return envs[k] ||= (() => { const s = new THREE.Scene(); s.add(new THREE.Mesh(new THREE.SphereGeometry(20, 48, 32), new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { uSol: { value: v.clone() } }, vertexShader: "varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
-    fragmentShader: "varying vec3 p;" + CEU + "void main(){vec3 d=normalize(p);vec3 c=min(ceu(d),vec3(6.));if(d.y<0.){float n=.5+.5*sin(d.x*9.+sin(d.z*7.)*2.)*sin(d.z*8.);c=mix(vec3(.80,.56,.42),mix(vec3(.30,.31,.40),vec3(.62,.50,.46),n),smoothstep(0.,-.25,d.y));}gl_FragColor=vec4(c,1.);}" }))); return pm.fromScene(s, .01).texture; })(); };
+    fragmentShader: "varying vec3 p;" + CEU + "void main(){vec3 d=normalize(p);vec3 c=min(ceu(d),vec3(6.));if(d.y<0.){float n=.5+.5*sin(d.x*9.+sin(d.z*7.)*2.)*sin(d.z*8.);c=mix(vec3(.70,.40,.26),mix(vec3(.13,.14,.24),vec3(.46,.31,.27),n),smoothstep(0.,-.25,d.y));}gl_FragColor=vec4(c,1.);}" }))); return pm.fromScene(s, .01).texture; })(); };
   const envEstudio = (nome, paineis, base = 0x05070c) => envs[nome] ||= (() => { const s = new THREE.Scene(); s.add(new THREE.Mesh(new THREE.SphereGeometry(50), new THREE.MeshBasicMaterial({ color: base, side: THREE.BackSide })));
     for (const [cor, f, w, h, x, y, z] of paineis) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(cor).multiplyScalar(f), side: 2 })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); } return pm.fromScene(s, .01).texture; })();
 
@@ -65,14 +65,14 @@ export function criar({ N = 32, obturador = .55 / 30 } = {}) {
    const float FUNDO=170.;
    float dens(vec3 p,bool det){ float h=(p.y-uTopo+FUNDO)/FUNDO; if(h<0.||h>1.)return 0.; vec3 q=p+vec3(uVento.x,0.,uVento.y);
     float g=texture(uR,q/vec3(1500.,900.,1500.)+.3).r, n=texture(uR,q/vec3(430.,330.,430.)).r; n=mix(n,g,.42);
-    float d=clamp((n-mix(.10,.80,h*h*.55+h*.45))*4.2,0.,1.); if(d<=0.||!det)return d; float e=texture(uR,q/vec3(105.,90.,105.)).g*.65+texture(uR,q/vec3(37.)).g*.35; return clamp(d-(1.-e)*.72*(1.-d*.65),0.,1.); }
+    float d=clamp((n-mix(.20,.90,h*h*.4+h*.6))*4.6,0.,1.); if(d<=0.||!det)return d; float e=texture(uR,q/vec3(105.,90.,105.)).g*.65+texture(uR,q/vec3(37.)).g*.35; return clamp(d-(1.-e)*.72*(1.-d*.65),0.,1.); }
    void main(){ vec4 f=uInv*vec4(v*2.-1.,1.,1.); vec3 d=normalize(f.xyz/f.w-uCam); vec3 cor=ceu(d), ac=vec3(0.); float T=1.;
     if(d.y<-.004){ float t0=max(0.,(uTopo-uCam.y)/d.y), t1=min((uTopo-FUNDO-uCam.y)/d.y,5200.); float r=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233))+uSem)*43758.5453), t=t0, mu=dot(d,uSol);
      float fase=.55+.9*pow(max(mu,0.),6.)+.25*max(mu,0.); bool pr=true;
      for(int i=0;i<84;i++){ float ps=max(2.6,t*.021); if(pr){t+=ps*r;pr=false;} if(t>t1||T<.015)break; vec3 p=uCam+d*t; float de=dens(p,true);
       if(de>.005){ float o=0.,l=6.; for(int j=0;j<5;j++){ o+=dens(p+uSol*l,j<2)*l*.75; l*=1.75; } float h=clamp((p.y-uTopo+FUNDO)/FUNDO,0.,1.);
-       float luz=exp(-o*.045)*.8+exp(-o*.011)*.28; float po=1.-exp(-de*7.*.05);
-       vec3 c=vec3(1.28,.80,.48)*1.55*luz*fase*(.35+.65*po+.35*h)+mix(vec3(.13,.16,.27),vec3(.30,.35,.48),h);
+       float luz=exp(-o*.075)*.95+exp(-o*.016)*.17; float po=1.-exp(-de*7.*.05);
+       vec3 c=vec3(1.35,.70,.34)*1.5*luz*fase*(.35+.65*po+.35*h)+mix(vec3(.045,.06,.15),vec3(.15,.17,.31),h);
        c=mix(ceu(normalize(vec3(d.x,.012,d.z)))*.92,c,exp(-t/2300.)); float a=1.-exp(-de*ps*.055); ac+=T*a*c; T*=1.-a; }
       t+=ps; }
      vec3 hz=ceu(normalize(vec3(d.x,.012,d.z))); cor=mix(mix(vec3(.16,.20,.30),hz,exp(d.y*9.)),hz,.25); }
