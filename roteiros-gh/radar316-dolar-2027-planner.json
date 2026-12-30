@@ -1,0 +1,23 @@
+{
+ "nome": "radar316-dolar-2027-planner",
+ "obs": "30/12: gancho e take dos Reels do dólar que mais engajaram (308, 307, 294, 299). Mudo. DÓLAR. Dólar 5,678.",
+ "trechos": [
+  {
+   "arquivo": "IMG_9550_0.1_4.8.MOV",
+   "inicio": 0,
+   "duracao": 4.8,
+   "zoom": 1.3,
+   "ancoraY": 0,
+   "velocidade": 0.75
+  }
+ ],
+ "textos": [
+  {
+   "texto": "2027 já está aí ✨\nFaça isso antes da virada:\n\n1 - Crie um *planner 2027* no ChatGPT.\n\n2 - Salve em *PDF* e publique na Etsy por *US$ 3,99*.\n\n# Se vender 300 no mês: US$ 1.197\nSão cerca de *R$ 6.796* em vendas\n\n> Comenta *DÓLAR* que eu te mando como",
+   "estilo": "blocos",
+   "x": 0.07,
+   "y": 0.1,
+   "tamanho": 35
+  }
+ ]
+}
