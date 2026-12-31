@@ -1,0 +1,1436 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=block" rel="stylesheet">
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}canvas{display:block}
+#leg{position:absolute;left:80px;top:290px;width:880px;text-align:center;font:600 70px/98px Nunito;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.75),0 0 36px rgba(0,0,0,.5)}
+#leg .l{height:98px;white-space:nowrap}#leg .w{display:inline-block;position:relative;z-index:0;margin:0 10.5px}
+#leg .cx{position:absolute;left:-16px;top:7px;bottom:5px;background:rgba(150,92,14,.42);border:3px solid #ffd35c;box-sizing:border-box;z-index:-1;box-shadow:0 0 22px rgba(255,190,60,.35)}
+#leg .cx i{position:absolute;width:13px;height:13px;border-radius:50%;background:#fff6dc;border:3px solid #f2b632;margin:-10px}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body><div id="leg"></div>
+<script type="module">
+import { THREE, criar, clamp, suave, mix, sorteio, tela, legendador } from "/cine.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { FontLoader } from "three/addons/loaders/FontLoader.js"; import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
+const TEMPOS = {
+ "total": 80.95,
+ "cenas": [
+  {
+   "n": 0,
+   "ini": 0,
+   "fim": 5.236,
+   "texto": "Hoje é o último dia pra você ter a chance de ganhar 1 bilhão de reais na Mega da Virada.",
+   "palavras": [
+    {
+     "w": "Hoje",
+     "t": 0
+    },
+    {
+     "w": "é",
+     "t": 0.436
+    },
+    {
+     "w": "o",
+     "t": 0.545
+    },
+    {
+     "w": "último",
+     "t": 0.727
+    },
+    {
+     "w": "dia",
+     "t": 1.164
+    },
+    {
+     "w": "pra",
+     "t": 1.455
+    },
+    {
+     "w": "você",
+     "t": 1.564
+    },
+    {
+     "w": "ter",
+     "t": 1.818
+    },
+    {
+     "w": "a",
+     "t": 1.927
+    },
+    {
+     "w": "chance",
+     "t": 2.109
+    },
+    {
+     "w": "de",
+     "t": 2.473
+    },
+    {
+     "w": "ganhar",
+     "t": 2.618
+    },
+    {
+     "w": "1",
+     "t": 2.982
+    },
+    {
+     "w": "bilhão",
+     "t": 3.018
+    },
+    {
+     "w": "de",
+     "t": 3.709
+    },
+    {
+     "w": "reais",
+     "t": 3.855
+    },
+    {
+     "w": "na",
+     "t": 4.218
+    },
+    {
+     "w": "Mega",
+     "t": 4.436
+    },
+    {
+     "w": "da",
+     "t": 4.691
+    },
+    {
+     "w": "Virada.",
+     "t": 4.8
+    }
+   ]
+  },
+  {
+   "n": 1,
+   "ini": 5.6,
+   "fim": 7.818,
+   "texto": "Pode ser o maior prêmio da história.",
+   "palavras": [
+    {
+     "w": "Pode",
+     "t": 5.6
+    },
+    {
+     "w": "ser",
+     "t": 5.891
+    },
+    {
+     "w": "o",
+     "t": 6
+    },
+    {
+     "w": "maior",
+     "t": 6.109
+    },
+    {
+     "w": "prêmio",
+     "t": 6.691
+    },
+    {
+     "w": "da",
+     "t": 6.945
+    },
+    {
+     "w": "história.",
+     "t": 7.055
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "ini": 8,
+   "fim": 17.273,
+   "texto": "Com esse dinheiro, você comprava uma casa pra você, uma pra sua mãe e mais 98 pra família e pros amigos, e ainda sobravam 950 milhões.",
+   "palavras": [
+    {
+     "w": "Com",
+     "t": 8
+    },
+    {
+     "w": "esse",
+     "t": 8.218
+    },
+    {
+     "w": "dinheiro,",
+     "t": 8.364
+    },
+    {
+     "w": "você",
+     "t": 8.836
+    },
+    {
+     "w": "comprava",
+     "t": 9.091
+    },
+    {
+     "w": "uma",
+     "t": 9.418
+    },
+    {
+     "w": "casa",
+     "t": 9.527
+    },
+    {
+     "w": "pra",
+     "t": 9.818
+    },
+    {
+     "w": "você,",
+     "t": 9.927
+    },
+    {
+     "w": "uma",
+     "t": 10.618
+    },
+    {
+     "w": "pra",
+     "t": 10.764
+    },
+    {
+     "w": "sua",
+     "t": 10.909
+    },
+    {
+     "w": "mãe",
+     "t": 11.127
+    },
+    {
+     "w": "e",
+     "t": 11.418
+    },
+    {
+     "w": "mais",
+     "t": 11.527
+    },
+    {
+     "w": "98",
+     "t": 11.782
+    },
+    {
+     "w": "pra",
+     "t": 12.655
+    },
+    {
+     "w": "família",
+     "t": 12.873
+    },
+    {
+     "w": "e",
+     "t": 13.261
+    },
+    {
+     "w": "pros",
+     "t": 13.309
+    },
+    {
+     "w": "amigos,",
+     "t": 13.527
+    },
+    {
+     "w": "e",
+     "t": 14.145
+    },
+    {
+     "w": "ainda",
+     "t": 14.255
+    },
+    {
+     "w": "sobravam",
+     "t": 14.618
+    },
+    {
+     "w": "950",
+     "t": 15.127
+    },
+    {
+     "w": "milhões.",
+     "t": 16.436
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "ini": 17.455,
+   "fim": 22.764,
+   "texto": "Dava um carro novo pra cada um deles, e ainda sobravam 940 milhões.",
+   "palavras": [
+    {
+     "w": "Dava",
+     "t": 17.455
+    },
+    {
+     "w": "um",
+     "t": 17.709
+    },
+    {
+     "w": "carro",
+     "t": 17.818
+    },
+    {
+     "w": "novo",
+     "t": 18.109
+    },
+    {
+     "w": "pra",
+     "t": 18.473
+    },
+    {
+     "w": "cada",
+     "t": 18.691
+    },
+    {
+     "w": "um",
+     "t": 18.982
+    },
+    {
+     "w": "deles,",
+     "t": 19.127
+    },
+    {
+     "w": "e",
+     "t": 19.673
+    },
+    {
+     "w": "ainda",
+     "t": 19.855
+    },
+    {
+     "w": "sobravam",
+     "t": 20.145
+    },
+    {
+     "w": "940",
+     "t": 20.618
+    },
+    {
+     "w": "milhões.",
+     "t": 21.964
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "ini": 22.982,
+   "fim": 30.182,
+   "texto": "Aí você podia gastar 10 mil reais por dia, todos os dias, que o dinheiro só ia acabar daqui a mais de 250 anos.",
+   "palavras": [
+    {
+     "w": "Aí",
+     "t": 22.982
+    },
+    {
+     "w": "você",
+     "t": 23.127
+    },
+    {
+     "w": "podia",
+     "t": 23.345
+    },
+    {
+     "w": "gastar",
+     "t": 23.564
+    },
+    {
+     "w": "10",
+     "t": 24.073
+    },
+    {
+     "w": "mil",
+     "t": 24.145
+    },
+    {
+     "w": "reais",
+     "t": 24.509
+    },
+    {
+     "w": "por",
+     "t": 24.873
+    },
+    {
+     "w": "dia,",
+     "t": 25.091
+    },
+    {
+     "w": "todos",
+     "t": 25.782
+    },
+    {
+     "w": "os",
+     "t": 26.036
+    },
+    {
+     "w": "dias,",
+     "t": 26.182
+    },
+    {
+     "w": "que",
+     "t": 26.691
+    },
+    {
+     "w": "o",
+     "t": 26.788
+    },
+    {
+     "w": "dinheiro",
+     "t": 26.836
+    },
+    {
+     "w": "só",
+     "t": 27.2
+    },
+    {
+     "w": "ia",
+     "t": 27.345
+    },
+    {
+     "w": "acabar",
+     "t": 27.527
+    },
+    {
+     "w": "daqui",
+     "t": 27.927
+    },
+    {
+     "w": "a",
+     "t": 28.109
+    },
+    {
+     "w": "mais",
+     "t": 28.291
+    },
+    {
+     "w": "de",
+     "t": 28.545
+    },
+    {
+     "w": "250",
+     "t": 28.655
+    },
+    {
+     "w": "anos.",
+     "t": 29.818
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "ini": 30.545,
+   "fim": 34.109,
+   "texto": "Só que a chance de acertar é de uma em 50 milhões.",
+   "palavras": [
+    {
+     "w": "Só",
+     "t": 30.545
+    },
+    {
+     "w": "que",
+     "t": 30.691
+    },
+    {
+     "w": "a",
+     "t": 30.764
+    },
+    {
+     "w": "chance",
+     "t": 30.909
+    },
+    {
+     "w": "de",
+     "t": 31.236
+    },
+    {
+     "w": "acertar",
+     "t": 31.345
+    },
+    {
+     "w": "é",
+     "t": 31.855
+    },
+    {
+     "w": "de",
+     "t": 32
+    },
+    {
+     "w": "uma",
+     "t": 32.218
+    },
+    {
+     "w": "em",
+     "t": 32.582
+    },
+    {
+     "w": "50",
+     "t": 32.836
+    },
+    {
+     "w": "milhões.",
+     "t": 33.382
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "ini": 34.327,
+   "fim": 39.273,
+   "texto": "Pode jogar, porque sonhar faz bem, mas não deixa o seu 2027 na mão de um sorteio.",
+   "palavras": [
+    {
+     "w": "Pode",
+     "t": 34.327
+    },
+    {
+     "w": "jogar,",
+     "t": 34.545
+    },
+    {
+     "w": "porque",
+     "t": 35.055
+    },
+    {
+     "w": "sonhar",
+     "t": 35.2
+    },
+    {
+     "w": "faz",
+     "t": 35.636
+    },
+    {
+     "w": "bem,",
+     "t": 35.927
+    },
+    {
+     "w": "mas",
+     "t": 36.473
+    },
+    {
+     "w": "não",
+     "t": 36.655
+    },
+    {
+     "w": "deixa",
+     "t": 36.945
+    },
+    {
+     "w": "o",
+     "t": 37.2
+    },
+    {
+     "w": "seu",
+     "t": 37.273
+    },
+    {
+     "w": "2027",
+     "t": 37.418
+    },
+    {
+     "w": "na",
+     "t": 38.255
+    },
+    {
+     "w": "mão",
+     "t": 38.436
+    },
+    {
+     "w": "de",
+     "t": 38.618
+    },
+    {
+     "w": "um",
+     "t": 38.691
+    },
+    {
+     "w": "sorteio.",
+     "t": 38.764
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "ini": 39.636,
+   "fim": 46.255,
+   "texto": "Porque existe outra chance de mudar de vida, e pra essa você não precisa de sorte, só precisa tomar uma decisão.",
+   "palavras": [
+    {
+     "w": "Porque",
+     "t": 39.636
+    },
+    {
+     "w": "existe",
+     "t": 39.855
+    },
+    {
+     "w": "outra",
+     "t": 40.291
+    },
+    {
+     "w": "chance",
+     "t": 40.655
+    },
+    {
+     "w": "de",
+     "t": 40.982
+    },
+    {
+     "w": "mudar",
+     "t": 41.055
+    },
+    {
+     "w": "de",
+     "t": 41.345
+    },
+    {
+     "w": "vida,",
+     "t": 41.527
+    },
+    {
+     "w": "e",
+     "t": 42
+    },
+    {
+     "w": "pra",
+     "t": 42.109
+    },
+    {
+     "w": "essa",
+     "t": 42.4
+    },
+    {
+     "w": "você",
+     "t": 42.582
+    },
+    {
+     "w": "não",
+     "t": 42.909
+    },
+    {
+     "w": "precisa",
+     "t": 43.127
+    },
+    {
+     "w": "de",
+     "t": 43.491
+    },
+    {
+     "w": "sorte,",
+     "t": 43.709
+    },
+    {
+     "w": "só",
+     "t": 44.255
+    },
+    {
+     "w": "precisa",
+     "t": 44.509
+    },
+    {
+     "w": "tomar",
+     "t": 44.873
+    },
+    {
+     "w": "uma",
+     "t": 45.309
+    },
+    {
+     "w": "decisão.",
+     "t": 45.491
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "ini": 46.545,
+   "fim": 53.891,
+   "texto": "Muita gente se descobriu em 2026 numa profissão nova e ganhou dinheiro com ela: trabalhar com personalizados, em casa.",
+   "palavras": [
+    {
+     "w": "Muita",
+     "t": 46.545
+    },
+    {
+     "w": "gente",
+     "t": 46.945
+    },
+    {
+     "w": "se",
+     "t": 47.2
+    },
+    {
+     "w": "descobriu",
+     "t": 47.382
+    },
+    {
+     "w": "em",
+     "t": 47.745
+    },
+    {
+     "w": "2026",
+     "t": 47.818
+    },
+    {
+     "w": "numa",
+     "t": 48.655
+    },
+    {
+     "w": "profissão",
+     "t": 48.873
+    },
+    {
+     "w": "nova",
+     "t": 49.309
+    },
+    {
+     "w": "e",
+     "t": 49.673
+    },
+    {
+     "w": "ganhou",
+     "t": 49.818
+    },
+    {
+     "w": "dinheiro",
+     "t": 50.036
+    },
+    {
+     "w": "com",
+     "t": 50.473
+    },
+    {
+     "w": "ela:",
+     "t": 50.691
+    },
+    {
+     "w": "trabalhar",
+     "t": 51.273
+    },
+    {
+     "w": "com",
+     "t": 51.782
+    },
+    {
+     "w": "personalizados,",
+     "t": 52
+    },
+    {
+     "w": "em",
+     "t": 53.164
+    },
+    {
+     "w": "casa.",
+     "t": 53.309
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "ini": 54.109,
+   "fim": 58.836,
+   "texto": "É pegar a foto de uma família e transformar em ímã de geladeira, em calendário, em presente.",
+   "palavras": [
+    {
+     "w": "É",
+     "t": 54.109
+    },
+    {
+     "w": "pegar",
+     "t": 54.255
+    },
+    {
+     "w": "a",
+     "t": 54.473
+    },
+    {
+     "w": "foto",
+     "t": 54.618
+    },
+    {
+     "w": "de",
+     "t": 54.909
+    },
+    {
+     "w": "uma",
+     "t": 54.982
+    },
+    {
+     "w": "família",
+     "t": 55.127
+    },
+    {
+     "w": "e",
+     "t": 55.564
+    },
+    {
+     "w": "transformar",
+     "t": 55.818
+    },
+    {
+     "w": "em",
+     "t": 56.182
+    },
+    {
+     "w": "ímã",
+     "t": 56.291
+    },
+    {
+     "w": "de",
+     "t": 56.545
+    },
+    {
+     "w": "geladeira,",
+     "t": 56.655
+    },
+    {
+     "w": "em",
+     "t": 57.273
+    },
+    {
+     "w": "calendário,",
+     "t": 57.382
+    },
+    {
+     "w": "em",
+     "t": 58.073
+    },
+    {
+     "w": "presente.",
+     "t": 58.182
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "ini": 59.2,
+   "fim": 70.109,
+   "texto": "Por isso eu preparei essa oportunidade, e separei tudo que você precisa pra começar: o passo a passo, a ferramenta que monta as fotos, os moldes prontos e até uma lista de pra quem vender.",
+   "palavras": [
+    {
+     "w": "Por",
+     "t": 59.2
+    },
+    {
+     "w": "isso",
+     "t": 59.418
+    },
+    {
+     "w": "eu",
+     "t": 59.539
+    },
+    {
+     "w": "preparei",
+     "t": 59.636
+    },
+    {
+     "w": "essa",
+     "t": 60.145
+    },
+    {
+     "w": "oportunidade,",
+     "t": 60.4
+    },
+    {
+     "w": "e",
+     "t": 61.345
+    },
+    {
+     "w": "separei",
+     "t": 61.455
+    },
+    {
+     "w": "tudo",
+     "t": 61.964
+    },
+    {
+     "w": "que",
+     "t": 62.182
+    },
+    {
+     "w": "você",
+     "t": 62.291
+    },
+    {
+     "w": "precisa",
+     "t": 62.545
+    },
+    {
+     "w": "pra",
+     "t": 62.909
+    },
+    {
+     "w": "começar:",
+     "t": 63.055
+    },
+    {
+     "w": "o",
+     "t": 63.855
+    },
+    {
+     "w": "passo",
+     "t": 64
+    },
+    {
+     "w": "a",
+     "t": 64.182
+    },
+    {
+     "w": "passo,",
+     "t": 64.291
+    },
+    {
+     "w": "a",
+     "t": 64.873
+    },
+    {
+     "w": "ferramenta",
+     "t": 64.945
+    },
+    {
+     "w": "que",
+     "t": 65.527
+    },
+    {
+     "w": "monta",
+     "t": 65.673
+    },
+    {
+     "w": "as",
+     "t": 65.915
+    },
+    {
+     "w": "fotos,",
+     "t": 66.036
+    },
+    {
+     "w": "os",
+     "t": 66.691
+    },
+    {
+     "w": "moldes",
+     "t": 66.836
+    },
+    {
+     "w": "prontos",
+     "t": 67.273
+    },
+    {
+     "w": "e",
+     "t": 67.745
+    },
+    {
+     "w": "até",
+     "t": 67.855
+    },
+    {
+     "w": "uma",
+     "t": 68.145
+    },
+    {
+     "w": "lista",
+     "t": 68.364
+    },
+    {
+     "w": "de",
+     "t": 68.691
+    },
+    {
+     "w": "pra",
+     "t": 68.8
+    },
+    {
+     "w": "quem",
+     "t": 69.018
+    },
+    {
+     "w": "vender.",
+     "t": 69.273
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "ini": 70.218,
+   "fim": 74.545,
+   "texto": "Esse é o Passe da Virada, o bilhete que faltava pra você virar o ano.",
+   "palavras": [
+    {
+     "w": "Esse",
+     "t": 70.218
+    },
+    {
+     "w": "é",
+     "t": 70.582
+    },
+    {
+     "w": "o",
+     "t": 70.727
+    },
+    {
+     "w": "Passe",
+     "t": 70.934
+    },
+    {
+     "w": "da",
+     "t": 71.164
+    },
+    {
+     "w": "Virada,",
+     "t": 71.273
+    },
+    {
+     "w": "o",
+     "t": 71.964
+    },
+    {
+     "w": "bilhete",
+     "t": 72.109
+    },
+    {
+     "w": "que",
+     "t": 72.509
+    },
+    {
+     "w": "faltava",
+     "t": 72.618
+    },
+    {
+     "w": "pra",
+     "t": 73.127
+    },
+    {
+     "w": "você",
+     "t": 73.236
+    },
+    {
+     "w": "virar",
+     "t": 73.564
+    },
+    {
+     "w": "o",
+     "t": 73.855
+    },
+    {
+     "w": "ano.",
+     "t": 73.964
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "ini": 74.582,
+   "fim": 80.145,
+   "texto": "É a última oportunidade do ano, e encerra hoje. Comenta 2027 que eu te ensino.",
+   "palavras": [
+    {
+     "w": "É",
+     "t": 74.582
+    },
+    {
+     "w": "a",
+     "t": 74.655
+    },
+    {
+     "w": "última",
+     "t": 74.836
+    },
+    {
+     "w": "oportunidade",
+     "t": 75.164
+    },
+    {
+     "w": "do",
+     "t": 75.855
+    },
+    {
+     "w": "ano,",
+     "t": 76
+    },
+    {
+     "w": "e",
+     "t": 76.327
+    },
+    {
+     "w": "encerra",
+     "t": 76.473
+    },
+    {
+     "w": "hoje.",
+     "t": 77.018
+    },
+    {
+     "w": "Comenta",
+     "t": 77.818
+    },
+    {
+     "w": "2027",
+     "t": 78.255
+    },
+    {
+     "w": "que",
+     "t": 79.273
+    },
+    {
+     "w": "eu",
+     "t": 79.345
+    },
+    {
+     "w": "te",
+     "t": 79.418
+    },
+    {
+     "w": "ensino.",
+     "t": 79.6
+    }
+   ]
+  }
+ ]
+};
+await Promise.all([600, 700, 800, 900].map((p) => document.fonts.load(`${p} 60px Nunito`, "Açãé0")));
+const K = criar({ N: +(new URLSearchParams(location.search).get("n") || 30) }), rnd = sorteio(11), V = (x, y, z) => new THREE.Vector3(x, y, z), lerp3 = (a, b, k) => V(mix(a[0], b[0], k), mix(a[1], b[1], k), mix(a[2], b[2], k));
+const SOL = K.cena.children.find((o) => o.isDirectionalLight && o.castShadow), TT = { t: 0 };
+const malha = (geo, mat, pai, x = 0, y = 0, z = 0, sombra = true) => { const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); o.castShadow = o.receiveShadow = sombra; pai.add(o); return o; };
+const fis = (color, o = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: .4, ...o });
+const luzM = (cor, f = 1, o = {}) => new THREE.MeshBasicMaterial({ color: new THREE.Color(cor).multiplyScalar(f), ...o });
+const texto = (txt, cor, alt, pai, peso = 900, f = 1) => { const c0 = document.createElement("canvas").getContext("2d"); c0.font = `${peso} 120px Nunito`; const w = Math.ceil(c0.measureText(txt).width) + 60; const t = tela(w, 170, (c) => { c.font = c0.font; c.textAlign = "center"; c.shadowColor = "rgba(255,190,70,.8)"; c.shadowBlur = 14; c.fillStyle = "#fff"; c.fillText(txt, w / 2, 124); }); return malha(new THREE.PlaneGeometry(alt * w / 170, alt), luzM(cor, f, { map: t, transparent: true, depthWrite: false }), pai, 0, 0, 0, false); };
+const treme = (t, a) => V(Math.sin(t * 1.9) + .5 * Math.sin(t * 4.3), Math.cos(t * 1.6) + .5 * Math.sin(t * 5.1), Math.sin(t * 1.3)).multiplyScalar(a);
+const ease = (t, a, b) => 1 - Math.pow(1 - clamp((t - a) / (b - a)), 3);
+const pop = (t, a, d = .45) => { const k = clamp((t - a) / d); if (k <= 0) return 0; const q = k - 1; return 1 + 2.70158 * q * q * q + 1.70158 * q * q; };
+const camF = (pos, alvo, fov, ab, roll = 0, foco) => ({ pos, alvo, fov, foco: foco ?? pos.distanceTo(alvo), abertura: ab, roll });
+const M4 = new THREE.Matrix4(), QQ = new THREE.Quaternion(), EE = new THREE.Euler(), P3 = new THREE.Vector3(), S3 = new THREE.Vector3();
+const inst = (geo, mat, n, pai) => { const m = new THREE.InstancedMesh(geo, mat, n); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; pai.add(m); return m; };
+const poeI = (m, i, x, y, z, rx, ry, rz, sx, sy = sx, sz = sx) => { P3.set(x, y, z); QQ.setFromEuler(EE.set(rx, ry, rz)); S3.set(Math.max(sx, 1e-4), Math.max(sy, 1e-4), Math.max(sz, 1e-4)); M4.compose(P3, QQ, S3); m.setMatrixAt(i, M4); };
+const OURO = fis(0xffc23e, { metalness: 1, roughness: .2, clearcoat: .6, clearcoatRoughness: .1 }), OURO2 = fis(0xd99a2a, { metalness: 1, roughness: .32 });
+const estrela = (c, x, y, R, r = R * .45) => { c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r : R; c.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } c.closePath(); c.fill(); };
+function placa(w, h, alt, cor, f = 1.4) { const c = document.createElement("canvas"); c.width = w; c.height = h; const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(alt * w / h, alt), luzM(cor, f, { map: tx, transparent: true, depthWrite: false })); let ult = null;
+  m.userData.pinta = (s) => { if (s === ult) return; ult = s; const x = c.getContext("2d"); x.clearRect(0, 0, w, h); let fs = h * .7; x.font = `900 ${fs}px Nunito`; const mw = x.measureText(s).width; if (mw > w * .92) { fs *= w * .92 / mw; x.font = `900 ${fs}px Nunito`; } x.textAlign = "center"; x.textBaseline = "middle"; x.shadowColor = "rgba(255,180,60,.95)"; x.shadowBlur = h * .09; x.fillStyle = "#fff"; x.fillText(s, w / 2, h * .54); tx.needsUpdate = true; }; return m; }
+
+// ================= ilustracoes (familia estilizada em canvas, nunca foto real) =================
+function pessoa(c, x, base, s, pl, cb, rp, cl, longo, bE, bD) {
+  const r = s * .105, hy = base - s + r, ty = hy + r * 1.3, by = base - s * .44, tw = s * .25; c.lineCap = "round"; c.lineJoin = "round";
+  if (longo) { c.fillStyle = cb; c.beginPath(); c.roundRect(x - r * 1.1, hy - r * .3, r * 2.2, r * 2.7, r * .9); c.fill(); }
+  c.strokeStyle = cl; c.lineWidth = s * .095; c.beginPath(); c.moveTo(x - s * .055, by); c.lineTo(x - s * .065, base - s * .035); c.moveTo(x + s * .055, by); c.lineTo(x + s * .065, base - s * .035); c.stroke();
+  c.fillStyle = "#2a1c17"; for (const k of [-1, 1]) { c.beginPath(); c.ellipse(x + k * s * .075, base - s * .02, s * .055, s * .028, 0, 0, 7); c.fill(); }
+  c.strokeStyle = rp; c.lineWidth = s * .072; c.beginPath(); c.moveTo(x - tw * .42, ty + s * .05); c.lineTo(x - tw * .42 - bE, by + s * .01); c.moveTo(x + tw * .42, ty + s * .05); c.lineTo(x + tw * .42 + bD, by + s * .01); c.stroke();
+  c.fillStyle = pl; for (const hx of [x - tw * .42 - bE, x + tw * .42 + bD]) { c.beginPath(); c.arc(hx, by + s * .015, s * .034, 0, 7); c.fill(); }
+  const g = c.createLinearGradient(x - tw / 2, 0, x + tw / 2, 0); g.addColorStop(0, rp); g.addColorStop(1, "rgba(0,0,0,.18)"); c.fillStyle = rp; c.beginPath(); c.roundRect(x - tw / 2, ty, tw, by - ty + s * .04, tw * .38); c.fill(); c.fillStyle = "rgba(0,0,0,.12)"; c.beginPath(); c.roundRect(x, ty, tw / 2, by - ty + s * .04, [0, tw * .38, tw * .38, 0]); c.fill();
+  c.fillStyle = pl; c.fillRect(x - r * .33, hy + r * .6, r * .66, r * .85); c.beginPath(); c.arc(x, hy, r, 0, 7); c.fill();
+  c.fillStyle = cb; c.beginPath(); c.arc(x, hy - r * .06, r * 1.07, Math.PI * 1.0, Math.PI * 2.0); c.quadraticCurveTo(x + r * .3, hy - r * .62, x - r * 1.07, hy + r * .05); c.fill();
+  c.strokeStyle = "rgba(80,35,25,.5)"; c.lineWidth = r * .1; c.beginPath(); c.arc(x, hy + r * .2, r * .32, .22 * Math.PI, .78 * Math.PI); c.stroke();
+  c.fillStyle = "rgba(255,120,110,.22)"; for (const k of [-1, 1]) { c.beginPath(); c.arc(x + k * r * .55, hy + r * .25, r * .2, 0, 7); c.fill(); }
+}
+const FAM = [
+  { ceu: ["#ffcf8a", "#f59a5a", "#a8452e"], gente: [[.2, .64, "#e3b08a", "#2b1a12", "#7a241d", "#2d2a3a", 0], [.4, .38, "#e3b08a", "#2b1a12", "#f2b632", "#34466a", 0], [.58, .45, "#c98d68", "#3d2416", "#3f7a6a", "#2d2a3a", 1], [.79, .6, "#c98d68", "#5a3a22", "#b8404a", "#3a2a32", 1]] },
+  { ceu: ["#d8ecf2", "#f7dcae", "#5f8a5a"], gente: [[.25, .62, "#9c6446", "#1c120d", "#2f5f8a", "#2a2a2a", 0], [.47, .36, "#9c6446", "#1c120d", "#f2b632", "#5a3a3a", 1], [.7, .6, "#a86f50", "#2b1a12", "#c0504a", "#2d2a3a", 1]], cao: .88 },
+  { ceu: ["#ffe2b0", "#ff9f70", "#3f6f8a"], gente: [[.24, .6, "#efc6a2", "#cfc8bf", "#4a5a7a", "#3a3530", 0], [.5, .36, "#efc6a2", "#d8a55a", "#e07a3a", "#34466a", 0], [.75, .57, "#efc6a2", "#e0dbd4", "#9a3a5a", "#3a3530", 1]] },
+  { ceu: ["#f6e8d4", "#e9c49a", "#8a5a3c"], gente: [[.3, .6, "#6e4630", "#1a100c", "#f2b632", "#3a2a2a", 1], [.53, .42, "#6e4630", "#1a100c", "#7a241d", "#2d2a3a", 0], [.72, .34, "#7a5038", "#1a100c", "#3f7a6a", "#34466a", 1]] },
+];
+function familia(c, w, h, v) {
+  const F = FAM[v % 4], [a, b, m] = F.ceu; let g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, a); g.addColorStop(.75, b); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  g = c.createRadialGradient(w * .7, h * .32, 0, w * .7, h * .32, w * .6); g.addColorStop(0, "rgba(255,252,230,.95)"); g.addColorStop(.1, "rgba(255,244,210,.65)"); g.addColorStop(1, "rgba(255,240,200,0)"); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  const rr = sorteio(40 + v); for (let i = 0; i < 14; i++) { c.fillStyle = `rgba(255,250,235,${.05 + rr() * .12})`; c.beginPath(); c.arc(rr() * w, rr() * h * .6, w * (.02 + rr() * .05), 0, 7); c.fill(); }
+  c.fillStyle = m; c.globalAlpha = .45; c.beginPath(); c.moveTo(0, h * .7); c.quadraticCurveTo(w * .3, h * .58, w * .62, h * .68); c.quadraticCurveTo(w * .86, h * .74, w, h * .64); c.lineTo(w, h); c.lineTo(0, h); c.fill(); c.globalAlpha = 1;
+  c.beginPath(); c.moveTo(0, h * .82); c.quadraticCurveTo(w * .5, h * .74, w, h * .84); c.lineTo(w, h); c.lineTo(0, h); c.fill();
+  const base = h * .93, P = F.gente.map(([x, s, ...r]) => [x * w, s * h, ...r]);
+  P.forEach(([x, s, pl, cb, rp, cl, lg], i) => { const tw = s * .25, viz = (j) => P[j] ? (Math.abs(P[j][0] - x) / 2 - tw * .42 - P[j][1] * .02) : s * .03; pessoa(c, x, base, s, pl, cb, rp, cl, lg, i > 0 ? viz(i - 1) * .9 : s * .03, i < P.length - 1 ? viz(i + 1) * .9 : s * .03); });
+  if (F.cao) { const x = F.cao * w, y = base - h * .06, s = h * .1; c.fillStyle = "#c58a4a"; c.beginPath(); c.ellipse(x, y, s * .6, s * .32, 0, 0, 7); c.fill(); c.beginPath(); c.arc(x - s * .55, y - s * .35, s * .28, 0, 7); c.fill(); c.fillStyle = "#8a5a2a"; c.beginPath(); c.ellipse(x - s * .72, y - s * .38, s * .1, s * .2, .4, 0, 7); c.fill(); c.strokeStyle = "#c58a4a"; c.lineWidth = s * .12; c.lineCap = "round"; c.beginPath(); c.moveTo(x + s * .5, y - s * .1); c.lineTo(x + s * .75, y - s * .45); c.stroke(); c.lineWidth = s * .14; c.beginPath(); for (const k of [-.35, .35]) { c.moveTo(x + k * s, y + s * .2); c.lineTo(x + k * s, y + s * .5); } c.stroke(); }
+  g = c.createRadialGradient(w / 2, h / 2, w * .3, w / 2, h / 2, w * .8); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(60,20,10,.28)"); c.fillStyle = g; c.fillRect(0, 0, w, h);
+}
+const fotoTex = [0, 1, 2, 3].map((v) => tela(420, 340, (c, w, h) => familia(c, w, h, v)));
+const emFoto = (c, x, y, w, h, v) => { c.save(); c.translate(x, y); c.beginPath(); c.rect(0, 0, w, h); c.clip(); familia(c, w, h, v); c.restore(); };
+
+// ================= texturas =================
+const madeira = tela(1024, 1024, (c, w, h) => { const r = sorteio(3); const g = c.createLinearGradient(0, 0, w, 0); g.addColorStop(0, "#6b3f22"); g.addColorStop(.5, "#7d4a28"); g.addColorStop(1, "#633a1f"); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  for (let i = 0; i < 260; i++) { const y = r() * h, a = 4 + r() * 18, f = .004 + r() * .01; c.strokeStyle = `rgba(${r() < .5 ? "40,20,8" : "150,95,55"},${.08 + r() * .14})`; c.lineWidth = .8 + r() * 2.5; c.beginPath(); for (let x = 0; x <= w; x += 16) c.lineTo(x, y + Math.sin(x * f + i) * a); c.stroke(); }
+  for (let k = 0; k < 4; k++) { c.fillStyle = "rgba(20,10,4,.35)"; c.fillRect(0, k * 256, w, 3); } }); madeira.wrapS = madeira.wrapT = THREE.RepeatWrapping; madeira.repeat.set(2, 2);
+const ruido = (sem, a = 90, b = 110) => tela(512, 512, (c) => { const d = c.createImageData(512, 512), r = sorteio(sem); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = d.data[i + 1] = d.data[i + 2] = a + r() * b; d.data[i + 3] = 255; } c.putImageData(d, 0, 0); }, false);
+const bolaTex = (n) => [tela(512, 256, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#ffe390"); g.addColorStop(.5, "#f2b632"); g.addColorStop(1, "#b97a1c"); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    for (const x of [128, 384]) { c.fillStyle = "#fff8ea"; c.beginPath(); c.ellipse(x, 128, 60, 68, 0, 0, 7); c.fill(); c.fillStyle = "#3a0f14"; c.font = "900 74px Nunito"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(String(n).padStart(2, "0"), x, 133); } }),
+  tela(512, 256, (c, w, h) => { c.fillStyle = "#fff"; c.fillRect(0, 0, w, h); for (const x of [128, 384]) { c.fillStyle = "#000"; c.beginPath(); c.ellipse(x, 128, 62, 70, 0, 0, 7); c.fill(); } }, false)];
+
+// ================= grupos =================
+const gChao = K.grupo(), gMesa = K.grupo(), gPo = K.grupo(), gBolas = K.grupo(), gBil = K.grupo(), gMoedas = K.grupo(), gBairro = K.grupo(), gNotas = K.grupo(), gCal = K.grupo(), gMar = K.grupo(), gGlobo = K.grupo(), gCal2 = K.grupo(), gParede = K.grupo(), gTrab = K.grupo(), gGel = K.grupo(), gCalPres = K.grupo(), gCaixa = K.grupo(), gKit = K.grupo(), gTicket = K.grupo(), gBalao = K.grupo();
+const chaoM = fis(0x1c080c, { roughness: .3, metalness: .35, clearcoat: .5 }); malha(new THREE.PlaneGeometry(120, 120), chaoM, gChao).rotation.x = -Math.PI / 2;
+malha(new THREE.PlaneGeometry(40, 40), fis(0xffffff, { map: madeira, roughness: .42, clearcoat: .45, clearcoatRoughness: .25 }), gMesa).rotation.x = -Math.PI / 2;
+// poeira dourada (bokeh)
+const tPo = tela(128, 128, (c) => { const g = c.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(.35, "rgba(255,255,255,.55)"); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.fillRect(0, 0, 128, 128); });
+const pos = Array.from({ length: 70 }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tPo, color: new THREE.Color(1.0, .72, .28).multiplyScalar(1.4), transparent: true, opacity: .5, depthWrite: false, blending: THREE.AdditiveBlending })); s.userData = { x: rnd(), y: rnd(), z: rnd(), f: rnd() * 6, s: .5 + rnd() }; gPo.add(s); return s; });
+const po = (t, c, ext, tam = .05, op = .55) => pos.forEach((s) => { const u = s.userData; s.position.set(c.x + (u.x - .5) * ext.x + Math.sin(t * .5 + u.f) * .1, c.y + ((u.y + t * .03 * u.s) % 1 - .5) * ext.y, c.z + (u.z - .5) * ext.z); s.scale.setScalar(tam * u.s); s.material.opacity = op * (.4 + .6 * Math.abs(Math.sin(t * .8 + u.f))); });
+
+// bolinhas numeradas
+const NUM = [7, 23, 41, 15, 58, 32, 9, 50, 27, 3, 36, 44, 12, 19, 60, 5, 28, 47];
+const bolas = NUM.map((n) => { const [map, mm] = bolaTex(n); const b = malha(new THREE.SphereGeometry(1, 56, 36), fis(0xffffff, { map, metalnessMap: mm, metalness: 1, roughness: .16, clearcoat: 1, clearcoatRoughness: .04 }), gBolas); b.visible = false; return b; });
+const soBolas = (n) => bolas.forEach((b, i) => b.visible = i < n);
+
+// ================= 1 BILHÃO =================
+const fonte = await new FontLoader().loadAsync("/node_modules/three/examples/fonts/helvetiker_bold.typeface.json");
+const tg = (s, size) => new TextGeometry(s, { font: fonte, size, depth: .32 * size, curveSegments: 10, bevelEnabled: true, bevelThickness: .05 * size, bevelSize: .035 * size, bevelSegments: 5 });
+const bil = new THREE.Group(); gBil.add(bil);
+{ const S = .9, g = tg("BILHAO", S); g.computeBoundingBox(); const bb = g.boundingBox, cx = (bb.min.x + bb.max.x) / 2; g.translate(-cx, -bb.min.y, -.16 * S); malha(g, [OURO, OURO2], bil);
+  const a = tg("BILH", S), b = tg("BILHA", S); a.computeBoundingBox(); b.computeBoundingBox(); const xa = (a.boundingBox.max.x + b.boundingBox.max.x) / 2 - cx + .02, top = bb.max.y - bb.min.y;
+  const pts = Array.from({ length: 30 }, (_, i) => { const u = i / 29; return V(xa + (u - .5) * .46, top + .2 + Math.sin(u * Math.PI * 2 - .3) * .06, 0); }); malha(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, .045, 12), OURO, bil);
+  const u = tg("1", 1.5); u.computeBoundingBox(); const ub = u.boundingBox; u.translate(-(ub.min.x + ub.max.x) / 2, -ub.min.y + top + .5, -.24); malha(u, [OURO, OURO2], bil); }
+// moedas caindo
+const NM = 170, moedas = inst(new THREE.CylinderGeometry(.34, .34, .055, 44), fis(0xffc94a, { metalness: 1, roughness: .24, clearcoat: .5, bumpMap: ruido(8, 120, 60), bumpScale: .3 }), NM, gMoedas);
+const MO = []; { const pil = Array.from({ length: 13 }, (_, i) => { const a = -Math.PI * .95 + i / 12 * Math.PI * .9 + (rnd() - .5) * .2, r = 2.6 + rnd() * 1.6; return [Math.cos(a) * r * 1.25, Math.sin(a) * r * .8 - .6]; });
+  for (let k = 0; k < NM; k++) { const solta = k > 130; const p = solta ? [(rnd() - .5) * 6, .8 + rnd() * 2.2] : pil[k % 13], L = solta ? 0 : Math.floor(k / 13); MO.push({ x: p[0] + (rnd() - .5) * .06, z: p[1] + (rnd() - .5) * .06, y: .03 + L * .056, ti: 5.75 + (solta ? rnd() * 2.1 : L / 10 * 1.9 + rnd() * .25), f: rnd() * 6, ry: rnd() * 6, tilt: solta ? (rnd() - .5) * .3 : (rnd() - .5) * .04 }); } }
+const chuva = (t) => MO.forEach((m, i) => { const d = m.ti - t, y = d > 0 ? m.y + 4.9 * d * d : m.y; if (y > 13) { poeI(moedas, i, 0, -50, 0, 0, 0, 0, .001); return; } const rx = d > 0 ? d * 9 + m.f : m.tilt + Math.sin(clamp(-d / .3) * Math.PI) * .12 * (1 - clamp(-d / .3)); poeI(moedas, i, m.x, y, m.z, rx, m.ry, d > 0 ? d * 5 : 0, 1); }) || (moedas.instanceMatrix.needsUpdate = true);
+
+// ================= bairro (casas + carros) =================
+const NC = 100, GS = 1.5, casaP = []; for (let j = 0; j < 10; j++) for (let i = 0; i < 10; i++) casaP.push({ x: (i - 4.5) * GS, z: (j - 4.5) * GS, s: .9 + rnd() * .2, h: .9 + rnd() * .25 });
+casaP.forEach((c) => c.d = Math.hypot(c.x - 0, c.z - .75)); const ordem = casaP.map((c, i) => i).sort((a, b) => casaP[a].d - casaP[b].d); ordem.forEach((i, r) => casaP[i].r = r); // 0 e 1 = as duas do centro da frente
+const roofS = new THREE.Shape([new THREE.Vector2(-.53, 0), new THREE.Vector2(.53, 0), new THREE.Vector2(0, .4)]), roofG = new THREE.ExtrudeGeometry(roofS, { depth: .84, bevelEnabled: false }); roofG.translate(0, 0, -.42);
+const winM = new THREE.MeshStandardMaterial({ color: 0x2a1a10, emissive: 0xffc45a, emissiveIntensity: 1.6, roughness: .3 });
+const cB = inst(new THREE.BoxGeometry(.9, .62, .72), fis(0xffffff, { roughness: .62 }), NC, gBairro), cR = inst(roofG, fis(0xffffff, { roughness: .5, clearcoat: .3 }), NC, gBairro), cP = inst(new THREE.BoxGeometry(.18, .34, .03), fis(0x3a0f14, { roughness: .4 }), NC, gBairro), cW = inst(new THREE.BoxGeometry(.22, .18, .03), winM, NC, gBairro), cCh = inst(new THREE.BoxGeometry(.1, .24, .1), fis(0xe8dccb, { roughness: .7 }), NC, gBairro);
+const corB = [0xf4ece0, 0xefe2cf, 0xf6efe6, 0xe9d9c4, 0xf1e4d6], corR = [0x7a241d, 0x8a2e22, 0x5e1a16, 0x6b231c]; casaP.forEach((c, i) => { cB.setColorAt(i, new THREE.Color(corB[i % 5])); cR.setColorAt(i, new THREE.Color(corR[(i * 7) % 4])); });
+const NA = 60, arv = []; for (let k = 0; k < NA; k++) { const c = casaP[(k * 37) % 100]; arv.push({ x: c.x + (k % 2 ? .62 : -.62), z: c.z - .45 + rnd() * .3, s: .7 + rnd() * .5, r: c.r }); }
+const aT = inst(new THREE.CylinderGeometry(.03, .04, .22, 8), fis(0x4a2c1a), NA, gBairro), aF = inst(new THREE.IcosahedronGeometry(.2, 1), fis(0x2e4a2c, { roughness: .8, flatShading: true }), NA, gBairro);
+const kB = inst(new RoundedBoxGeometry(.5, .13, .24, 2, .045), fis(0xffffff, { metalness: .55, roughness: .25, clearcoat: 1, clearcoatRoughness: .05 }), NC, gBairro), kC = inst(new RoundedBoxGeometry(.28, .12, .21, 2, .045), fis(0x0c0f14, { metalness: .6, roughness: .06, clearcoat: 1 }), NC, gBairro), kW = inst(new THREE.CylinderGeometry(.055, .055, .045, 18), fis(0x141416, { roughness: .6 }), NC * 4, gBairro);
+const corK = [0x8a1c22, 0xf2b632, 0xf3f1ec, 0x2b2d33, 0x1f3a6a, 0x6a0f18, 0xc9ccd2]; casaP.forEach((c, i) => kB.setColorAt(i, new THREE.Color(corK[(i * 3 + (i >> 2)) % 7])));
+const lotes = new THREE.Group(); gBairro.add(lotes); for (const x of [-.75, .75]) { const m = malha(new THREE.RingGeometry(.62, .66, 4, 1), luzM(0xffd35c, 2, { transparent: true, depthWrite: false }), lotes, x, .005, .75, false); m.rotation.set(-Math.PI / 2, 0, Math.PI / 4); m.scale.set(1, .85, 1); }
+const lVoce = texto("VOCÊ", 0xffd35c, .22, gBairro, 900, 1.5), lMae = texto("MÃE", 0xffd35c, .22, gBairro, 900, 1.5);
+const rot950 = placa(1024, 220, 1.1, 0xffd35c, 1.6); gBairro.add(rot950);
+function bairro(t, fC, fK = () => 0, janela = 1.6) {
+  casaP.forEach((c, i) => { const k = fC(c, i), s = c.s * k, h = c.h * k; poeI(cB, i, c.x, .31 * h, c.z, 0, 0, 0, s, h, s); poeI(cR, i, c.x, .62 * h, c.z, 0, 0, 0, s, h * (.9 + .2 * ((i * 13) % 3) / 2), s); poeI(cP, i, c.x - .22 * s, .17 * h, c.z + .36 * s + .005, 0, 0, 0, s, h, s); poeI(cW, i, c.x + .2 * s, .38 * h, c.z + .36 * s + .005, 0, 0, 0, s, h, s); poeI(cCh, i, c.x + .25 * s, .82 * h, c.z - .12 * s, 0, 0, 0, k, k, k);
+    const q = fK(c, i), dx = typeof q === "object" ? q.dx : 0, kk = typeof q === "object" ? q.k : q, x = c.x + .2 + dx, z = c.z + .66; poeI(kB, i, x, .115, z, 0, 0, 0, kk); poeI(kC, i, x - .02 * kk, .215, z, 0, 0, 0, kk); for (let w = 0; w < 4; w++) poeI(kW, i * 4 + w, x + (w & 1 ? .16 : -.16) * kk, .055, z + (w & 2 ? .115 : -.115) * kk, Math.PI / 2, 0, 0, kk); });
+  arv.forEach((a, k) => { const s = a.s * fC(casaP[(k * 37) % 100], (k * 37) % 100); poeI(aT, k, a.x, .11 * s, a.z, 0, 0, 0, s); poeI(aF, k, a.x, .3 * s, a.z, 0, k, 0, s); });
+  for (const m of [cB, cR, cP, cW, cCh, kB, kC, kW, aT, aF]) m.instanceMatrix.needsUpdate = true; winM.emissiveIntensity = janela; lotes.visible = false; lVoce.visible = lMae.visible = false; rot950.visible = false; }
+
+// ================= notas =================
+const notaTex = tela(512, 220, (c, w, h) => { const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#efe4c4"); g.addColorStop(.5, "#d9c896"); g.addColorStop(1, "#c7b27a"); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  c.strokeStyle = "rgba(122,36,29,.16)"; c.lineWidth = 1.2; for (let k = 0; k < 26; k++) { c.beginPath(); for (let x = 0; x <= w; x += 6) c.lineTo(x, h / 2 + Math.sin(x * .03 + k * .5) * (20 + k * 3) * Math.sin(x * .006 + k)); c.stroke(); }
+  c.strokeStyle = "#7a241d"; c.lineWidth = 4; c.strokeRect(10, 10, w - 20, h - 20); c.fillStyle = "rgba(122,36,29,.85)"; c.font = "900 58px Nunito"; c.fillText("100", 26, 66); c.textAlign = "right"; c.fillText("100", w - 26, h - 24);
+  c.fillStyle = "rgba(242,182,50,.55)"; c.beginPath(); c.arc(w * .62, h / 2, 62, 0, 7); c.fill(); c.fillStyle = "#7a241d"; estrela(c, w * .62, h / 2, 40); });
+const notaM = [fis(0xd9c896, { roughness: .8 }), fis(0xd9c896, { roughness: .8 }), fis(0xffffff, { map: notaTex, roughness: .7 }), fis(0xffffff, { map: notaTex, roughness: .7 }), fis(0xd9c896, { roughness: .8 }), fis(0xd9c896, { roughness: .8 })];
+const PILHAS = [[0, 0, 0, 84], [-1.85, -.5, .25, 60], [1.75, -.7, -.2, 52]], NNOT = PILHAS.reduce((a, p) => a + p[3], 0), notas = inst(new THREE.BoxGeometry(1.56, .007, .66), notaM, NNOT, gNotas);
+const NV = 34, voam = Array.from({ length: NV }, (_, k) => { const m = malha(new THREE.PlaneGeometry(1.56, .66, 8, 1), fis(0xffffff, { map: notaTex, roughness: .7, side: 2 }), gNotas); m.userData = { ti: 24.05 + Math.pow(k / NV, .7) * 2.5, vx: (rnd() - .5) * 2.2, vz: .6 + rnd() * 1.4, f: rnd() * 6, w: 2 + rnd() * 3 }; return m; });
+const bandas = PILHAS.map(([x, z, r]) => { const b = malha(new THREE.BoxGeometry(.2, .1, .7), fis(0x7a241d, { roughness: .5 }), gNotas, x, 0, z); b.rotation.y = r; return b; });
+function notasEm(t) { let i = 0, sai = 0; for (const v of voam) if (t > v.userData.ti) sai++;
+  PILHAS.forEach(([x, z, r, n], p) => { const vis = p === 0 ? n - sai : n; for (let k = 0; k < n; k++, i++) { const j = (k * 7919) % 13 / 13; poeI(notas, i, x + (j - .5) * .03, .0035 + k * .0072, z + ((k * 31) % 7 / 7 - .5) * .02, 0, r + (j - .5) * .03, 0, k < vis ? 1 : .0001); } bandas[p].position.y = Math.max(vis, 1) * .0072 * .5; bandas[p].scale.y = Math.max(vis, 1) * .0072 / .1 + .05; });
+  notas.instanceMatrix.needsUpdate = true; const topo = (PILHAS[0][3] - sai) * .0072;
+  voam.forEach((v, k) => { const u = v.userData, d = t - u.ti; v.visible = d > 0 && d < 3; if (!v.visible) return; v.position.set(u.vx * d, topo + .02 + 1.5 * d - .1 * d * d + Math.sin(d * u.w) * .05, u.vz * d * .8); v.rotation.set(-Math.PI / 2 + Math.sin(d * u.w + u.f) * .9 * clamp(d * 2), u.f + d * 1.5, Math.sin(d * 3 + u.f) * .6 * clamp(d * 2)); }); }
+
+// ================= calendarios =================
+function calendario(pai, mapa, w, h) { const g = new THREE.Group(); pai.add(g); const inc = .24, top = h * Math.cos(inc);
+  const fr = new THREE.Group(); fr.position.y = top; fr.rotation.x = -inc; g.add(fr); malha(new THREE.BoxGeometry(w, h, .025), fis(0x2a0b10, { roughness: .55 }), fr, 0, -h / 2, -.013);
+  const pg = malha(new THREE.PlaneGeometry(w * .95, h * .93), fis(0xffffff, { map: mapa, roughness: .7 }), fr, 0, -h * .5, .003); pg.castShadow = false;
+  const bk = new THREE.Group(); bk.position.y = top; bk.rotation.x = inc; g.add(bk); malha(new THREE.BoxGeometry(w, h, .025), fis(0x2a0b10, { roughness: .55 }), bk, 0, -h / 2, -.013);
+  for (let i = 0; i < 11; i++) { const r = malha(new THREE.TorusGeometry(.04 * w / 1.5 + .02, .008, 8, 24), OURO, g, -w * .42 + i * w * .084, top + .01, 0); r.rotation.y = Math.PI / 2; } return { g, fr, pg, top }; }
+const grade = (c, x, y, w, h, ano) => { c.fillStyle = "#3a0f14"; c.font = `800 ${h * .1}px Nunito`; c.textAlign = "center"; const d = ["D", "S", "T", "Q", "Q", "S", "S"]; for (let i = 0; i < 7; i++) { c.fillStyle = i ? "#5a3a3a" : "#b8303a"; c.fillText(d[i], x + (i + .5) * w / 7, y + h * .12); } c.font = `700 ${h * .095}px Nunito`; for (let n = 1; n <= 31; n++) { const p = n + 4, i = p % 7, j = Math.floor(p / 7); c.fillStyle = i ? "#3a2a2a" : "#b8303a"; c.fillText(n, x + (i + .5) * w / 7, y + h * (.3 + j * .15)); } };
+const cAno = document.createElement("canvas"); cAno.width = 512; cAno.height = 640; const tAno = new THREE.CanvasTexture(cAno); tAno.colorSpace = THREE.SRGBColorSpace; let anoU = 0;
+const pintaAno = (a) => { if (a === anoU) return; anoU = a; const c = cAno.getContext("2d"); c.fillStyle = "#fbf6ee"; c.fillRect(0, 0, 512, 640); c.fillStyle = "#7a241d"; c.fillRect(0, 0, 512, 150); c.fillStyle = "#ffd35c"; c.font = "900 66px Nunito"; c.textAlign = "center"; c.fillText("JANEIRO", 256, 100); c.fillStyle = "#3a0f14"; c.font = "900 176px Nunito"; c.fillText(a, 256, 360); grade(c, 50, 400, 412, 230); tAno.needsUpdate = true; }; pintaAno(2027);
+const folhaTex = tela(512, 640, (c) => { c.fillStyle = "#fbf6ee"; c.fillRect(0, 0, 512, 640); c.fillStyle = "#7a241d"; c.fillRect(0, 0, 512, 150); c.fillStyle = "#ffd35c"; c.font = "900 66px Nunito"; c.textAlign = "center"; c.fillText("DEZEMBRO", 256, 100); grade(c, 40, 200, 432, 420); });
+const cal1 = calendario(gCal, tAno, 1.5, 1.9); const fPag = Array.from({ length: 14 }, (_, k) => { const m = malha(new THREE.PlaneGeometry(1.42, 1.77), fis(0xffffff, { map: folhaTex, roughness: .7, side: 2 }), gCal, 0, 0, 0, false); m.userData = { ti: 27.35 + 2.3 * Math.pow(k / 14, .75), vx: (rnd() - .5) * 2.4, f: rnd() * 6 }; return m; });
+const lAnos = texto("250 ANOS", 0xffd35c, .55, gCal, 900, 1.6);
+const ano27 = tela(512, 640, (c) => { c.fillStyle = "#fbf6ee"; c.fillRect(0, 0, 512, 640); c.fillStyle = "#7a241d"; c.fillRect(0, 0, 512, 150); c.fillStyle = "#ffd35c"; c.font = "900 66px Nunito"; c.textAlign = "center"; c.fillText("JANEIRO", 256, 100); c.fillStyle = "#3a0f14"; c.font = "900 176px Nunito"; c.fillText("2027", 256, 360); grade(c, 50, 400, 412, 230); });
+const cal2 = calendario(gCal2, ano27, .95, 1.2);
+const fotoCal = (v, mes = "JANEIRO 2027") => tela(512, 680, (c) => { c.fillStyle = "#fbf6ee"; c.fillRect(0, 0, 512, 680); emFoto(c, 26, 24, 460, 340, v); c.fillStyle = "#7a241d"; c.font = "900 50px Nunito"; c.textAlign = "center"; c.fillText(mes, 256, 432); grade(c, 40, 448, 432, 230); });
+
+// ================= mar de bolinhas =================
+const MAR = []; for (let j = -34; j <= 34; j++) for (let i = -34; i <= 34; i++) { const x = (i + (j & 1) * .5) * 1.02, z = j * .884; if (Math.hypot(x, z) < 30 && !(i === 0 && j === 0)) MAR.push([x, z]); }
+const mar = inst(new THREE.SphereGeometry(.5, 22, 14), fis(0xffffff, { metalness: .55, roughness: .22, clearcoat: .8 }), MAR.length, gMar);
+MAR.forEach(([x, z], i) => { const r = sorteio(i + 3); poeI(mar, i, x, .5 + (r() - .5) * .08, z, r() * 6, r() * 6, 0, 1); const c = new THREE.Color().setHSL(.03 + r() * .05, .25 + r() * .2, .32 + r() * .22); mar.setColorAt(i, c); });
+const heroi = malha(new THREE.SphereGeometry(.5, 48, 32), fis(0xffffff, { map: bolaTex(27)[0], metalnessMap: bolaTex(27)[1], metalness: 1, roughness: .14, clearcoat: 1, emissive: 0xffa020, emissiveIntensity: .25 }), gMar, 0, .62, 0);
+const luzH = new THREE.PointLight(0xffc860, 6, 6, 2); luzH.position.set(0, 1.6, .6); gMar.add(luzH); const lChance = texto("1 EM 50 MILHÕES", 0xffd35c, .3, gMar, 900, 1.6);
+malha(new THREE.PlaneGeometry(200, 200), fis(0x12060a, { roughness: .6 }), gMar, 0, 0, 0).rotation.x = -Math.PI / 2;
+
+// ================= globo do sorteio =================
+const globo = new THREE.Group(); globo.position.set(0, 2.0, 0); gGlobo.add(globo); { for (let k = 0; k < 6; k++) malha(new THREE.TorusGeometry(1.4, .028, 10, 120), OURO, globo).rotation.y = k * Math.PI / 6; malha(new THREE.TorusGeometry(1.4, .04, 10, 120), OURO, globo).rotation.x = Math.PI / 2; for (const y of [-.8, .8]) { const r = Math.sqrt(1.96 - y * y), m = malha(new THREE.TorusGeometry(r, .022, 8, 100), OURO, globo, 0, y, 0); m.rotation.x = Math.PI / 2; } }
+for (const s of [-1, 1]) { malha(new THREE.CylinderGeometry(.07, .09, 2.0, 24), OURO, gGlobo, s * 1.62, 1.0, 0); malha(new THREE.SphereGeometry(.14, 24, 16), OURO, gGlobo, s * 1.62, 2.0, 0); malha(new RoundedBoxGeometry(.7, .22, 1.1, 3, .06), fis(0x3a0f14, { roughness: .35, clearcoat: 1 }), gGlobo, s * 1.62, .11, 0); }
+{ const e = malha(new THREE.CylinderGeometry(.035, .035, 3.24, 16), OURO2, gGlobo, 0, 2.0, 0); e.rotation.z = Math.PI / 2; }
+
+// ================= interruptor =================
+const parM = fis(0x3a1218, { roughness: .85, bumpMap: ruido(21, 60, 140), bumpScale: .8 }); malha(new THREE.PlaneGeometry(16, 9), parM, gParede, 0, 4.5, 0);
+malha(new THREE.BoxGeometry(16, .12, .05), fis(0x22080c, { roughness: .5 }), gParede, 0, .06, .025);
+malha(new RoundedBoxGeometry(.7, 1.08, .03, 3, .012), OURO, gParede, 0, 1.55, .015); malha(new RoundedBoxGeometry(.62, 1.0, .06, 4, .02), fis(0xf3ece0, { roughness: .28, clearcoat: .8 }), gParede, 0, 1.55, .04);
+malha(new RoundedBoxGeometry(.32, .54, .04, 3, .015), fis(0xdcd3c4, { roughness: .4 }), gParede, 0, 1.55, .075);
+const tecla = new THREE.Group(); tecla.position.set(0, 1.55, .1); gParede.add(tecla); malha(new RoundedBoxGeometry(.26, .48, .07, 4, .022), fis(0xf6f0e6, { roughness: .25, clearcoat: 1 }), tecla, 0, 0, 0);
+const ponto = malha(new THREE.CircleGeometry(.022, 20), new THREE.MeshBasicMaterial({ color: 0x331a10 }), tecla, 0, .16, .0365, false);
+const luzS = new THREE.PointLight(0xffc070, 0, 12, 1.6); luzS.position.set(-.4, 2.6, 2.2); gParede.add(luzS);
+
+// ================= mesa de trabalho =================
+const folhaFotos = tela(600, 820, (c) => { c.fillStyle = "#fbfaf6"; c.fillRect(0, 0, 600, 820); for (let k = 0; k < 6; k++) { const x = 40 + (k % 2) * 270, y = 40 + Math.floor(k / 2) * 255; c.fillStyle = "rgba(0,0,0,.08)"; c.fillRect(x + 4, y + 5, 250, 235); emFoto(c, x, y, 250, 235, k); c.strokeStyle = "rgba(120,120,120,.45)"; c.setLineDash([8, 6]); c.lineWidth = 2; c.strokeRect(x - 6, y - 6, 262, 247); c.setLineDash([]); } });
+{ const f = malha(new THREE.PlaneGeometry(.85, 1.16), fis(0xffffff, { map: folhaFotos, roughness: .8 }), gTrab, -.15, .003, .1); f.rotation.set(-Math.PI / 2, 0, .1); f.castShadow = false; }
+{ const pts = [V(0, 0, 0), V(.2, 0, 0), V(.22, .02, 0), V(.23, .4, 0), V(.21, .4, 0), V(.2, .03, 0)].map((p) => new THREE.Vector2(p.x, p.y)); const cx = new THREE.Group(); cx.position.set(1.05, 0, -.55); gTrab.add(cx); malha(new THREE.LatheGeometry(pts, 48), fis(0x7a241d, { roughness: .2, clearcoat: 1 }), cx); malha(new THREE.TorusGeometry(.1, .025, 12, 30), fis(0x7a241d, { roughness: .2, clearcoat: 1 }), cx, .26, .2, 0); malha(new THREE.CircleGeometry(.2, 40), fis(0x2a1408, { roughness: .1 }), cx, 0, .34, 0).rotation.x = -Math.PI / 2; }
+const lamp = new THREE.Group(); lamp.position.set(-1.25, 0, -.85); gTrab.add(lamp); { malha(new THREE.CylinderGeometry(.22, .25, .06, 40), fis(0x2a0b10, { roughness: .3, clearcoat: 1 }), lamp, 0, .03, 0); const b1 = malha(new THREE.CylinderGeometry(.025, .025, 1.1, 14), OURO2, lamp, .12, .58, 0); b1.rotation.z = -.22; const b2 = malha(new THREE.CylinderGeometry(.022, .022, .8, 14), OURO2, lamp, .55, 1.18, .15); b2.rotation.set(.3, 0, -1.25);
+  const sh = new THREE.Group(); sh.position.set(.92, 1.2, .3); sh.rotation.set(.35, 0, -.55); lamp.add(sh); malha(new THREE.ConeGeometry(.26, .34, 40, 1, true), fis(0xffc23e, { metalness: 1, roughness: .25, side: 2 }), sh, 0, 0, 0); malha(new THREE.SphereGeometry(.08, 20, 14), luzM(0xfff0c8, 3), sh, 0, -.12, 0, false); }
+const luzL = new THREE.PointLight(0xffc77a, 9, 7, 1.8); luzL.position.set(-.4, 1.0, -.45); gTrab.add(luzL);
+const pilhasM = [[.75, .42], [1.0, .2], [.55, .12], [1.2, .48]], moedaG = new THREE.CylinderGeometry(.12, .12, .022, 32), nmT = 64, moT = inst(moedaG, fis(0xffc94a, { metalness: 1, roughness: .22, clearcoat: .5 }), nmT, gTrab);
+const calMini = calendario(gTrab, tela(512, 640, (c) => { c.fillStyle = "#fbf6ee"; c.fillRect(0, 0, 512, 640); c.fillStyle = "#7a241d"; c.fillRect(0, 0, 512, 150); c.fillStyle = "#ffd35c"; c.font = "900 66px Nunito"; c.textAlign = "center"; c.fillText("2026", 256, 100); grade(c, 40, 200, 432, 420); }), .5, .62); calMini.g.position.set(.25, 0, -1.05); calMini.g.rotation.y = -.25;
+const imaG = new RoundedBoxGeometry(.36, .3, .025, 2, .008), imaM = fis(0xfbf8f2, { roughness: .3, clearcoat: 1 }), imaF = fotoTex.map((map) => fis(0xffffff, { map, roughness: .35, clearcoat: .6 }));
+const ima = (pai, v, w = .36, h = .3) => { const g = new THREE.Group(); pai.add(g); const b = malha(new RoundedBoxGeometry(w, h, .025, 2, .008), imaM, g); const f = malha(new THREE.PlaneGeometry(w * .88, h * .86), imaF[v % 4], g, 0, 0, .0131, false); return g; };
+const imasT = [[.4, .7, .3, 0], [.78, .78, -.2, 1], [-.75, .75, .15, 2]].map(([x, z, r, v]) => { const g = ima(gTrab, v); g.position.set(x, .0125, z); g.rotation.set(-Math.PI / 2, 0, r); g.userData.x = x; return g; });
+
+// ================= geladeira =================
+malha(new RoundedBoxGeometry(2.5, 3.6, .4, 5, .14), fis(0xf1ebe2, { roughness: .22, clearcoat: 1, clearcoatRoughness: .08 }), gGel, 0, 1.8, -.2);
+malha(new THREE.BoxGeometry(2.46, .012, .02), fis(0x5a5048, { roughness: .6 }), gGel, 0, 2.62, .005);
+for (const [y, h] of [[1.55, 1.3], [3.0, .5]]) { malha(new RoundedBoxGeometry(.07, h, .07, 3, .03), fis(0xd8d8dc, { metalness: 1, roughness: .12 }), gGel, 1.02, y, .14); for (const s of [-1, 1]) malha(new THREE.BoxGeometry(.05, .05, .12), fis(0xc8c8cc, { metalness: 1, roughness: .2 }), gGel, 1.02, y + s * (h / 2 - .06), .06); }
+const folhaGel = tela(600, 800, (c) => { c.fillStyle = "#fffdf8"; c.fillRect(0, 0, 600, 800); c.fillStyle = "#7a241d"; c.font = "900 54px Nunito"; c.textAlign = "center"; c.fillText("NOSSA FAMÍLIA", 300, 80); for (let k = 0; k < 4; k++) { const x = 40 + (k % 2) * 270, y = 120 + Math.floor(k / 2) * 330; emFoto(c, x, y, 250, 300, k + 1); } });
+const ITG = [];
+{ const g = new THREE.Group(); gGel.add(g); malha(new THREE.PlaneGeometry(.9, 1.2), fis(0xffffff, { map: folhaGel, roughness: .8, side: 2 }), g, 0, 0, 0); malha(new THREE.CylinderGeometry(.06, .06, .03, 24), OURO, g, 0, .52, .02).rotation.x = Math.PI / 2; ITG.push({ g, x: -.48, y: 1.55, r: .04, ti: 54.55 }); }
+[[.5, 2.1, -.07, 0, 54.95], [.55, 1.45, .06, 2, 55.3], [-.52, 2.32, .05, 3, 56.25], [.15, .85, -.04, 1, 56.5], [-.6, .72, .08, 0, 56.62]].forEach(([x, y, r, v, ti]) => { const g = ima(gGel, v, .58, .46); ITG.push({ g, x, y, r, ti }); });
+
+// ================= calendario com foto + presente =================
+const cal3 = calendario(gCalPres, fotoCal(0), .95, 1.26); cal3.g.position.set(-.6, 0, 0); cal3.g.rotation.y = .22;
+const pres = new THREE.Group(); pres.position.set(.62, 0, .25); pres.rotation.y = -.35; gCalPres.add(pres);
+{ const s = .66; malha(new RoundedBoxGeometry(s, s, s, 3, .02), fis(0x7a241d, { roughness: .4, clearcoat: .7 }), pres, 0, s / 2, 0); malha(new THREE.PlaneGeometry(s * .62, s * .5), fis(0xffffff, { map: fotoTex[2], roughness: .5 }), pres, -.0, s * .5, s / 2 + .004, false);
+  malha(new THREE.BoxGeometry(s + .01, s + .01, .08), OURO, pres, 0, s / 2, 0).scale.set(1, 1, 1); malha(new THREE.BoxGeometry(.08, s + .015, s + .015), OURO, pres, s * .4, s / 2, 0);
+  for (const k of [-1, 1]) { const l = malha(new THREE.TorusGeometry(.11, .028, 10, 30), OURO, pres, k * .1, s + .07, 0); l.rotation.set(0, Math.PI / 2 * 0, k * .5); l.scale.set(1.2, .7, 1); } }
+// moldura de foto em pé
+const porta = new THREE.Group(); porta.position.set(.1, 0, -.75); porta.rotation.y = .05; gCalPres.add(porta); malha(new RoundedBoxGeometry(.62, .5, .05, 2, .015), OURO, porta, 0, .3, 0).rotation.x = -.15; malha(new THREE.PlaneGeometry(.52, .4), fis(0xffffff, { map: fotoTex[3], roughness: .4 }), porta, 0, .305, .03, false).rotation.x = -.15;
+
+// ================= caixa do kit =================
+const cxW = 1.5, cxH = .62, cxD = 1.05; malha(new THREE.BoxGeometry(cxW, cxH, cxD), fis(0x5a141a, { roughness: .45, clearcoat: .6 }), gCaixa, 0, cxH / 2, 0);
+malha(new THREE.BoxGeometry(cxW - .08, .01, cxD - .08), luzM(0xffc860, 2.6), gCaixa, 0, cxH - .03, 0, false);
+const tampa = new THREE.Group(); gCaixa.add(tampa); malha(new THREE.BoxGeometry(cxW + .06, .2, cxD + .06), fis(0x6a1a20, { roughness: .4, clearcoat: .8 }), tampa, 0, .1, 0); malha(new THREE.BoxGeometry(.14, .205, cxD + .07), OURO, tampa, 0, .1, 0); malha(new THREE.BoxGeometry(cxW + .07, .205, .14), OURO, tampa, 0, .1, 0);
+for (const k of [-1, 1]) { const l = malha(new THREE.TorusGeometry(.17, .045, 12, 36), OURO, tampa, k * .16, .28, 0); l.rotation.set(0, 0, k * .5); l.scale.set(1.3, .75, 1); }
+malha(new THREE.BoxGeometry(.14, cxH + .01, cxD + .01), OURO, gCaixa, 0, cxH / 2, 0); malha(new THREE.BoxGeometry(cxW + .01, cxH + .01, .14), OURO, gCaixa, 0, cxH / 2, 0);
+const luzC = new THREE.PointLight(0xffc860, 0, 5, 1.6); luzC.position.set(0, 1.0, 0); gCaixa.add(luzC);
+const raios = malha(new THREE.CylinderGeometry(.55, .75, 1.6, 40, 1, true), new THREE.MeshBasicMaterial({ color: new THREE.Color(1, .75, .3), transparent: true, opacity: 0, side: 2, depthWrite: false, blending: THREE.AdditiveBlending, map: tela(64, 256, (c) => { const g = c.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(255,255,255,.8)"); c.fillStyle = g; c.fillRect(0, 0, 64, 256); }) }), gCaixa, 0, cxH + .8, 0, false);
+
+// ================= pecas do kit =================
+const capa = tela(512, 700, (c) => { const g = c.createLinearGradient(0, 0, 0, 700); g.addColorStop(0, "#5a141a"); g.addColorStop(1, "#3a0f14"); c.fillStyle = g; c.fillRect(0, 0, 512, 700); c.strokeStyle = "#f2b632"; c.lineWidth = 6; c.strokeRect(26, 26, 460, 648); c.fillStyle = "#ffd35c"; c.textAlign = "center"; c.font = "900 76px Nunito"; c.fillText("PASSO", 256, 190); c.fillText("A PASSO", 256, 280);
+  for (let i = 0; i < 3; i++) { const y = 380 + i * 92; c.fillStyle = "#f2b632"; c.beginPath(); c.arc(130, y, 30, 0, 7); c.fill(); c.fillStyle = "#3a0f14"; c.font = "900 40px Nunito"; c.fillText(i + 1, 130, y + 14); c.fillStyle = "rgba(255,211,92,.55)"; c.fillRect(185, y - 8, 200 - i * 30, 16); } });
+const telaApp = tela(700, 500, (c) => { c.fillStyle = "#1a0a0e"; c.fillRect(0, 0, 700, 500); c.fillStyle = "#3a0f14"; c.fillRect(0, 0, 700, 70); c.fillStyle = "#ffd35c"; c.font = "900 40px Nunito"; c.fillText("MONTAR FOTOS", 30, 50); for (let k = 0; k < 6; k++) { const x = 30 + (k % 3) * 220, y = 95 + Math.floor(k / 3) * 190; emFoto(c, x, y, 200, 170, k); c.strokeStyle = k === 1 ? "#ffd35c" : "rgba(255,255,255,.3)"; c.lineWidth = k === 1 ? 6 : 2; c.strokeRect(x, y, 200, 170); } });
+const molde = tela(512, 680, (c) => { c.fillStyle = "#fffdf8"; c.fillRect(0, 0, 512, 680); c.fillStyle = "#7a241d"; c.font = "900 48px Nunito"; c.textAlign = "center"; c.fillText("MOLDES", 256, 70); c.strokeStyle = "#7a241d"; c.setLineDash([10, 8]); c.lineWidth = 3; c.strokeRect(40, 110, 200, 160); c.strokeRect(272, 110, 200, 160); c.beginPath(); c.arc(140, 380, 85, 0, 7); c.stroke(); c.beginPath(); c.roundRect(272, 300, 200, 160, 30); c.stroke(); c.strokeRect(40, 500, 432, 150); });
+const lista = tela(512, 700, (c) => { c.fillStyle = "#fffdf8"; c.fillRect(0, 0, 512, 700); c.fillStyle = "#7a241d"; c.font = "900 46px Nunito"; c.textAlign = "center"; c.fillText("PRA QUEM", 256, 90); c.fillText("VENDER", 256, 145); c.textAlign = "left"; c.font = "800 36px Nunito";
+  ["Família", "Vizinhas", "Escolas", "Aniversários", "Empresas", "Igrejas"].forEach((s, i) => { const y = 225 + i * 76; c.strokeStyle = "#7a241d"; c.lineWidth = 3; c.strokeRect(60, y - 28, 34, 34); c.strokeStyle = "#c98a1c"; c.lineWidth = 6; c.beginPath(); c.moveTo(64, y - 12); c.lineTo(76, y + 2); c.lineTo(100, y - 34); c.stroke(); c.fillStyle = "#3a2a2a"; c.fillText(s, 120, y); }); });
+const pecas = [];
+{ const g = new THREE.Group(); gKit.add(g); malha(new THREE.BoxGeometry(.72, .05, .98), [fis(0xf3ece0), fis(0xf3ece0), fis(0xffffff, { map: capa, roughness: .45, clearcoat: .5 }), fis(0x3a0f14), fis(0xf3ece0), fis(0xf3ece0)], g, 0, .025, 0).rotation.y = 0; pecas.push({ g, x: -1.6, z: .1, r: .12, ti: 63.86 }); }
+{ const g = new THREE.Group(); gKit.add(g); malha(new RoundedBoxGeometry(1.0, .045, .72, 3, .02), fis(0x15151a, { metalness: .6, roughness: .25, clearcoat: 1 }), g, 0, .0225, 0); const s = malha(new THREE.PlaneGeometry(.92, .64), new THREE.MeshBasicMaterial({ map: telaApp, color: new THREE.Color(1.15, 1.15, 1.15) }), g, 0, .047, 0, false); s.rotation.x = -Math.PI / 2; pecas.push({ g, x: -.45, z: -.15, r: -.08, ti: 64.9 }); }
+{ const g = new THREE.Group(); gKit.add(g); for (let k = 0; k < 3; k++) { const p = malha(new THREE.PlaneGeometry(.72, .96), fis(0xffffff, { map: molde, roughness: .8 }), g, k * .03, .003 + k * .004, -k * .02, k === 2); p.rotation.set(-Math.PI / 2, 0, k * .06); } pecas.push({ g, x: .7, z: .12, r: -.1, ti: 66.75 }); }
+{ const g = new THREE.Group(); gKit.add(g); malha(new RoundedBoxGeometry(.78, .03, 1.05, 2, .01), fis(0x5a2a1a, { roughness: .5, clearcoat: .4 }), g, 0, .015, 0); const p = malha(new THREE.PlaneGeometry(.7, .95), fis(0xffffff, { map: lista, roughness: .8 }), g, 0, .032, .03, false); p.rotation.x = -Math.PI / 2; malha(new RoundedBoxGeometry(.3, .05, .1, 2, .015), OURO, g, 0, .05, -.48); pecas.push({ g, x: 1.75, z: -.1, r: .1, ti: 68.3 }); }
+
+// ================= bilhete dourado =================
+const tkW = 2.2, tkH = 1.12; const tkS = new THREE.Shape(); { const w = tkW, h = tkH, r = .12, n = .22; tkS.moveTo(-w + r, -h); tkS.lineTo(w - r, -h); tkS.quadraticCurveTo(w, -h, w, -h + r); tkS.lineTo(w, -n); tkS.absarc(w, 0, n, -Math.PI / 2, Math.PI / 2, true); tkS.lineTo(w, h - r); tkS.quadraticCurveTo(w, h, w - r, h); tkS.lineTo(-w + r, h); tkS.quadraticCurveTo(-w, h, -w, h - r); tkS.lineTo(-w, n); tkS.absarc(-w, 0, n, Math.PI / 2, -Math.PI / 2, true); tkS.lineTo(-w, -h + r); tkS.quadraticCurveTo(-w, -h, -w + r, -h); }
+const desenhaTk = (c, w, h, bump) => { if (bump) { c.fillStyle = "#606060"; c.fillRect(0, 0, w, h); } else { const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#ffe68e"); g.addColorStop(.45, "#f7c64c"); g.addColorStop(1, "#cf8f24"); c.fillStyle = g; c.fillRect(0, 0, w, h); }
+  const ink = bump ? "#ffffff" : "#4a1c08"; c.strokeStyle = ink; c.fillStyle = ink; if (bump) c.filter = "blur(2.5px)"; c.lineWidth = 7; c.strokeRect(92, 58, w - 184, h - 116); c.lineWidth = 3; c.strokeRect(110, 76, w - 220, h - 152);
+  estrela(c, 205, h * .4, 44); estrela(c, w - 205, h * .4, 44); c.textAlign = "center"; c.save(); c.translate(w / 2, 0); c.scale(.8, 1); c.font = "900 118px Nunito"; c.fillText("PASSE DA", 0, 205); c.font = "900 196px Nunito"; c.fillText("VIRADA", 0, 385); c.restore();
+  c.font = "900 46px Nunito"; c.textAlign = "right"; c.fillText("2026", w / 2 - 34, h - 98); c.textAlign = "left"; c.fillText("2027", w / 2 + 34, h - 98); estrela(c, w / 2, h - 113, 20); c.filter = "none"; };
+const tkMap = tela(1100, 560, (c, w, h) => desenhaTk(c, w, h, false)), tkBump = tela(1100, 560, (c, w, h) => desenhaTk(c, w, h, true), false);
+for (const t of [tkMap, tkBump]) { t.repeat.set(1 / (2 * tkW), 1 / (2 * tkH)); t.offset.set(.5, .5); }
+const ticket = new THREE.Group(); gTicket.add(ticket); { const g = new THREE.ExtrudeGeometry(tkS, { depth: .12, bevelEnabled: true, bevelThickness: .035, bevelSize: .03, bevelSegments: 4, curveSegments: 24 }); g.translate(0, 0, -.06);
+  malha(g, [fis(0xffffff, { map: tkMap, bumpMap: tkBump, bumpScale: 4, metalness: .85, roughness: .27, clearcoat: .7, clearcoatRoughness: .12 }), fis(0xe8a83a, { metalness: 1, roughness: .25 })], ticket); }
+const lEnc = texto("ENCERRA HOJE", 0xffd35c, .5, gTicket, 900, 1.7);
+// balao de comentario
+const blS = (w, h, r) => { const s = new THREE.Shape(); s.moveTo(-w + r, -h); s.lineTo(-w * .35, -h); s.lineTo(-w * .62, -h - .55); s.lineTo(-w * .62 + .1, -h); s.lineTo(w - r, -h); s.quadraticCurveTo(w, -h, w, -h + r); s.lineTo(w, h - r); s.quadraticCurveTo(w, h, w - r, h); s.lineTo(-w + r, h); s.quadraticCurveTo(-w, h, -w, h - r); s.lineTo(-w, -h + r); s.quadraticCurveTo(-w, -h, -w + r, -h); return s; };
+const balao = new THREE.Group(); gBalao.add(balao); { const g = new THREE.ExtrudeGeometry(blS(2.05, .98, .42), { depth: .16, bevelEnabled: true, bevelThickness: .05, bevelSize: .05, bevelSegments: 4, curveSegments: 20 }); malha(g, [OURO, OURO2], balao, 0, 0, -.08); const d = malha(new THREE.ShapeGeometry(blS(1.9, .86, .34), 20), fis(0x2a0a10, { roughness: .3, clearcoat: 1 }), balao, 0, 0, .13, false); d.scale.set(1, 1, 1); }
+const lCom = texto("COMENTA", 0xffd35c, .82, balao, 900, 1.9), l27 = texto("2027", 0xffe6a0, 1.0, balao, 900, 2.2); lCom.position.set(0, .4, .15); l27.position.set(0, -.36, .15);
+
+// ================= estilos de luz =================
+const envV = K.envEstudio("vinho", [[0xffffff, 5, 24, 5, 0, 26, 4], [0xffb070, 3.2, 5, 24, 26, 6, -2], [0xb8c4ff, 1.8, 5, 24, -26, 8, 6], [0xffffff, 1.2, 14, 3, 6, 4, 28]], 0x0a0306);
+const envQ = K.envEstudio("quente", [[0xffe0a8, 6, 26, 6, 0, 26, 6], [0xffa040, 4, 6, 26, 26, 6, 0], [0xffc070, 2.6, 6, 22, -26, 8, 8], [0xfff0d0, 1.5, 16, 3, 4, 4, 28]], 0x140604);
+const FRIO = (o = {}) => ({ fundo: { c1: 0x40121a, c2: 0x0a0306, c3: 0x2a0a10, p: [.5, .52] }, env: envV, envF: .95, sol: { dir: V(-.5, .9, .6), cor: 0xffe6cc, f: 2.6, macia: 3 }, contra: { dir: V(.7, .45, -.8), cor: 0xb4c2ff, f: 1.3 }, ...o });
+const QUENTE = (o = {}) => ({ fundo: { c1: 0x8a4418, c2: 0x1a0705, c3: 0x7a241d, p: [.5, .52] }, env: envQ, envF: 1.0, sol: { dir: V(-.6, .8, .5), cor: 0xffc884, f: 2.8, macia: 3.5 }, contra: { dir: V(.8, .5, -.7), cor: 0xff9a4a, f: 1.5 }, brilho: 1.15, ...o });
+
+// ================= tomadas =================
+const T_ = [];
+// 1. bolinhas douradas girando em close
+T_.push({ ini: 0, fim: 2.95, grupos: [gBolas, gPo], ...FRIO({ fundo: { c1: 0x5a1a1e, c2: 0x0a0306, c3: 0x3a0f14, p: [.5, .5] } }), brilho: 1.2, sb: 4,
+  estado: (t) => { soBolas(9); bolas.forEach((b, i) => { if (!i) { b.scale.setScalar(.5); b.position.set(.12 + .06 * Math.sin(t), 1.16 + .05 * Math.sin(1.3 * t), .5 + .1 * t); b.rotation.set(.15 + .05 * Math.sin(t), -.45 + t * .2, .1); return; } const r = sorteio(i * 7), f = r() * 6, R = .9 + r() * .9, w = 1.3 + r() * .9, a = t * w + f; b.scale.setScalar(.5); b.position.set(Math.cos(a) * R * 1.2, 1.2 + Math.sin(t * (1.6 + r()) + f * 2) * .75, -1.2 + Math.sin(a) * R); b.rotation.set(t * (2 + r() * 2) + f, t * 1.7 + f, 0); }); po(t, V(0, 1.2, -1), V(4, 3, 3), .04, .5); },
+  cam: (t) => { const k = suave(t, 0, 2.95), pos = lerp3([.55, 1.32, 3.2], [-.15, 1.4, 3.75], k).add(treme(t, .012)); return camF(pos, V(.06, 1.17, .4), 34, .07, .04 - .06 * k, pos.distanceTo(V(.12, 1.16, .5 + .1 * t))); } });
+// 2. 1 BILHÃO em metal + chuva de moedas
+T_.push({ ini: 2.95, fim: 8.0, grupos: [gBil, gMoedas, gChao, gBolas, gPo], ...FRIO(), sb: 7, brilho: 1.15,
+  estado: (t) => { soBolas(4); [[-2.6, 1.0], [2.5, .7], [-1.2, 1.8], [1.6, 2.1]].forEach(([x, z], i) => { const b = bolas[i]; b.scale.setScalar(.34); b.position.set(x, .34, z); b.rotation.set(0, -.3 + i * .4, 0); }); chuva(t); po(t, V(0, 2, 0), V(9, 6, 6), .07, .45); },
+  cam: (t) => { const a = suave(t, 2.95, 5.5), b = suave(t, 5.4, 8.2); let pos = lerp3([-2.6, .5, 2.9], [0, 1.5, 14.6], a), alvo = lerp3([-1.5, .5, 0], [0, 1.25, 0], a); pos.lerp(V(.4, 3.4, 18.4), b); alvo.lerp(V(0, 1.7, 0), b); pos.add(treme(t, .02)); return camF(pos, alvo, 38, mix(.05, .1, a), mix(.08, 0, a), pos.distanceTo(V(0, .9, 0))); } });
+// 3. duas casas: a sua e a da mãe
+T_.push({ ini: 8.0, fim: 11.45, grupos: [gBairro, gChao, gPo], ...FRIO({ sol: { dir: V(-.6, .8, .55), cor: 0xffe2c0, f: 2.8, macia: 3 } }), sb: 3.5,
+  estado: (t) => { bairro(t, (c) => c.r === 0 ? pop(t, 8.75, .5) : c.r === 1 ? pop(t, 10.6, .5) : 0); lotes.visible = true; lotes.children.forEach((m, i) => m.material.opacity = (1 - suave(t, i ? 10.55 : 8.7, i ? 10.9 : 9.05)) * suave(t, 8.0, 8.3)); const cs = casaP.filter((c) => c.r < 2).sort((a, b) => a.x - b.x);
+    lVoce.visible = lMae.visible = true; lVoce.position.set(cs[0].x, 1.32, cs[0].z); lMae.position.set(cs[1].x, 1.32, cs[1].z); lVoce.material.opacity = suave(t, 9.6, 9.9); lMae.material.opacity = suave(t, 11.0, 11.3); po(t, V(0, .8, .5), V(5, 2, 3), .03, .4); },
+  cam: (t) => { const k = suave(t, 8.0, 11.6), pos = lerp3([-1.0, 1.0, 3.9], [.1, 1.9, 7.6], k).add(treme(t, .01)); return camF(pos, lerp3([-.6, .42, .75], [0, .6, .75], k), 40, .05); } });
+// 4. bairro brotando
+T_.push({ ini: 11.45, fim: 14.1, grupos: [gBairro, gChao, gPo], ...FRIO({ sol: { dir: V(-.6, .8, .55), cor: 0xffe2c0, f: 2.8, macia: 3 } }), sb: 7.5,
+  estado: (t) => { bairro(t, (c) => c.r < 2 ? 1 : pop(t, 11.75 + Math.pow((c.r - 2) / 97, .8) * 2.0, .4)); po(t, V(0, 1, 0), V(10, 3, 10), .05, .35); },
+  cam: (t) => { const k = suave(t, 11.2, 14.3), pos = lerp3([1.8, 1.3, 6.4], [5.2, 6.8, 12.5], k).add(treme(t, .015)); return camF(pos, lerp3([0, .4, .6], [0, 0, 0], k), 40, .06, mix(-.03, .02, k)); } });
+// 5. vista aerea + 950 milhoes
+T_.push({ ini: 14.1, fim: 17.45, grupos: [gBairro, gChao, gPo], ...FRIO({ sol: { dir: V(-.7, .7, .4), cor: 0xffdcb0, f: 3.0, macia: 3 } }), sb: 8,
+  estado: (t) => { bairro(t, () => 1); rot950.visible = true; const n = Math.round(950 * ease(t, 15.05, 16.45)); rot950.userData.pinta(n + " MILHÕES"); rot950.material.opacity = suave(t, 15.0, 15.25); const c = T_[4].cam(t); rot950.position.set(0, 2.6, 1.2); rot950.lookAt(c.pos); },
+  cam: (t) => { const a = mix(-.55, .05, suave(t, 13.8, 17.8)), pos = V(Math.sin(a) * 11.5, mix(10.5, 9.2, suave(t, 14, 17.5)), Math.cos(a) * 11.5).add(treme(t, .02)); return camF(pos, V(0, .6, .4), 40, .05, .02); } });
+// 6. carros nas portas + 940 milhoes
+T_.push({ ini: 17.45, fim: 22.98, grupos: [gBairro, gChao, gPo], ...FRIO({ sol: { dir: V(-.5, .75, .65), cor: 0xffe2c0, f: 2.9, macia: 3 } }), sb: 7.5,
+  estado: (t) => { bairro(t, () => 1, (c) => c.r === 0 ? { k: 1, dx: 3.6 * Math.pow(1 - clamp((t - 17.55) / 1.1), 3) } : { k: pop(t, 18.75 + Math.pow((c.r - 1) / 98, .7) * 1.35, .35), dx: .6 * (1 - ease(t, 18.75 + Math.pow((c.r - 1) / 98, .7) * 1.35, 19.4 + Math.pow((c.r - 1) / 98, .7) * 1.35)) });
+    rot950.visible = true; rot950.userData.pinta(Math.round(950 - 10 * ease(t, 20.6, 21.6)) + " MILHÕES"); rot950.material.opacity = suave(t, 20.45, 20.7); const c = T_[5].cam(t); rot950.position.set(0, 2.4, 1.6); rot950.lookAt(c.pos); },
+  cam: (t) => { const h = casaP.find((c) => c.r === 0), k = suave(t, 18.6, 21.4), pos = lerp3([h.x + 1.9, .5, h.z + 2.5], [-4.8, 6.4, 12.2], k).add(treme(t, .012)), alvo = lerp3([h.x + .2, .22, h.z + .55], [0, .3, .6], k); return camF(pos, alvo, 40, mix(.035, .06, k), mix(.04, -.02, k)); } });
+// 7. pilha de notas gastando
+T_.push({ ini: 22.98, fim: 26.65, grupos: [gNotas, gChao, gPo], ...FRIO(), sb: 3.5,
+  estado: (t) => { notasEm(t); po(t, V(0, 1, 0), V(5, 3, 4), .04, .4); },
+  cam: (t) => { const k = suave(t, 22.98, 26.8), pos = lerp3([1.9, 1.15, 3.4], [.5, 2.3, 4.9], k).add(treme(t, .012)); return camF(pos, lerp3([0, .45, 0], [0, 1.0, .3], k), 40, .07, mix(.05, -.02, k), pos.distanceTo(V(0, .5, 0))); } });
+// 8. calendario voando: 250 anos
+T_.push({ ini: 26.65, fim: 30.55, grupos: [gCal, gChao, gPo], ...FRIO(), sb: 3, brilho: 1.2,
+  porQuadro: (t) => pintaAno(2027 + Math.round(250 * Math.pow(clamp((t - 27.3) / 2.5), 1.6))),
+  estado: (t) => { const vel = clamp((t - 27.3) / 2.5); fPag.forEach((m) => { const u = m.userData, d = t - u.ti; m.visible = d > 0 && d < 2.2; if (!m.visible) return; const fr = cal1.fr; m.position.set(u.vx * d * .6, cal1.top - Math.cos(.24) * 1.9 * .5 + .02 + 1.2 * d + .9 * d * d, .3 + 1.8 * d); m.rotation.set(.24 - 1.4 * d, Math.sin(u.f) * .6 * d, u.vx * d * .6); });
+    lAnos.position.set(0, 2.55, .3); lAnos.material.opacity = suave(t, 29.75, 30.0); lAnos.scale.setScalar(.85 + .15 * ease(t, 29.75, 30.1)); po(t, V(0, 1.5, 0), V(4, 4, 3), .04, .45); },
+  cam: (t) => { const k = suave(t, 26.65, 30.7), pos = lerp3([.6, 1.25, 4.2], [-.2, 1.45, 5.4], k).add(treme(t, .012)); return camF(pos, V(0, 1.2, 0), 40, .07, mix(-.03, .02, k), pos.distanceTo(V(0, .95, .2))); } });
+// 9. uma bolinha dourada num mar infinito
+T_.push({ ini: 30.55, fim: 34.33, grupos: [gMar], ...FRIO({ fundo: { c1: 0x2a0a10, c2: 0x0a0306, c3: 0x1a0608, p: [.5, .4] }, sol: { dir: V(-.4, .9, .3), cor: 0xffe6cc, f: 2.2, macia: 3 } }), sb: 9, n: 22, fog: new THREE.FogExp2(0x12050a, .025),
+  estado: (t) => { heroi.rotation.set(.1, -.4 + t * .15, 0); luzH.intensity = 4 + 2 * Math.sin(t * 3); const c = T_[8].cam(t), d = c.pos.distanceTo(heroi.position); lChance.position.set(0, .62 + .9 + d * .07, 0); lChance.scale.setScalar(.35 + d * .09); lChance.lookAt(c.pos); lChance.material.opacity = suave(t, 32.7, 33.0); },
+  cam: (t) => { const k = Math.pow(suave(t, 30.55, 34.0), 1.3), pos = lerp3([.0, 1.15, 2.2], [0, 15, 13], k).add(treme(t, .01)); return camF(pos, lerp3([0, .62, 0], [0, 0, -1.5], k), 40, mix(.04, .12, k), mix(.05, 0, k), pos.distanceTo(heroi.position)); } });
+// 10. globo do sorteio, uma bolinha cai
+T_.push({ ini: 34.33, fim: 37.25, grupos: [gGlobo, gBolas, gChao, gPo], ...FRIO(), sb: 4,
+  estado: (t) => { soBolas(17); globo.rotation.x = t * 1.5; bolas.forEach((b, i) => { if (i > 16) return; b.scale.setScalar(.24); if (i === 16) { const d = t - 36.35; if (d < 0) { b.position.set(0, .85, 0); b.visible = false; return; } const z = Math.min(d, 1.2) * 1.4 + Math.max(0, d - 1.2) * .5, by = Math.abs(Math.cos(d * 7)) * .5 * Math.exp(-d * 3); b.position.set(.1 * d, Math.max(.24, .6 - 4.9 * d * d) * (d < .16 ? 1 : 0) + (d >= .16 ? .24 + by : 0), z); b.rotation.set(z / .24, 0, 0); return; }
+      const r = sorteio(i * 13), f = r() * 6, a = t * (2 + r()) + f, rr = .5 + r() * .45; b.position.set(Math.cos(a) * rr * .9, 2.0 - .45 + Math.sin(t * (3 + r() * 2) + f) * .5 * rr, Math.sin(a) * rr * .9); b.rotation.set(t * 3 + f, t * 2, 0); }); po(t, V(0, 2, 0), V(6, 4, 4), .05, .4); },
+  cam: (t) => { const k = suave(t, 34.2, 37.4), pos = lerp3([2.8, 2.9, 7.6], [1.0, 1.4, 6.4], k).add(treme(t, .015)); return camF(pos, lerp3([0, 1.9, 0], [0, 1.2, .8], k), 40, .07, mix(.04, -.02, k)); } });
+// 11. o 2027 equilibrado numa bolinha
+T_.push({ ini: 37.25, fim: 39.64, grupos: [gBolas, gCal2, gChao, gPo], ...FRIO(), sb: 3, brilho: 1.15,
+  estado: (t) => { soBolas(1); const b = bolas[0], x = .18 * Math.sin((t - 37.25) * 2.2); b.scale.setScalar(.9); b.position.set(x, .9, 0); b.rotation.set(0, 0, -x / .9 - .3); const amp = .08 + .14 * suave(t, 37.3, 39.4); cal2.g.position.set(x, 1.8, 0); cal2.g.rotation.set(0, .18, Math.sin((t - 37.25) * 3.4) * amp); po(t, V(0, 1.5, 0), V(5, 4, 3), .04, .4); },
+  cam: (t) => { const k = suave(t, 37.0, 39.9), pos = lerp3([-.8, .75, 5.4], [.5, 1.45, 6.4], k).add(treme(t, .015)); return camF(pos, V(0, 1.55, 0), 40, .07, mix(-.06, .02, k)); } });
+// 12. interruptor: a decisao (a luz vira dourada)
+{ const lig = (t) => suave(t, 45.45, 45.62), T12 = { ini: 39.64, fim: 46.55, grupos: [gParede, gChao, gBolas, gPo], fundo: { c1: 0x2a0a10, c2: 0x0a0306, c3: 0x1a0608 }, env: envV, sb: 4,
+    get envF() { return mix(.32, 1.0, lig(TT.t)); }, get exp() { return mix(.95, 1.08, lig(TT.t)); }, sol: { dir: V(-.45, .8, .9), get cor() { return lig(TT.t) > .5 ? 0xffc884 : 0xffe6d0; }, get f() { return mix(.9, 2.6, lig(TT.t)); }, macia: 3 }, contra: { dir: V(.8, .4, .5), cor: 0xa8b8ff, get f() { return mix(1.4, .3, lig(TT.t)); } },
+    flash: (t) => .22 * (suave(t, 45.45, 45.5) - suave(t, 45.5, 45.9)),
+    estado: (t) => { soBolas(1); const b = bolas[0], k = clamp((t - 42.6) / 1.9), x = -3 + 6.5 * k * k; b.visible = k > 0 && k < 1; b.scale.setScalar(.2); b.position.set(x, .2, .9); b.rotation.set(0, 0, -x / .2); const l = lig(t); tecla.rotation.x = mix(.17, -.17, l); luzS.intensity = 28 * l; ponto.material.color.setRGB(mix(.2, 2.4, l), mix(.1, 1.6, l), mix(.06, .4, l)); chaoM.color.set(0x1c080c); po(t, V(0, 1.6, 1.2), V(4, 3, 2), .03, .5 * l); },
+    cam: (t) => { const k = suave(t, 39.4, 45.3), z = suave(t, 45.4, 46.7), pos = lerp3([1.5, 1.05, 4.8], [.35, 1.5, 2.15], k).add(V(0, 0, -.25 * z)).add(treme(t, .01 + .03 * (suave(t, 45.45, 45.5) - suave(t, 45.5, 46)))); return camF(pos, lerp3([.1, 1.2, .3], [0, 1.53, .05], k), 40, mix(.06, .035, k)); } }; T_.push(T12); }
+// 13. trabalho em casa (luz quente)
+T_.push({ ini: 46.55, fim: 51.2, grupos: [gMesa, gTrab, gPo], ...QUENTE(), sb: 3,
+  estado: (t) => { let i = 0; pilhasM.forEach(([x, z], p) => { const n = Math.floor(16 * ease(t, 49.75 + p * .15, 50.9 + p * .15)); for (let k = 0; k < 16; k++, i++) poeI(moT, i, x + Math.sin(k * 2.3 + p) * .008, .011 + k * .0225, z + Math.cos(k * 1.7) * .008, 0, k, 0, k < n ? 1 : .0001); }); moT.instanceMatrix.needsUpdate = true; po(t, V(0, .8, 0), V(4, 2, 3), .03, .5); },
+  cam: (t) => { const k = suave(t, 46.4, 51.4), pos = lerp3([-1.4, 2.6, 2.9], [.6, 1.9, 2.7], k).add(treme(t, .01)); return camF(pos, lerp3([-.3, .1, 0], [.35, .15, .1], k), 40, .06, mix(-.04, .03, k)); } });
+// 14. em casa: janela acesa
+T_.push({ ini: 51.2, fim: 54.1, grupos: [gBairro, gChao, gPo], ...QUENTE({ fundo: { c1: 0x6a3014, c2: 0x140504, c3: 0x5a1a10, p: [.5, .45] }, sol: { dir: V(.8, .35, .4), cor: 0xffb070, f: 2.6, macia: 3 } }), sb: 4,
+  estado: (t) => { bairro(t, () => 1, () => 0, 4.2); po(t, V(0, .8, 1), V(5, 2, 4), .03, .5); },
+  cam: (t) => { const h = casaP.find((c) => c.r === 0), k = suave(t, 51.0, 54.4), pos = lerp3([h.x + 2.0, 1.2, h.z + 4.0], [h.x + .55, .55, h.z + 1.7], k).add(treme(t, .008)); return camF(pos, lerp3([h.x, .45, h.z], [h.x + .15, .38, h.z + .36], k), 40, mix(.05, .03, k)); } });
+// 15. geladeira com fotos
+T_.push({ ini: 54.1, fim: 57.3, grupos: [gGel, gChao, gPo], ...QUENTE({ sol: { dir: V(-.5, .7, .9), cor: 0xffd09a, f: 2.6, macia: 3 } }), sb: 3,
+  estado: (t) => { chaoM.color.set(0x1c080c); ITG.forEach(({ g, x, y, r, ti }) => { const k = ease(t, ti, ti + .32), b = Math.sin(clamp((t - ti - .32) / .25) * Math.PI) * .03; g.visible = t > ti - .05; g.position.set(x + (1 - k) * .5, y + (1 - k) * .2, .02 + (1 - k) * 1.8 + b); g.rotation.set((1 - k) * -.5, (1 - k) * .6, r + (1 - k) * .4); }); po(t, V(0, 1.6, 1.2), V(4, 3, 2), .03, .45); },
+  cam: (t) => { const k = suave(t, 54.0, 57.5), pos = lerp3([1.4, 1.75, 4.9], [.35, 1.6, 4.4], k).add(treme(t, .01)); return camF(pos, lerp3([0, 1.6, 0], [-.05, 1.5, 0], k), 40, .05, mix(.04, -.01, k)); } });
+// 16. calendario com foto + presente
+T_.push({ ini: 57.3, fim: 59.2, grupos: [gMesa, gCalPres, gPo], ...QUENTE(), sb: 2.5,
+  estado: (t) => { const p = pop(t, 58.05, .45); pres.scale.setScalar(p); pres.position.y = 0; porta.visible = true; po(t, V(0, .9, 0), V(4, 2, 3), .03, .5); },
+  cam: (t) => { const k = suave(t, 57.1, 59.4), pos = lerp3([-.6, 1.15, 4.6], [.35, 1.3, 4.2], k).add(treme(t, .01)); return camF(pos, V(0, .52, 0), 40, .06, mix(-.03, .02, k)); } });
+// 17. caixa abrindo: separei tudo
+T_.push({ ini: 59.2, fim: 63.8, grupos: [gMesa, gCaixa, gPo], ...QUENTE(), sb: 2.5, brilho: 1.25,
+  estado: (t) => { const k = ease(t, 61.35, 62.3), s = Math.sin(clamp((t - 61.35) / .95) * Math.PI); tampa.position.set(0, cxH + k * .55, -k * 1.25); tampa.rotation.x = -k * .75 + s * .1; luzC.intensity = 9 * suave(t, 61.4, 62); raios.material.opacity = .22 * suave(t, 61.5, 62.4); po(t, V(0, cxH + .4 + suave(t, 61.5, 63.8) * .6, 0), V(1.6, 1.4, 1.2), .03, .7 * suave(t, 61.4, 62)); },
+  cam: (t) => { const k = suave(t, 59.0, 63.9), pos = lerp3([1.3, 1.5, 4.4], [0, 3.0, 3.2], k).add(treme(t, .01)); return camF(pos, lerp3([0, .4, 0], [0, .45, 0], k), 40, .06, mix(.04, 0, k)); } });
+// 18. pecas do kit pousando na mesa
+{ const tx = (t) => t < 64.6 ? -1.6 : t < 66.3 ? mix(-1.6, -.45, suave(t, 64.5, 65.1)) : t < 68.0 ? mix(-.45, .7, suave(t, 66.3, 66.9)) : t < 69.2 ? mix(.7, 1.75, suave(t, 68.0, 68.5)) : 1.75;
+  T_.push({ ini: 63.8, fim: 70.22, grupos: [gMesa, gKit, gPo], ...QUENTE(), sb: 4,
+    estado: (t) => { pecas.forEach(({ g, x, z, r, ti }) => { const d = t - ti, k = ease(t, ti, ti + .42), b = Math.max(0, Math.sin(clamp((d - .42) / .22) * Math.PI)) * .04; g.visible = d > -.02; g.position.set(x, (1 - k) * 1.6 + b, z - (1 - k) * .3); g.rotation.set((1 - k) * .7, r + (1 - k) * .5, (1 - k) * -.3); }); po(t, V(tx(t), .7, 0), V(3, 1.6, 2), .025, .45); },
+    cam: (t) => { const x = tx(t), w = suave(t, 69.2, 70.3), pos = V(x - .35, 1.85, 2.2).lerp(V(.1, 3.6, 4.6), w).add(treme(t, .01)), alvo = V(x, .05, .02).lerp(V(.05, .1, 0), w); return camF(pos, alvo, 40, .05, .02 * (1 - w)); } }); }
+// 19. o bilhete: Passe da Virada
+T_.push({ ini: 70.22, fim: 77.75, grupos: [gTicket, gPo], ...QUENTE({ fundo: { c1: 0x7a3414, c2: 0x160605, c3: 0x5a1a10, p: [.5, .5] }, sol: { dir: V(-.5, .7, .9), cor: 0xffd49a, f: 2.6, macia: 3 } }), sb: 3, brilho: 1.25,
+  estado: (t) => { const k = ease(t, 70.22, 71.5); ticket.position.set(0, mix(-.5, 0, k) + Math.sin(t * 1.3) * .04, 0); ticket.rotation.set(mix(.5, -.06, k) + Math.sin(t * .9) * .03, mix(-1.2, .1, k) + Math.sin(t * .6) * .1 - .12 * suave(t, 72, 76), mix(.2, .02, k)); ticket.scale.setScalar(1);
+    lEnc.visible = true; lEnc.position.set(0, -1.85, .25); lEnc.material.opacity = suave(t, 76.4, 76.7); lEnc.scale.setScalar(.9 + .1 * ease(t, 76.4, 76.8)); po(t, V(0, 0, -1), V(9, 9, 5), .09, .6); },
+  cam: (t) => { const k = suave(t, 70.0, 77.9), pos = lerp3([1.6, .9, 13.8], [-.5, .1, 12.6], k).add(treme(t, .015)); return camF(pos, V(0, -.15, 0), 45, .06, mix(.05, -.02, k)); } });
+// 20. COMENTA 2027
+T_.push({ ini: 77.75, fim: 99, grupos: [gTicket, gBalao, gPo], ...QUENTE({ fundo: { c1: 0x7a3414, c2: 0x160605, c3: 0x5a1a10, p: [.5, .5] }, sol: { dir: V(-.4, .7, .9), cor: 0xffd49a, f: 2.6, macia: 3 } }), sb: 4, brilho: 1.35, flash: (t) => .18 * (suave(t, 77.85, 77.9) - suave(t, 77.9, 78.3)),
+  estado: (t) => { ticket.position.set(0, -2.05 + Math.sin(t * 1.3) * .03, -.4); ticket.rotation.set(-.12, .12 + Math.sin(t * .6) * .06, .04); ticket.scale.setScalar(.82); lEnc.visible = false; const p = pop(t, 77.85, .5); balao.scale.setScalar(Math.max(p, .001)); balao.position.set(-.05, 1.0 + Math.sin(t * 1.6) * .05, .3); balao.rotation.set(Math.sin(t * 1.1) * .03, -.08 + Math.sin(t * .7) * .05, .02);
+    const g = 1.9 + .35 * Math.sin(t * 5); lCom.material.color.setRGB(1.0 * g, .83 * g, .36 * g); l27.material.color.setRGB(1.0 * (g + .3), .9 * (g + .3), .63 * (g + .3)); po(t, V(0, 0, -1), V(9, 9, 5), .09, .65); },
+  cam: (t) => { const k = suave(t, 77.6, 81), pos = lerp3([.6, -.2, 13.8], [-.2, -.35, 12.6], k).add(treme(t, .012)); return camF(pos, V(0, -.35, 0), 45, .055, mix(.03, -.01, k)); } });
+
+const leg = document.getElementById("leg"), legenda = legendador(leg, [
+  "Hoje é o *último dia* | pra você ter a chance / de ganhar *1 bilhão* | de reais na / Mega da Virada.",
+  "Pode ser o *maior* / prêmio da história.",
+  "Com esse dinheiro, | você comprava / *uma casa* pra você, | uma pra sua *mãe* | e mais *98* / pra família | e pros amigos, | e ainda sobravam / *950 milhões.*",
+  "Dava um *carro novo* / pra cada um deles, | e ainda sobravam / *940 milhões.*",
+  "Aí você podia gastar / *10 mil reais* por dia, | todos os dias, | que o dinheiro / só ia acabar | daqui a mais de / *250 anos.*",
+  "Só que a chance / de acertar | é de / *uma em 50 milhões.*",
+  "Pode jogar, | porque *sonhar* faz bem, | mas não deixa / o seu *2027* | na mão de um *sorteio.*",
+  "Porque existe / *outra chance* | de mudar de vida, | e pra essa você / não precisa de *sorte,* | só precisa tomar / *uma decisão.*",
+  "Muita gente / se descobriu em *2026* | numa *profissão nova* | e ganhou dinheiro / com ela: | trabalhar com / *personalizados,* | em casa.",
+  "É pegar a foto / de uma família | e transformar em / *ímã de geladeira,* | em *calendário,* / em *presente.*",
+  "Por isso eu preparei / essa *oportunidade,* | e separei tudo / que você precisa | pra começar: | o *passo a passo,* | a *ferramenta* / que monta as fotos, | os *moldes prontos* | e até uma lista / de *pra quem vender.*",
+  "Esse é o / *Passe da Virada,* | o bilhete que faltava / pra você virar o ano.",
+  "É a *última* / *oportunidade* do ano, | e *encerra hoje.* | *Comenta 2027* / que eu te ensino."], TEMPOS.cenas);
+window.renderFrame = (t) => { const tm = T_.find((x) => t >= x.ini && t < x.fim) || T_[T_.length - 1]; TT.t = t; K.cena.fog = tm.fog || null; const s = tm.sb || 7, sc = SOL.shadow.camera; sc.left = sc.bottom = -s; sc.right = sc.top = s; sc.updateProjectionMatrix(); if (tm.grupos.includes(gChao) && !tm.fog) chaoM.color.set(tm.env === envQ ? 0x2a0e0a : 0x1c080c); K.quadro(t, tm); legenda(t); };
+window.pronto = true;
+</script></body></html>
