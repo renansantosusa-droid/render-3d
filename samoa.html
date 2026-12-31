@@ -989,8 +989,9 @@ malha(new THREE.CylinderGeometry(.025, .025, .03, 20), OURO, despC, 0, 0, .145).
 const hora = (h, m, s) => { pH.rotation.z = -(h + m / 60) * Math.PI / 6; pM.rotation.z = -(m + s / 60) * Math.PI / 30; pS.rotation.z = -s * Math.PI / 30; };
 
 // ================= folhinha de arrancar =================
+let ANOP = "2011";
 const pagDia = (n, sem, num = true) => tela(512, 600, (c) => { c.fillStyle = "#fbf6ee"; c.fillRect(0, 0, 512, 600); const r = sorteio(n); for (let i = 0; i < 1500; i++) { c.fillStyle = `rgba(120,90,60,${r() * .05})`; c.fillRect(r() * 512, r() * 600, 2, 2); }
-  c.fillStyle = "#7a241d"; c.fillRect(0, 0, 512, 130); c.fillStyle = "#ffd35c"; c.font = "900 62px Nunito"; c.textAlign = "center"; c.fillText("DEZEMBRO", 256, 74); c.font = "800 32px Nunito"; c.fillText("2011", 256, 114);
+  c.fillStyle = "#7a241d"; c.fillRect(0, 0, 512, 130); c.fillStyle = "#ffd35c"; c.font = "900 62px Nunito"; c.textAlign = "center"; c.fillText("DEZEMBRO", 256, 74); c.font = "800 32px Nunito"; c.fillText(ANOP, 256, 114);
   if (num) { c.fillStyle = n === 31 ? "#b8303a" : "#3a0f14"; c.font = "900 290px Nunito"; c.fillText(n, 256, 420); } c.strokeStyle = "rgba(122,36,29,.25)"; c.lineWidth = 2; c.beginPath(); c.moveTo(60, 468); c.lineTo(452, 468); c.stroke(); c.fillStyle = "#5a3a3a"; c.font = "800 44px Nunito"; c.fillText(sem, 256, 532); });
 const fol = new THREE.Group(); fol.position.set(.38, 0, 0); fol.rotation.set(0, -.12, 0); gNoite.add(fol);
 const folT = new THREE.Group(); folT.rotation.x = -.14; fol.add(folT);
@@ -999,7 +1000,7 @@ const lvM = fis(0xffffff, { map: listras(true), roughness: .8 }), lhM = fis(0xff
 malha(new THREE.BoxGeometry(padW, padH, padD), [lvM, lvM, lhM, lhM, fis(0xfbf6ee, { roughness: .8 }), fis(0x2a0b10)], folT, 0, .14 + padH / 2, 0);
 malha(new RoundedBoxGeometry(1.06, .14, .5, 3, .03), fis(0x3a0f14, { roughness: .3, clearcoat: 1 }), fol, 0, .07, 0); malha(new THREE.BoxGeometry(1.07, .02, .51), OURO, fol, 0, .125, 0);
 malha(new RoundedBoxGeometry(.94, .12, .24, 3, .03), OURO, folT, 0, .14 + padH + .03, 0); for (const s of [-1, 1]) malha(new THREE.SphereGeometry(.03, 16, 12), OURO2, folT, s * .36, .14 + padH + .03, .125);
-const DIAS = [[29, "QUINTA-FEIRA"], [30, "SEXTA-FEIRA"], [31, "SÁBADO"]], pagT = DIAS.map(([n, s]) => pagDia(n, s)), pag31v = pagDia(31, "SÁBADO", false), pagY = .14 + padH - .03;
+const DIAS = [[29, "QUINTA-FEIRA"], [30, "SEXTA-FEIRA"], [31, "SÁBADO"]], pagT = DIAS.map(([n, s]) => pagDia(n, s)), pag31v = (ANOP = "2026", pagDia(31, "QUINTA-FEIRA", false)), pagY = .14 + padH - .03;
 const pags = DIAS.map((_, i) => { const p = new THREE.Group(), z0 = padD / 2 + .005 - i * .0018; p.position.set(0, pagY, z0); folT.add(p); const m = malha(new THREE.PlaneGeometry(padW - .03, padH - .07), fis(0xffffff, { map: pagT[i], roughness: .75, side: 2 }), p, 0, -(padH - .07) / 2, 0, false); m.castShadow = true; p.userData = { m, z0 }; return p; });
 const arranca = (p, d, sem = 1) => { const z0 = p.userData.z0; if (d <= 0) { p.position.set(0, pagY, z0); p.rotation.set(0, 0, 0); p.visible = true; return; } const r = sorteio(sem * 31)(), a = clamp(d / .14); p.visible = d < 1.6; p.rotation.set(-a * .55 - d * 2.2, (r - .5) * d * 2, (r - .3) * d * 1.6); p.position.set((r - .2) * d * .9, pagY + a * .05 + 1.0 * d * d + .4 * d, z0 + 1.4 * d); };
 
