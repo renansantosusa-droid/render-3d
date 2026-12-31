@@ -1,0 +1,1207 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Caveat:wght@600;700&display=block" rel="stylesheet">
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}canvas{display:block}
+#leg{position:absolute;left:80px;top:290px;width:880px;text-align:center;font:600 70px/98px Nunito;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.75),0 0 36px rgba(0,0,0,.5)}
+#leg .l{height:98px;white-space:nowrap}#leg .w{display:inline-block;position:relative;z-index:0;margin:0 10.5px}
+#leg .cx{position:absolute;left:-16px;top:7px;bottom:5px;background:rgba(150,92,14,.42);border:3px solid #ffd35c;box-sizing:border-box;z-index:-1;box-shadow:0 0 22px rgba(255,190,60,.35)}
+#leg .cx i{position:absolute;width:13px;height:13px;border-radius:50%;background:#fff6dc;border:3px solid #f2b632;margin:-10px}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body><div id="leg"></div>
+<script type="module">
+import { THREE, criar, clamp, suave, mix, sorteio, tela, legendador } from "/cine.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { FontLoader } from "three/addons/loaders/FontLoader.js"; import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
+const TEMPOS = {
+ "total": 60.58,
+ "cenas": [
+  {
+   "n": 0,
+   "ini": 0,
+   "fim": 6.036,
+   "texto": "Há 15 anos, um país inteiro foi dormir no dia 29 de dezembro e acordou no dia 31.",
+   "palavras": [
+    {
+     "w": "Há",
+     "t": 0
+    },
+    {
+     "w": "15",
+     "t": 0.218
+    },
+    {
+     "w": "anos,",
+     "t": 0.655
+    },
+    {
+     "w": "um",
+     "t": 1.091
+    },
+    {
+     "w": "país",
+     "t": 1.236
+    },
+    {
+     "w": "inteiro",
+     "t": 1.527
+    },
+    {
+     "w": "foi",
+     "t": 2.073
+    },
+    {
+     "w": "dormir",
+     "t": 2.218
+    },
+    {
+     "w": "no",
+     "t": 2.545
+    },
+    {
+     "w": "dia",
+     "t": 2.691
+    },
+    {
+     "w": "29",
+     "t": 2.909
+    },
+    {
+     "w": "de",
+     "t": 3.491
+    },
+    {
+     "w": "dezembro",
+     "t": 3.673
+    },
+    {
+     "w": "e",
+     "t": 4.218
+    },
+    {
+     "w": "acordou",
+     "t": 4.364
+    },
+    {
+     "w": "no",
+     "t": 4.764
+    },
+    {
+     "w": "dia",
+     "t": 4.873
+    },
+    {
+     "w": "31.",
+     "t": 5.164
+    }
+   ]
+  },
+  {
+   "n": 1,
+   "ini": 6.061,
+   "fim": 7.927,
+   "texto": "O dia 30 nunca existiu.",
+   "palavras": [
+    {
+     "w": "O",
+     "t": 6.061
+    },
+    {
+     "w": "dia",
+     "t": 6.109
+    },
+    {
+     "w": "30",
+     "t": 6.4
+    },
+    {
+     "w": "nunca",
+     "t": 7.055
+    },
+    {
+     "w": "existiu.",
+     "t": 7.345
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "ini": 8.291,
+   "fim": 15.6,
+   "texto": "Foi em Samoa, uma ilha no Pacífico, que mudou de lado na linha da data pra ficar no mesmo dia dos países com quem fazia negócio.",
+   "palavras": [
+    {
+     "w": "Foi",
+     "t": 8.291
+    },
+    {
+     "w": "em",
+     "t": 8.473
+    },
+    {
+     "w": "Samoa,",
+     "t": 8.582
+    },
+    {
+     "w": "uma",
+     "t": 9.236
+    },
+    {
+     "w": "ilha",
+     "t": 9.455
+    },
+    {
+     "w": "no",
+     "t": 9.6
+    },
+    {
+     "w": "Pacífico,",
+     "t": 9.709
+    },
+    {
+     "w": "que",
+     "t": 10.618
+    },
+    {
+     "w": "mudou",
+     "t": 10.727
+    },
+    {
+     "w": "de",
+     "t": 11.055
+    },
+    {
+     "w": "lado",
+     "t": 11.273
+    },
+    {
+     "w": "na",
+     "t": 11.636
+    },
+    {
+     "w": "linha",
+     "t": 11.818
+    },
+    {
+     "w": "da",
+     "t": 11.964
+    },
+    {
+     "w": "data",
+     "t": 12.073
+    },
+    {
+     "w": "pra",
+     "t": 12.436
+    },
+    {
+     "w": "ficar",
+     "t": 12.655
+    },
+    {
+     "w": "no",
+     "t": 12.873
+    },
+    {
+     "w": "mesmo",
+     "t": 13.091
+    },
+    {
+     "w": "dia",
+     "t": 13.527
+    },
+    {
+     "w": "dos",
+     "t": 13.745
+    },
+    {
+     "w": "países",
+     "t": 13.891
+    },
+    {
+     "w": "com",
+     "t": 14.327
+    },
+    {
+     "w": "quem",
+     "t": 14.436
+    },
+    {
+     "w": "fazia",
+     "t": 14.618
+    },
+    {
+     "w": "negócio.",
+     "t": 14.909
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "ini": 15.782,
+   "fim": 18.182,
+   "texto": "Eles perderam um dia, mas mudaram de lado.",
+   "palavras": [
+    {
+     "w": "Eles",
+     "t": 15.782
+    },
+    {
+     "w": "perderam",
+     "t": 16
+    },
+    {
+     "w": "um",
+     "t": 16.509
+    },
+    {
+     "w": "dia,",
+     "t": 16.655
+    },
+    {
+     "w": "mas",
+     "t": 17.236
+    },
+    {
+     "w": "mudaram",
+     "t": 17.345
+    },
+    {
+     "w": "de",
+     "t": 17.709
+    },
+    {
+     "w": "lado.",
+     "t": 17.818
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "ini": 18.545,
+   "fim": 22.473,
+   "texto": "E você, quantos dias perdeu esse ano e continua no mesmo lugar?",
+   "palavras": [
+    {
+     "w": "E",
+     "t": 18.545
+    },
+    {
+     "w": "você,",
+     "t": 18.618
+    },
+    {
+     "w": "quantos",
+     "t": 19.418
+    },
+    {
+     "w": "dias",
+     "t": 19.782
+    },
+    {
+     "w": "perdeu",
+     "t": 20
+    },
+    {
+     "w": "esse",
+     "t": 20.4
+    },
+    {
+     "w": "ano",
+     "t": 20.582
+    },
+    {
+     "w": "e",
+     "t": 20.873
+    },
+    {
+     "w": "continua",
+     "t": 21.018
+    },
+    {
+     "w": "no",
+     "t": 21.564
+    },
+    {
+     "w": "mesmo",
+     "t": 21.782
+    },
+    {
+     "w": "lugar?",
+     "t": 22.036
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "ini": 22.836,
+   "fim": 26.982,
+   "texto": "Com o mesmo aperto, a mesma promessa e o mesmo ano que vem eu começo.",
+   "palavras": [
+    {
+     "w": "Com",
+     "t": 22.836
+    },
+    {
+     "w": "o",
+     "t": 22.982
+    },
+    {
+     "w": "mesmo",
+     "t": 23.164
+    },
+    {
+     "w": "aperto,",
+     "t": 23.455
+    },
+    {
+     "w": "a",
+     "t": 24.036
+    },
+    {
+     "w": "mesma",
+     "t": 24.218
+    },
+    {
+     "w": "promessa",
+     "t": 24.582
+    },
+    {
+     "w": "e",
+     "t": 25.164
+    },
+    {
+     "w": "o",
+     "t": 25.273
+    },
+    {
+     "w": "mesmo",
+     "t": 25.455
+    },
+    {
+     "w": "ano",
+     "t": 25.927
+    },
+    {
+     "w": "que",
+     "t": 26.073
+    },
+    {
+     "w": "vem",
+     "t": 26.182
+    },
+    {
+     "w": "eu",
+     "t": 26.364
+    },
+    {
+     "w": "começo.",
+     "t": 26.473
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "ini": 27.418,
+   "fim": 30.691,
+   "texto": "Hoje é dia 31, e ainda dá tempo de mudar de lado.",
+   "palavras": [
+    {
+     "w": "Hoje",
+     "t": 27.418
+    },
+    {
+     "w": "é",
+     "t": 27.855
+    },
+    {
+     "w": "dia",
+     "t": 28
+    },
+    {
+     "w": "31,",
+     "t": 28.291
+    },
+    {
+     "w": "e",
+     "t": 29.127
+    },
+    {
+     "w": "ainda",
+     "t": 29.236
+    },
+    {
+     "w": "dá",
+     "t": 29.455
+    },
+    {
+     "w": "tempo",
+     "t": 29.709
+    },
+    {
+     "w": "de",
+     "t": 29.891
+    },
+    {
+     "w": "mudar",
+     "t": 30.012
+    },
+    {
+     "w": "de",
+     "t": 30.218
+    },
+    {
+     "w": "lado.",
+     "t": 30.327
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "ini": 31.127,
+   "fim": 38.473,
+   "texto": "Muita gente mudou em 2026, se descobriu numa profissão nova e ganhou dinheiro com ela: fazer personalizados em casa.",
+   "palavras": [
+    {
+     "w": "Muita",
+     "t": 31.127
+    },
+    {
+     "w": "gente",
+     "t": 31.491
+    },
+    {
+     "w": "mudou",
+     "t": 31.855
+    },
+    {
+     "w": "em",
+     "t": 32.182
+    },
+    {
+     "w": "2026,",
+     "t": 32.255
+    },
+    {
+     "w": "se",
+     "t": 33.382
+    },
+    {
+     "w": "descobriu",
+     "t": 33.564
+    },
+    {
+     "w": "numa",
+     "t": 33.891
+    },
+    {
+     "w": "profissão",
+     "t": 34.109
+    },
+    {
+     "w": "nova",
+     "t": 34.473
+    },
+    {
+     "w": "e",
+     "t": 34.909
+    },
+    {
+     "w": "ganhou",
+     "t": 35.055
+    },
+    {
+     "w": "dinheiro",
+     "t": 35.382
+    },
+    {
+     "w": "com",
+     "t": 35.782
+    },
+    {
+     "w": "ela:",
+     "t": 36
+    },
+    {
+     "w": "fazer",
+     "t": 36.582
+    },
+    {
+     "w": "personalizados",
+     "t": 37.018
+    },
+    {
+     "w": "em",
+     "t": 37.891
+    },
+    {
+     "w": "casa.",
+     "t": 38.036
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "ini": 38.836,
+   "fim": 42.618,
+   "texto": "É a foto que vira ímã de geladeira, vira calendário, vira presente.",
+   "palavras": [
+    {
+     "w": "É",
+     "t": 38.836
+    },
+    {
+     "w": "a",
+     "t": 38.945
+    },
+    {
+     "w": "foto",
+     "t": 39.127
+    },
+    {
+     "w": "que",
+     "t": 39.455
+    },
+    {
+     "w": "vira",
+     "t": 39.564
+    },
+    {
+     "w": "ímã",
+     "t": 39.855
+    },
+    {
+     "w": "de",
+     "t": 40.036
+    },
+    {
+     "w": "geladeira,",
+     "t": 40.145
+    },
+    {
+     "w": "vira",
+     "t": 40.836
+    },
+    {
+     "w": "calendário,",
+     "t": 41.018
+    },
+    {
+     "w": "vira",
+     "t": 41.782
+    },
+    {
+     "w": "presente.",
+     "t": 41.964
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "ini": 42.982,
+   "fim": 50.036,
+   "texto": "Por isso eu preparei essa oportunidade, e separei tudo que você precisa pra começar, mesmo sem nunca ter feito nada parecido.",
+   "palavras": [
+    {
+     "w": "Por",
+     "t": 42.982
+    },
+    {
+     "w": "isso",
+     "t": 43.2
+    },
+    {
+     "w": "eu",
+     "t": 43.345
+    },
+    {
+     "w": "preparei",
+     "t": 43.564
+    },
+    {
+     "w": "essa",
+     "t": 43.927
+    },
+    {
+     "w": "oportunidade,",
+     "t": 44.182
+    },
+    {
+     "w": "e",
+     "t": 45.127
+    },
+    {
+     "w": "separei",
+     "t": 45.236
+    },
+    {
+     "w": "tudo",
+     "t": 45.745
+    },
+    {
+     "w": "que",
+     "t": 45.964
+    },
+    {
+     "w": "você",
+     "t": 46.073
+    },
+    {
+     "w": "precisa",
+     "t": 46.327
+    },
+    {
+     "w": "pra",
+     "t": 46.691
+    },
+    {
+     "w": "começar,",
+     "t": 46.873
+    },
+    {
+     "w": "mesmo",
+     "t": 47.636
+    },
+    {
+     "w": "sem",
+     "t": 48.109
+    },
+    {
+     "w": "nunca",
+     "t": 48.291
+    },
+    {
+     "w": "ter",
+     "t": 48.582
+    },
+    {
+     "w": "feito",
+     "t": 48.8
+    },
+    {
+     "w": "nada",
+     "t": 49.164
+    },
+    {
+     "w": "parecido.",
+     "t": 49.455
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "ini": 50.4,
+   "fim": 54.073,
+   "texto": "Esse é o Passe da Virada, o seu bilhete pro outro lado.",
+   "palavras": [
+    {
+     "w": "Esse",
+     "t": 50.4
+    },
+    {
+     "w": "é",
+     "t": 50.873
+    },
+    {
+     "w": "o",
+     "t": 50.945
+    },
+    {
+     "w": "Passe",
+     "t": 51.2
+    },
+    {
+     "w": "da",
+     "t": 51.527
+    },
+    {
+     "w": "Virada,",
+     "t": 51.636
+    },
+    {
+     "w": "o",
+     "t": 52.255
+    },
+    {
+     "w": "seu",
+     "t": 52.436
+    },
+    {
+     "w": "bilhete",
+     "t": 52.655
+    },
+    {
+     "w": "pro",
+     "t": 53.091
+    },
+    {
+     "w": "outro",
+     "t": 53.345
+    },
+    {
+     "w": "lado.",
+     "t": 53.6
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "ini": 54.255,
+   "fim": 59.782,
+   "texto": "É a última oportunidade do ano, e encerra hoje. Comenta 2027 que eu te ensino.",
+   "palavras": [
+    {
+     "w": "É",
+     "t": 54.255
+    },
+    {
+     "w": "a",
+     "t": 54.364
+    },
+    {
+     "w": "última",
+     "t": 54.545
+    },
+    {
+     "w": "oportunidade",
+     "t": 54.836
+    },
+    {
+     "w": "do",
+     "t": 55.491
+    },
+    {
+     "w": "ano,",
+     "t": 55.636
+    },
+    {
+     "w": "e",
+     "t": 56.036
+    },
+    {
+     "w": "encerra",
+     "t": 56.182
+    },
+    {
+     "w": "hoje.",
+     "t": 56.727
+    },
+    {
+     "w": "Comenta",
+     "t": 57.455
+    },
+    {
+     "w": "2027",
+     "t": 57.891
+    },
+    {
+     "w": "que",
+     "t": 58.909
+    },
+    {
+     "w": "eu",
+     "t": 59.018
+    },
+    {
+     "w": "te",
+     "t": 59.091
+    },
+    {
+     "w": "ensino.",
+     "t": 59.2
+    }
+   ]
+  }
+ ]
+};
+await Promise.all([600, 700, 800, 900].map((p) => document.fonts.load(`${p} 60px Nunito`, "Açãé0")).concat([600, 700].map((p) => document.fonts.load(`${p} 60px Caveat`, "Metas ç"))));
+const K = criar({ N: +(new URLSearchParams(location.search).get("n") || 30) }), rnd = sorteio(11), V = (x, y, z) => new THREE.Vector3(x, y, z), lerp3 = (a, b, k) => V(mix(a[0], b[0], k), mix(a[1], b[1], k), mix(a[2], b[2], k));
+const SOL = K.cena.children.find((o) => o.isDirectionalLight && o.castShadow), TT = { t: 0 };
+const malha = (geo, mat, pai, x = 0, y = 0, z = 0, sombra = true) => { const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); o.castShadow = o.receiveShadow = sombra; pai.add(o); return o; };
+const fis = (color, o = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: .4, ...o });
+const luzM = (cor, f = 1, o = {}) => new THREE.MeshBasicMaterial({ color: new THREE.Color(cor).multiplyScalar(f), ...o });
+const texto = (txt, cor, alt, pai, peso = 900, f = 1) => { const c0 = document.createElement("canvas").getContext("2d"); c0.font = `${peso} 120px Nunito`; const w = Math.ceil(c0.measureText(txt).width) + 60; const t = tela(w, 170, (c) => { c.font = c0.font; c.textAlign = "center"; c.shadowColor = "rgba(255,190,70,.8)"; c.shadowBlur = 14; c.fillStyle = "#fff"; c.fillText(txt, w / 2, 124); }); return malha(new THREE.PlaneGeometry(alt * w / 170, alt), luzM(cor, f, { map: t, transparent: true, depthWrite: false }), pai, 0, 0, 0, false); };
+const treme = (t, a) => V(Math.sin(t * 1.9) + .5 * Math.sin(t * 4.3), Math.cos(t * 1.6) + .5 * Math.sin(t * 5.1), Math.sin(t * 1.3)).multiplyScalar(a);
+const ease = (t, a, b) => 1 - Math.pow(1 - clamp((t - a) / (b - a)), 3);
+const pop = (t, a, d = .45) => { const k = clamp((t - a) / d); if (k <= 0) return 0; const q = k - 1; return 1 + 2.70158 * q * q * q + 1.70158 * q * q; };
+const camF = (pos, alvo, fov, ab, roll = 0, foco) => ({ pos, alvo, fov, foco: foco ?? pos.distanceTo(alvo), abertura: ab, roll });
+const M4 = new THREE.Matrix4(), QQ = new THREE.Quaternion(), EE = new THREE.Euler(), P3 = new THREE.Vector3(), S3 = new THREE.Vector3();
+const inst = (geo, mat, n, pai) => { const m = new THREE.InstancedMesh(geo, mat, n); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; pai.add(m); return m; };
+const poeI = (m, i, x, y, z, rx, ry, rz, sx, sy = sx, sz = sx) => { P3.set(x, y, z); QQ.setFromEuler(EE.set(rx, ry, rz)); S3.set(Math.max(sx, 1e-4), Math.max(sy, 1e-4), Math.max(sz, 1e-4)); M4.compose(P3, QQ, S3); m.setMatrixAt(i, M4); };
+const OURO = fis(0xffc23e, { metalness: 1, roughness: .2, clearcoat: .6, clearcoatRoughness: .1 }), OURO2 = fis(0xd99a2a, { metalness: 1, roughness: .32 });
+const estrela = (c, x, y, R, r = R * .45) => { c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r : R; c.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } c.closePath(); c.fill(); };
+function placa(w, h, alt, cor, f = 1.4) { const c = document.createElement("canvas"); c.width = w; c.height = h; const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(alt * w / h, alt), luzM(cor, f, { map: tx, transparent: true, depthWrite: false })); let ult = null;
+  m.userData.pinta = (s) => { if (s === ult) return; ult = s; const x = c.getContext("2d"); x.clearRect(0, 0, w, h); let fs = h * .7; x.font = `900 ${fs}px Nunito`; const mw = x.measureText(s).width; if (mw > w * .92) { fs *= w * .92 / mw; x.font = `900 ${fs}px Nunito`; } x.textAlign = "center"; x.textBaseline = "middle"; x.shadowColor = "rgba(255,180,60,.95)"; x.shadowBlur = h * .09; x.fillStyle = "#fff"; x.fillText(s, w / 2, h * .54); tx.needsUpdate = true; }; return m; }
+
+const gChao = K.grupo(), gMesa = K.grupo(), gPo = K.grupo(), gTrab = K.grupo(), gGel = K.grupo(), gCalPres = K.grupo(), gCaixa = K.grupo(), gKit = K.grupo(), gTicket = K.grupo(), gBalao = K.grupo(), gNoite = K.grupo(), gF30 = K.grupo(), gIlha = K.grupo(), gGlobo = K.grupo(), gRel = K.grupo(), gCalX = K.grupo(), gMetas = K.grupo(), g31 = K.grupo();
+// ================= ilustracoes (familia estilizada em canvas, nunca foto real) =================
+function pessoa(c, x, base, s, pl, cb, rp, cl, longo, bE, bD) {
+  const r = s * .105, hy = base - s + r, ty = hy + r * 1.3, by = base - s * .44, tw = s * .25; c.lineCap = "round"; c.lineJoin = "round";
+  if (longo) { c.fillStyle = cb; c.beginPath(); c.roundRect(x - r * 1.1, hy - r * .3, r * 2.2, r * 2.7, r * .9); c.fill(); }
+  c.strokeStyle = cl; c.lineWidth = s * .095; c.beginPath(); c.moveTo(x - s * .055, by); c.lineTo(x - s * .065, base - s * .035); c.moveTo(x + s * .055, by); c.lineTo(x + s * .065, base - s * .035); c.stroke();
+  c.fillStyle = "#2a1c17"; for (const k of [-1, 1]) { c.beginPath(); c.ellipse(x + k * s * .075, base - s * .02, s * .055, s * .028, 0, 0, 7); c.fill(); }
+  c.strokeStyle = rp; c.lineWidth = s * .072; c.beginPath(); c.moveTo(x - tw * .42, ty + s * .05); c.lineTo(x - tw * .42 - bE, by + s * .01); c.moveTo(x + tw * .42, ty + s * .05); c.lineTo(x + tw * .42 + bD, by + s * .01); c.stroke();
+  c.fillStyle = pl; for (const hx of [x - tw * .42 - bE, x + tw * .42 + bD]) { c.beginPath(); c.arc(hx, by + s * .015, s * .034, 0, 7); c.fill(); }
+  const g = c.createLinearGradient(x - tw / 2, 0, x + tw / 2, 0); g.addColorStop(0, rp); g.addColorStop(1, "rgba(0,0,0,.18)"); c.fillStyle = rp; c.beginPath(); c.roundRect(x - tw / 2, ty, tw, by - ty + s * .04, tw * .38); c.fill(); c.fillStyle = "rgba(0,0,0,.12)"; c.beginPath(); c.roundRect(x, ty, tw / 2, by - ty + s * .04, [0, tw * .38, tw * .38, 0]); c.fill();
+  c.fillStyle = pl; c.fillRect(x - r * .33, hy + r * .6, r * .66, r * .85); c.beginPath(); c.arc(x, hy, r, 0, 7); c.fill();
+  c.fillStyle = cb; c.beginPath(); c.arc(x, hy - r * .06, r * 1.07, Math.PI * 1.0, Math.PI * 2.0); c.quadraticCurveTo(x + r * .3, hy - r * .62, x - r * 1.07, hy + r * .05); c.fill();
+  c.strokeStyle = "rgba(80,35,25,.5)"; c.lineWidth = r * .1; c.beginPath(); c.arc(x, hy + r * .2, r * .32, .22 * Math.PI, .78 * Math.PI); c.stroke();
+  c.fillStyle = "rgba(255,120,110,.22)"; for (const k of [-1, 1]) { c.beginPath(); c.arc(x + k * r * .55, hy + r * .25, r * .2, 0, 7); c.fill(); }
+}
+const FAM = [
+  { ceu: ["#ffcf8a", "#f59a5a", "#a8452e"], gente: [[.2, .64, "#e3b08a", "#2b1a12", "#7a241d", "#2d2a3a", 0], [.4, .38, "#e3b08a", "#2b1a12", "#f2b632", "#34466a", 0], [.58, .45, "#c98d68", "#3d2416", "#3f7a6a", "#2d2a3a", 1], [.79, .6, "#c98d68", "#5a3a22", "#b8404a", "#3a2a32", 1]] },
+  { ceu: ["#d8ecf2", "#f7dcae", "#5f8a5a"], gente: [[.25, .62, "#9c6446", "#1c120d", "#2f5f8a", "#2a2a2a", 0], [.47, .36, "#9c6446", "#1c120d", "#f2b632", "#5a3a3a", 1], [.7, .6, "#a86f50", "#2b1a12", "#c0504a", "#2d2a3a", 1]], cao: .88 },
+  { ceu: ["#ffe2b0", "#ff9f70", "#3f6f8a"], gente: [[.24, .6, "#efc6a2", "#cfc8bf", "#4a5a7a", "#3a3530", 0], [.5, .36, "#efc6a2", "#d8a55a", "#e07a3a", "#34466a", 0], [.75, .57, "#efc6a2", "#e0dbd4", "#9a3a5a", "#3a3530", 1]] },
+  { ceu: ["#f6e8d4", "#e9c49a", "#8a5a3c"], gente: [[.3, .6, "#6e4630", "#1a100c", "#f2b632", "#3a2a2a", 1], [.53, .42, "#6e4630", "#1a100c", "#7a241d", "#2d2a3a", 0], [.72, .34, "#7a5038", "#1a100c", "#3f7a6a", "#34466a", 1]] },
+];
+function familia(c, w, h, v) {
+  const F = FAM[v % 4], [a, b, m] = F.ceu; let g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, a); g.addColorStop(.75, b); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  g = c.createRadialGradient(w * .7, h * .32, 0, w * .7, h * .32, w * .6); g.addColorStop(0, "rgba(255,252,230,.95)"); g.addColorStop(.1, "rgba(255,244,210,.65)"); g.addColorStop(1, "rgba(255,240,200,0)"); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  const rr = sorteio(40 + v); for (let i = 0; i < 14; i++) { c.fillStyle = `rgba(255,250,235,${.05 + rr() * .12})`; c.beginPath(); c.arc(rr() * w, rr() * h * .6, w * (.02 + rr() * .05), 0, 7); c.fill(); }
+  c.fillStyle = m; c.globalAlpha = .45; c.beginPath(); c.moveTo(0, h * .7); c.quadraticCurveTo(w * .3, h * .58, w * .62, h * .68); c.quadraticCurveTo(w * .86, h * .74, w, h * .64); c.lineTo(w, h); c.lineTo(0, h); c.fill(); c.globalAlpha = 1;
+  c.beginPath(); c.moveTo(0, h * .82); c.quadraticCurveTo(w * .5, h * .74, w, h * .84); c.lineTo(w, h); c.lineTo(0, h); c.fill();
+  const base = h * .93, P = F.gente.map(([x, s, ...r]) => [x * w, s * h, ...r]);
+  P.forEach(([x, s, pl, cb, rp, cl, lg], i) => { const tw = s * .25, viz = (j) => P[j] ? (Math.abs(P[j][0] - x) / 2 - tw * .42 - P[j][1] * .02) : s * .03; pessoa(c, x, base, s, pl, cb, rp, cl, lg, i > 0 ? viz(i - 1) * .9 : s * .03, i < P.length - 1 ? viz(i + 1) * .9 : s * .03); });
+  if (F.cao) { const x = F.cao * w, y = base - h * .06, s = h * .1; c.fillStyle = "#c58a4a"; c.beginPath(); c.ellipse(x, y, s * .6, s * .32, 0, 0, 7); c.fill(); c.beginPath(); c.arc(x - s * .55, y - s * .35, s * .28, 0, 7); c.fill(); c.fillStyle = "#8a5a2a"; c.beginPath(); c.ellipse(x - s * .72, y - s * .38, s * .1, s * .2, .4, 0, 7); c.fill(); c.strokeStyle = "#c58a4a"; c.lineWidth = s * .12; c.lineCap = "round"; c.beginPath(); c.moveTo(x + s * .5, y - s * .1); c.lineTo(x + s * .75, y - s * .45); c.stroke(); c.lineWidth = s * .14; c.beginPath(); for (const k of [-.35, .35]) { c.moveTo(x + k * s, y + s * .2); c.lineTo(x + k * s, y + s * .5); } c.stroke(); }
+  g = c.createRadialGradient(w / 2, h / 2, w * .3, w / 2, h / 2, w * .8); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(60,20,10,.28)"); c.fillStyle = g; c.fillRect(0, 0, w, h);
+}
+const fotoTex = [0, 1, 2, 3].map((v) => tela(420, 340, (c, w, h) => familia(c, w, h, v)));
+const emFoto = (c, x, y, w, h, v) => { c.save(); c.translate(x, y); c.beginPath(); c.rect(0, 0, w, h); c.clip(); familia(c, w, h, v); c.restore(); };
+
+// ================= texturas =================
+const madeira = tela(1024, 1024, (c, w, h) => { const r = sorteio(3); const g = c.createLinearGradient(0, 0, w, 0); g.addColorStop(0, "#6b3f22"); g.addColorStop(.5, "#7d4a28"); g.addColorStop(1, "#633a1f"); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  for (let i = 0; i < 260; i++) { const y = r() * h, a = 4 + r() * 18, f = .004 + r() * .01; c.strokeStyle = `rgba(${r() < .5 ? "40,20,8" : "150,95,55"},${.08 + r() * .14})`; c.lineWidth = .8 + r() * 2.5; c.beginPath(); for (let x = 0; x <= w; x += 16) c.lineTo(x, y + Math.sin(x * f + i) * a); c.stroke(); }
+  for (let k = 0; k < 4; k++) { c.fillStyle = "rgba(20,10,4,.35)"; c.fillRect(0, k * 256, w, 3); } }); madeira.wrapS = madeira.wrapT = THREE.RepeatWrapping; madeira.repeat.set(2, 2);
+const ruido = (sem, a = 90, b = 110) => tela(512, 512, (c) => { const d = c.createImageData(512, 512), r = sorteio(sem); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = d.data[i + 1] = d.data[i + 2] = a + r() * b; d.data[i + 3] = 255; } c.putImageData(d, 0, 0); }, false);
+const chaoM = fis(0x1c080c, { roughness: .3, metalness: .35, clearcoat: .5 }); malha(new THREE.PlaneGeometry(120, 120), chaoM, gChao).rotation.x = -Math.PI / 2;
+malha(new THREE.PlaneGeometry(40, 40), fis(0xffffff, { map: madeira, roughness: .42, clearcoat: .45, clearcoatRoughness: .25 }), gMesa).rotation.x = -Math.PI / 2;
+// poeira dourada (bokeh)
+const tPo = tela(128, 128, (c) => { const g = c.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(.35, "rgba(255,255,255,.55)"); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.fillRect(0, 0, 128, 128); });
+const pos = Array.from({ length: 70 }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tPo, color: new THREE.Color(1.0, .72, .28).multiplyScalar(1.4), transparent: true, opacity: .5, depthWrite: false, blending: THREE.AdditiveBlending })); s.userData = { x: rnd(), y: rnd(), z: rnd(), f: rnd() * 6, s: .5 + rnd() }; gPo.add(s); return s; });
+const po = (t, c, ext, tam = .05, op = .55) => pos.forEach((s) => { const u = s.userData; s.position.set(c.x + (u.x - .5) * ext.x + Math.sin(t * .5 + u.f) * .1, c.y + ((u.y + t * .03 * u.s) % 1 - .5) * ext.y, c.z + (u.z - .5) * ext.z); s.scale.setScalar(tam * u.s); s.material.opacity = op * (.4 + .6 * Math.abs(Math.sin(t * .8 + u.f))); });
+const fonte = await new FontLoader().loadAsync("/node_modules/three/examples/fonts/helvetiker_bold.typeface.json");
+const tg = (s, size) => new TextGeometry(s, { font: fonte, size, depth: .32 * size, curveSegments: 10, bevelEnabled: true, bevelThickness: .05 * size, bevelSize: .035 * size, bevelSegments: 5 });
+// ================= calendarios =================
+function calendario(pai, mapa, w, h) { const g = new THREE.Group(); pai.add(g); const inc = .24, top = h * Math.cos(inc);
+  const fr = new THREE.Group(); fr.position.y = top; fr.rotation.x = -inc; g.add(fr); malha(new THREE.BoxGeometry(w, h, .025), fis(0x2a0b10, { roughness: .55 }), fr, 0, -h / 2, -.013);
+  const pg = malha(new THREE.PlaneGeometry(w * .95, h * .93), fis(0xffffff, { map: mapa, roughness: .7 }), fr, 0, -h * .5, .003); pg.castShadow = false;
+  const bk = new THREE.Group(); bk.position.y = top; bk.rotation.x = inc; g.add(bk); malha(new THREE.BoxGeometry(w, h, .025), fis(0x2a0b10, { roughness: .55 }), bk, 0, -h / 2, -.013);
+  for (let i = 0; i < 11; i++) { const r = malha(new THREE.TorusGeometry(.04 * w / 1.5 + .02, .008, 8, 24), OURO, g, -w * .42 + i * w * .084, top + .01, 0); r.rotation.y = Math.PI / 2; } return { g, fr, pg, top }; }
+const grade = (c, x, y, w, h, ano) => { c.fillStyle = "#3a0f14"; c.font = `800 ${h * .1}px Nunito`; c.textAlign = "center"; const d = ["D", "S", "T", "Q", "Q", "S", "S"]; for (let i = 0; i < 7; i++) { c.fillStyle = i ? "#5a3a3a" : "#b8303a"; c.fillText(d[i], x + (i + .5) * w / 7, y + h * .12); } c.font = `700 ${h * .095}px Nunito`; for (let n = 1; n <= 31; n++) { const p = n + 4, i = p % 7, j = Math.floor(p / 7); c.fillStyle = i ? "#3a2a2a" : "#b8303a"; c.fillText(n, x + (i + .5) * w / 7, y + h * (.3 + j * .15)); } };
+const fotoCal = (v, mes = "JANEIRO 2027") => tela(512, 680, (c) => { c.fillStyle = "#fbf6ee"; c.fillRect(0, 0, 512, 680); emFoto(c, 26, 24, 460, 340, v); c.fillStyle = "#7a241d"; c.font = "900 50px Nunito"; c.textAlign = "center"; c.fillText(mes, 256, 432); grade(c, 40, 448, 432, 230); });
+// ================= mesa de trabalho =================
+const folhaFotos = tela(600, 820, (c) => { c.fillStyle = "#fbfaf6"; c.fillRect(0, 0, 600, 820); for (let k = 0; k < 6; k++) { const x = 40 + (k % 2) * 270, y = 40 + Math.floor(k / 2) * 255; c.fillStyle = "rgba(0,0,0,.08)"; c.fillRect(x + 4, y + 5, 250, 235); emFoto(c, x, y, 250, 235, k); c.strokeStyle = "rgba(120,120,120,.45)"; c.setLineDash([8, 6]); c.lineWidth = 2; c.strokeRect(x - 6, y - 6, 262, 247); c.setLineDash([]); } });
+{ const f = malha(new THREE.PlaneGeometry(.85, 1.16), fis(0xffffff, { map: folhaFotos, roughness: .8 }), gTrab, -.15, .003, .1); f.rotation.set(-Math.PI / 2, 0, .1); f.castShadow = false; }
+{ const pts = [V(0, 0, 0), V(.2, 0, 0), V(.22, .02, 0), V(.23, .4, 0), V(.21, .4, 0), V(.2, .03, 0)].map((p) => new THREE.Vector2(p.x, p.y)); const cx = new THREE.Group(); cx.position.set(1.05, 0, -.55); gTrab.add(cx); malha(new THREE.LatheGeometry(pts, 48), fis(0x7a241d, { roughness: .2, clearcoat: 1 }), cx); malha(new THREE.TorusGeometry(.1, .025, 12, 30), fis(0x7a241d, { roughness: .2, clearcoat: 1 }), cx, .26, .2, 0); malha(new THREE.CircleGeometry(.2, 40), fis(0x2a1408, { roughness: .1 }), cx, 0, .34, 0).rotation.x = -Math.PI / 2; }
+const lamp = new THREE.Group(); lamp.position.set(-1.25, 0, -.85); gTrab.add(lamp); { malha(new THREE.CylinderGeometry(.22, .25, .06, 40), fis(0x2a0b10, { roughness: .3, clearcoat: 1 }), lamp, 0, .03, 0); const b1 = malha(new THREE.CylinderGeometry(.025, .025, 1.1, 14), OURO2, lamp, .12, .58, 0); b1.rotation.z = -.22; const b2 = malha(new THREE.CylinderGeometry(.022, .022, .8, 14), OURO2, lamp, .55, 1.18, .15); b2.rotation.set(.3, 0, -1.25);
+  const sh = new THREE.Group(); sh.position.set(.92, 1.2, .3); sh.rotation.set(.35, 0, -.55); lamp.add(sh); malha(new THREE.ConeGeometry(.26, .34, 40, 1, true), fis(0xffc23e, { metalness: 1, roughness: .25, side: 2 }), sh, 0, 0, 0); malha(new THREE.SphereGeometry(.08, 20, 14), luzM(0xfff0c8, 3), sh, 0, -.12, 0, false); }
+const luzL = new THREE.PointLight(0xffc77a, 9, 7, 1.8); luzL.position.set(-.4, 1.0, -.45); gTrab.add(luzL);
+const pilhasM = [[.75, .42], [1.0, .2], [.55, .12], [1.2, .48]], moedaG = new THREE.CylinderGeometry(.12, .12, .022, 32), nmT = 64, moT = inst(moedaG, fis(0xffc94a, { metalness: 1, roughness: .22, clearcoat: .5 }), nmT, gTrab);
+const calMini = calendario(gTrab, tela(512, 640, (c) => { c.fillStyle = "#fbf6ee"; c.fillRect(0, 0, 512, 640); c.fillStyle = "#7a241d"; c.fillRect(0, 0, 512, 150); c.fillStyle = "#ffd35c"; c.font = "900 66px Nunito"; c.textAlign = "center"; c.fillText("2026", 256, 100); grade(c, 40, 200, 432, 420); }), .5, .62); calMini.g.position.set(.25, 0, -1.05); calMini.g.rotation.y = -.25;
+const imaG = new RoundedBoxGeometry(.36, .3, .025, 2, .008), imaM = fis(0xfbf8f2, { roughness: .3, clearcoat: 1 }), imaF = fotoTex.map((map) => fis(0xffffff, { map, roughness: .35, clearcoat: .6 }));
+const ima = (pai, v, w = .36, h = .3) => { const g = new THREE.Group(); pai.add(g); const b = malha(new RoundedBoxGeometry(w, h, .025, 2, .008), imaM, g); const f = malha(new THREE.PlaneGeometry(w * .88, h * .86), imaF[v % 4], g, 0, 0, .0131, false); return g; };
+const imasT = [[.4, .7, .3, 0], [.78, .78, -.2, 1], [-.75, .75, .15, 2]].map(([x, z, r, v]) => { const g = ima(gTrab, v); g.position.set(x, .0125, z); g.rotation.set(-Math.PI / 2, 0, r); g.userData.x = x; return g; });
+
+// ================= geladeira =================
+malha(new RoundedBoxGeometry(2.5, 3.6, .4, 5, .14), fis(0xf1ebe2, { roughness: .22, clearcoat: 1, clearcoatRoughness: .08 }), gGel, 0, 1.8, -.2);
+malha(new THREE.BoxGeometry(2.46, .012, .02), fis(0x5a5048, { roughness: .6 }), gGel, 0, 2.62, .005);
+for (const [y, h] of [[1.55, 1.3], [3.0, .5]]) { malha(new RoundedBoxGeometry(.07, h, .07, 3, .03), fis(0xd8d8dc, { metalness: 1, roughness: .12 }), gGel, 1.02, y, .14); for (const s of [-1, 1]) malha(new THREE.BoxGeometry(.05, .05, .12), fis(0xc8c8cc, { metalness: 1, roughness: .2 }), gGel, 1.02, y + s * (h / 2 - .06), .06); }
+const folhaGel = tela(600, 800, (c) => { c.fillStyle = "#fffdf8"; c.fillRect(0, 0, 600, 800); c.fillStyle = "#7a241d"; c.font = "900 54px Nunito"; c.textAlign = "center"; c.fillText("NOSSA FAMÍLIA", 300, 80); for (let k = 0; k < 4; k++) { const x = 40 + (k % 2) * 270, y = 120 + Math.floor(k / 2) * 330; emFoto(c, x, y, 250, 300, k + 1); } });
+const ITG = [];
+{ const g = new THREE.Group(); gGel.add(g); malha(new THREE.PlaneGeometry(.9, 1.2), fis(0xffffff, { map: folhaGel, roughness: .8, side: 2 }), g, 0, 0, 0); malha(new THREE.CylinderGeometry(.06, .06, .03, 24), OURO, g, 0, .52, .02).rotation.x = Math.PI / 2; ITG.push({ g, x: -.48, y: 1.35, r: .04, ti: 54.55 }); }
+[[.5, 1.95, -.07, 0, 54.95], [.55, 1.3, .06, 2, 55.3], [-.4, 2.12, .05, 3, 56.25], [.15, .72, -.04, 1, 56.5], [-.62, .58, .08, 0, 56.62]].forEach(([x, y, r, v, ti]) => { const g = ima(gGel, v, .58, .46); ITG.push({ g, x, y, r, ti }); });
+
+// ================= calendario com foto + presente =================
+const cal3 = calendario(gCalPres, fotoCal(0), .95, 1.26); cal3.g.position.set(-.6, 0, 0); cal3.g.rotation.y = .22;
+const pres = new THREE.Group(); pres.position.set(.62, 0, .25); pres.rotation.y = -.35; gCalPres.add(pres);
+{ const s = .66; malha(new RoundedBoxGeometry(s, s, s, 3, .02), fis(0x7a241d, { roughness: .4, clearcoat: .7 }), pres, 0, s / 2, 0); malha(new THREE.PlaneGeometry(s * .62, s * .5), fis(0xffffff, { map: fotoTex[2], roughness: .5 }), pres, -.0, s * .5, s / 2 + .004, false);
+  malha(new THREE.BoxGeometry(s + .01, s + .01, .08), OURO, pres, 0, s / 2, 0).scale.set(1, 1, 1); malha(new THREE.BoxGeometry(.08, s + .015, s + .015), OURO, pres, s * .4, s / 2, 0);
+  for (const k of [-1, 1]) { const l = malha(new THREE.TorusGeometry(.11, .028, 10, 30), OURO, pres, k * .1, s + .07, 0); l.rotation.set(0, Math.PI / 2 * 0, k * .5); l.scale.set(1.2, .7, 1); } }
+// moldura de foto em pé
+const porta = new THREE.Group(); porta.position.set(.1, 0, -.75); porta.rotation.y = .05; gCalPres.add(porta); malha(new RoundedBoxGeometry(.62, .5, .05, 2, .015), OURO, porta, 0, .3, 0).rotation.x = -.15; malha(new THREE.PlaneGeometry(.52, .4), fis(0xffffff, { map: fotoTex[3], roughness: .4 }), porta, 0, .305, .03, false).rotation.x = -.15;
+
+// ================= caixa do kit =================
+const cxW = 1.5, cxH = .62, cxD = 1.05; malha(new THREE.BoxGeometry(cxW, cxH, cxD), fis(0x5a141a, { roughness: .45, clearcoat: .6 }), gCaixa, 0, cxH / 2, 0);
+malha(new THREE.BoxGeometry(cxW - .08, .01, cxD - .08), luzM(0xffc860, 2.6), gCaixa, 0, cxH - .03, 0, false);
+const tampa = new THREE.Group(); gCaixa.add(tampa); malha(new THREE.BoxGeometry(cxW + .06, .2, cxD + .06), fis(0x6a1a20, { roughness: .4, clearcoat: .8 }), tampa, 0, .1, 0); malha(new THREE.BoxGeometry(.14, .205, cxD + .07), OURO, tampa, 0, .1, 0); malha(new THREE.BoxGeometry(cxW + .07, .205, .14), OURO, tampa, 0, .1, 0);
+for (const k of [-1, 1]) { const l = malha(new THREE.TorusGeometry(.17, .045, 12, 36), OURO, tampa, k * .16, .28, 0); l.rotation.set(0, 0, k * .5); l.scale.set(1.3, .75, 1); }
+malha(new THREE.BoxGeometry(.14, cxH + .01, cxD + .01), OURO, gCaixa, 0, cxH / 2, 0); malha(new THREE.BoxGeometry(cxW + .01, cxH + .01, .14), OURO, gCaixa, 0, cxH / 2, 0);
+const luzC = new THREE.PointLight(0xffc860, 0, 5, 1.6); luzC.position.set(0, 1.0, 0); gCaixa.add(luzC);
+const raios = malha(new THREE.CylinderGeometry(.55, .75, 1.6, 40, 1, true), new THREE.MeshBasicMaterial({ color: new THREE.Color(1, .75, .3), transparent: true, opacity: 0, side: 2, depthWrite: false, blending: THREE.AdditiveBlending, map: tela(64, 256, (c) => { const g = c.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(255,255,255,.8)"); c.fillStyle = g; c.fillRect(0, 0, 64, 256); }) }), gCaixa, 0, cxH + .8, 0, false);
+
+// ================= pecas do kit =================
+const capa = tela(512, 700, (c) => { const g = c.createLinearGradient(0, 0, 0, 700); g.addColorStop(0, "#5a141a"); g.addColorStop(1, "#3a0f14"); c.fillStyle = g; c.fillRect(0, 0, 512, 700); c.strokeStyle = "#f2b632"; c.lineWidth = 6; c.strokeRect(26, 26, 460, 648); c.fillStyle = "#ffd35c"; c.textAlign = "center"; c.font = "900 76px Nunito"; c.fillText("PASSO", 256, 190); c.fillText("A PASSO", 256, 280);
+  for (let i = 0; i < 3; i++) { const y = 380 + i * 92; c.fillStyle = "#f2b632"; c.beginPath(); c.arc(130, y, 30, 0, 7); c.fill(); c.fillStyle = "#3a0f14"; c.font = "900 40px Nunito"; c.fillText(i + 1, 130, y + 14); c.fillStyle = "rgba(255,211,92,.55)"; c.fillRect(185, y - 8, 200 - i * 30, 16); } });
+const telaApp = tela(700, 500, (c) => { c.fillStyle = "#1a0a0e"; c.fillRect(0, 0, 700, 500); c.fillStyle = "#3a0f14"; c.fillRect(0, 0, 700, 70); c.fillStyle = "#ffd35c"; c.font = "900 40px Nunito"; c.fillText("MONTAR FOTOS", 30, 50); for (let k = 0; k < 6; k++) { const x = 30 + (k % 3) * 220, y = 95 + Math.floor(k / 3) * 190; emFoto(c, x, y, 200, 170, k); c.strokeStyle = k === 1 ? "#ffd35c" : "rgba(255,255,255,.3)"; c.lineWidth = k === 1 ? 6 : 2; c.strokeRect(x, y, 200, 170); } });
+const molde = tela(512, 680, (c) => { c.fillStyle = "#fffdf8"; c.fillRect(0, 0, 512, 680); c.fillStyle = "#7a241d"; c.font = "900 48px Nunito"; c.textAlign = "center"; c.fillText("MOLDES", 256, 70); c.strokeStyle = "#7a241d"; c.setLineDash([10, 8]); c.lineWidth = 3; c.strokeRect(40, 110, 200, 160); c.strokeRect(272, 110, 200, 160); c.beginPath(); c.arc(140, 380, 85, 0, 7); c.stroke(); c.beginPath(); c.roundRect(272, 300, 200, 160, 30); c.stroke(); c.strokeRect(40, 500, 432, 150); });
+const lista = tela(512, 700, (c) => { c.fillStyle = "#fffdf8"; c.fillRect(0, 0, 512, 700); c.fillStyle = "#7a241d"; c.font = "900 46px Nunito"; c.textAlign = "center"; c.fillText("PRA QUEM", 256, 90); c.fillText("VENDER", 256, 145); c.textAlign = "left"; c.font = "800 36px Nunito";
+  ["Família", "Vizinhas", "Escolas", "Aniversários", "Empresas", "Igrejas"].forEach((s, i) => { const y = 225 + i * 76; c.strokeStyle = "#7a241d"; c.lineWidth = 3; c.strokeRect(60, y - 28, 34, 34); c.strokeStyle = "#c98a1c"; c.lineWidth = 6; c.beginPath(); c.moveTo(64, y - 12); c.lineTo(76, y + 2); c.lineTo(100, y - 34); c.stroke(); c.fillStyle = "#3a2a2a"; c.fillText(s, 120, y); }); });
+const pecas = [];
+{ const g = new THREE.Group(); gKit.add(g); malha(new THREE.BoxGeometry(.72, .05, .98), [fis(0xf3ece0), fis(0xf3ece0), fis(0xffffff, { map: capa, roughness: .45, clearcoat: .5 }), fis(0x3a0f14), fis(0xf3ece0), fis(0xf3ece0)], g, 0, .025, 0).rotation.y = 0; pecas.push({ g, x: -1.6, z: .1, r: .12, ti: 63.86 }); }
+{ const g = new THREE.Group(); gKit.add(g); malha(new RoundedBoxGeometry(1.0, .045, .72, 3, .02), fis(0x15151a, { metalness: .6, roughness: .25, clearcoat: 1 }), g, 0, .0225, 0); const s = malha(new THREE.PlaneGeometry(.92, .64), new THREE.MeshBasicMaterial({ map: telaApp, color: new THREE.Color(1.15, 1.15, 1.15) }), g, 0, .047, 0, false); s.rotation.x = -Math.PI / 2; pecas.push({ g, x: -.45, z: -.15, r: -.08, ti: 64.9 }); }
+{ const g = new THREE.Group(); gKit.add(g); for (let k = 0; k < 3; k++) { const p = malha(new THREE.PlaneGeometry(.72, .96), fis(0xffffff, { map: molde, roughness: .8 }), g, k * .03, .003 + k * .004, -k * .02, k === 2); p.rotation.set(-Math.PI / 2, 0, k * .06); } pecas.push({ g, x: .7, z: .12, r: -.1, ti: 66.75 }); }
+{ const g = new THREE.Group(); gKit.add(g); malha(new RoundedBoxGeometry(.78, .03, 1.05, 2, .01), fis(0x5a2a1a, { roughness: .5, clearcoat: .4 }), g, 0, .015, 0); const p = malha(new THREE.PlaneGeometry(.7, .95), fis(0xffffff, { map: lista, roughness: .8 }), g, 0, .032, .03, false); p.rotation.x = -Math.PI / 2; malha(new RoundedBoxGeometry(.3, .05, .1, 2, .015), OURO, g, 0, .05, -.48); pecas.push({ g, x: 1.75, z: -.1, r: .1, ti: 68.3 }); }
+
+// ================= bilhete dourado =================
+const tkW = 2.2, tkH = 1.12; const tkS = new THREE.Shape(); { const w = tkW, h = tkH, r = .12, n = .22; tkS.moveTo(-w + r, -h); tkS.lineTo(w - r, -h); tkS.quadraticCurveTo(w, -h, w, -h + r); tkS.lineTo(w, -n); tkS.absarc(w, 0, n, -Math.PI / 2, Math.PI / 2, true); tkS.lineTo(w, h - r); tkS.quadraticCurveTo(w, h, w - r, h); tkS.lineTo(-w + r, h); tkS.quadraticCurveTo(-w, h, -w, h - r); tkS.lineTo(-w, n); tkS.absarc(-w, 0, n, Math.PI / 2, -Math.PI / 2, true); tkS.lineTo(-w, -h + r); tkS.quadraticCurveTo(-w, -h, -w + r, -h); }
+const desenhaTk = (c, w, h, bump) => { if (bump) { c.fillStyle = "#606060"; c.fillRect(0, 0, w, h); } else { const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#ffe68e"); g.addColorStop(.45, "#f7c64c"); g.addColorStop(1, "#cf8f24"); c.fillStyle = g; c.fillRect(0, 0, w, h); }
+  const ink = bump ? "#ffffff" : "#4a1c08"; c.strokeStyle = ink; c.fillStyle = ink; if (bump) c.filter = "blur(2.5px)"; c.lineWidth = 7; c.strokeRect(92, 58, w - 184, h - 116); c.lineWidth = 3; c.strokeRect(110, 76, w - 220, h - 152);
+  estrela(c, 205, h * .4, 44); estrela(c, w - 205, h * .4, 44); c.textAlign = "center"; c.save(); c.translate(w / 2, 0); c.scale(.8, 1); c.font = "900 118px Nunito"; c.fillText("PASSE DA", 0, 205); c.font = "900 196px Nunito"; c.fillText("VIRADA", 0, 385); c.restore();
+  c.font = "900 46px Nunito"; c.textAlign = "right"; c.fillText("2026", w / 2 - 34, h - 98); c.textAlign = "left"; c.fillText("2027", w / 2 + 34, h - 98); estrela(c, w / 2, h - 113, 20); c.filter = "none"; };
+const tkMap = tela(1100, 560, (c, w, h) => desenhaTk(c, w, h, false)), tkBump = tela(1100, 560, (c, w, h) => desenhaTk(c, w, h, true), false);
+for (const t of [tkMap, tkBump]) { t.repeat.set(1 / (2 * tkW), 1 / (2 * tkH)); t.offset.set(.5, .5); }
+const ticket = new THREE.Group(); gTicket.add(ticket); { const g = new THREE.ExtrudeGeometry(tkS, { depth: .12, bevelEnabled: true, bevelThickness: .035, bevelSize: .03, bevelSegments: 4, curveSegments: 24 }); g.translate(0, 0, -.06);
+  malha(g, [fis(0xffffff, { map: tkMap, bumpMap: tkBump, bumpScale: 4, metalness: .85, roughness: .27, clearcoat: .7, clearcoatRoughness: .12 }), fis(0xe8a83a, { metalness: 1, roughness: .25 })], ticket); }
+const lEnc = texto("ENCERRA HOJE", 0xffd35c, .5, gTicket, 900, 1.7);
+// balao de comentario
+const blS = (w, h, r) => { const s = new THREE.Shape(); s.moveTo(-w + r, -h); s.lineTo(-w * .35, -h); s.lineTo(-w * .62, -h - .55); s.lineTo(-w * .62 + .1, -h); s.lineTo(w - r, -h); s.quadraticCurveTo(w, -h, w, -h + r); s.lineTo(w, h - r); s.quadraticCurveTo(w, h, w - r, h); s.lineTo(-w + r, h); s.quadraticCurveTo(-w, h, -w, h - r); s.lineTo(-w, -h + r); s.quadraticCurveTo(-w, -h, -w + r, -h); return s; };
+const balao = new THREE.Group(); gBalao.add(balao); { const g = new THREE.ExtrudeGeometry(blS(2.05, .98, .42), { depth: .16, bevelEnabled: true, bevelThickness: .05, bevelSize: .05, bevelSegments: 4, curveSegments: 20 }); malha(g, [OURO, OURO2], balao, 0, 0, -.08); const d = malha(new THREE.ShapeGeometry(blS(1.9, .86, .34), 20), fis(0x2a0a10, { roughness: .3, clearcoat: 1 }), balao, 0, 0, .13, false); d.scale.set(1, 1, 1); }
+const lCom = texto("COMENTA", 0xffd35c, .82, balao, 900, 1.9), l27 = texto("2027", 0xffe6a0, 1.0, balao, 900, 2.2); lCom.position.set(0, .4, .15); l27.position.set(0, -.36, .15);
+
+// ================= estilos de luz =================
+const envV = K.envEstudio("vinho", [[0xffffff, 8, 26, 6, 0, 26, 4], [0xffb070, 6, 6, 26, 26, 6, -2], [0xb8c4ff, 2.6, 5, 24, -26, 8, 6], [0xffe0b0, 3.2, 22, 5, 4, 6, 28], [0xffc080, 2, 20, 4, -6, -2, 26]], 0x0a0306);
+const envQ = K.envEstudio("quente", [[0xffe0a8, 6, 26, 6, 0, 26, 6], [0xffa040, 4, 6, 26, 26, 6, 0], [0xffc070, 2.6, 6, 22, -26, 8, 8], [0xfff0d0, 1.5, 16, 3, 4, 4, 28]], 0x140604);
+const FRIO = (o = {}) => ({ fundo: { c1: 0x40121a, c2: 0x0a0306, c3: 0x2a0a10, p: [.5, .52] }, env: envV, envF: 1.25, sol: { dir: V(-.5, .9, .6), cor: 0xffe6cc, f: 2.6, macia: 3 }, contra: { dir: V(.7, .45, -.8), cor: 0xb4c2ff, f: 1.3 }, ...o });
+const QUENTE = (o = {}) => ({ fundo: { c1: 0x8a4418, c2: 0x1a0705, c3: 0x7a241d, p: [.5, .52] }, env: envQ, envF: 1.0, sol: { dir: V(-.6, .8, .5), cor: 0xffc884, f: 2.8, macia: 3.5 }, contra: { dir: V(.8, .5, -.7), cor: 0xff9a4a, f: 1.5 }, brilho: 1.15, ...o });
+
+// ================= SAMOA: helpers novos =================
+const hud = (c, sx, sy, d) => { const f = c.alvo.clone().sub(c.pos).normalize(), r = new THREE.Vector3().crossVectors(f, V(0, 1, 0)).normalize(), u = new THREE.Vector3().crossVectors(r, f), th = Math.tan(c.fov * Math.PI / 360); return c.pos.clone().addScaledVector(f, d).addScaledVector(r, sx * d * th * 1080 / 1920).addScaledVector(u, sy * d * th); };
+const NOITE = (o = {}) => ({ fundo: { c1: 0x24101c, c2: 0x060208, c3: 0x160a18, p: [.5, .5] }, env: envV, envF: .75, sol: { dir: V(-.7, .75, .45), cor: 0xb0c0ff, f: 2.3, macia: 3 }, contra: { dir: V(.8, .5, -.6), cor: 0xffb070, f: 1.1 }, exp: .97, ...o });
+
+// ================= despertador =================
+const faceRel = tela(512, 512, (c) => { const g = c.createRadialGradient(256, 236, 20, 256, 256, 256); g.addColorStop(0, "#fffaf0"); g.addColorStop(1, "#e9dcc4"); c.fillStyle = g; c.fillRect(0, 0, 512, 512);
+  c.translate(256, 256); for (let i = 0; i < 60; i++) { c.save(); c.rotate(i * Math.PI / 30); c.fillStyle = "#3a0f14"; const L = i % 5 ? 14 : 30, w = i % 5 ? 3 : 8; c.fillRect(-w / 2, -238, w, L); c.restore(); }
+  c.fillStyle = "#3a0f14"; c.font = "800 56px Nunito"; c.textAlign = "center"; c.textBaseline = "middle"; for (let h = 1; h <= 12; h++) { const a = h * Math.PI / 6; c.fillText(h, Math.sin(a) * 172, -Math.cos(a) * 172 + 3); } });
+const desp = new THREE.Group(); desp.position.set(-.78, 0, .2); desp.rotation.y = .35; gNoite.add(desp);
+const despC = new THREE.Group(); despC.position.y = .52; desp.add(despC);
+const VERM = fis(0x8a1a22, { metalness: .5, roughness: .22, clearcoat: 1, clearcoatRoughness: .05 });
+{ const b = malha(new THREE.CylinderGeometry(.42, .42, .24, 72), VERM, despC); b.rotation.x = Math.PI / 2;
+  for (const z of [.12, -.12]) malha(new THREE.TorusGeometry(.415, .028, 16, 96), OURO, despC, 0, 0, z);
+  malha(new THREE.CircleGeometry(.39, 72), fis(0xffffff, { map: faceRel, roughness: .35, clearcoat: 1, clearcoatRoughness: .03 }), despC, 0, 0, .122, false);
+  for (const s of [-1, 1]) { const sn = malha(new THREE.SphereGeometry(.17, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), fis(0xffc23e, { metalness: 1, roughness: .18, side: 2 }), despC, s * .27, .4, -.02); sn.rotation.z = -s * .55; malha(new THREE.CylinderGeometry(.018, .018, .12, 10), OURO2, despC, s * .2, .33, -.02).rotation.z = -s * .55; }
+  malha(new THREE.TorusGeometry(.16, .022, 12, 40, Math.PI), OURO, despC, 0, .44, -.05);
+  for (const s of [-1, 1]) { const p = malha(new THREE.CylinderGeometry(.022, .014, .2, 12), OURO2, despC, s * .24, -.42, 0); p.rotation.z = s * .5; malha(new THREE.SphereGeometry(.035, 16, 12), OURO, despC, s * .29, -.5, 0); } }
+const martelo = malha(new THREE.CylinderGeometry(.014, .014, .2, 10), OURO2, despC, 0, .5, -.02);
+const ponteiro = (comp, larg, mat, z) => { const g = new THREE.Group(); g.position.z = z; despC.add(g); malha(new THREE.BoxGeometry(larg, comp, .008), mat, g, 0, comp / 2 - .04, 0, false); return g; };
+const mPont = fis(0x2a0b10, { roughness: .3, metalness: .6 }), pH = ponteiro(.22, .028, mPont, .13), pM = ponteiro(.32, .02, mPont, .136), pS = ponteiro(.34, .008, fis(0xc0202a, { roughness: .3 }), .142);
+malha(new THREE.CylinderGeometry(.025, .025, .03, 20), OURO, despC, 0, 0, .145).rotation.x = Math.PI / 2;
+const hora = (h, m, s) => { pH.rotation.z = -(h + m / 60) * Math.PI / 6; pM.rotation.z = -(m + s / 60) * Math.PI / 30; pS.rotation.z = -s * Math.PI / 30; };
+
+// ================= folhinha de arrancar =================
+const pagDia = (n, sem, num = true) => tela(512, 600, (c) => { c.fillStyle = "#fbf6ee"; c.fillRect(0, 0, 512, 600); const r = sorteio(n); for (let i = 0; i < 1500; i++) { c.fillStyle = `rgba(120,90,60,${r() * .05})`; c.fillRect(r() * 512, r() * 600, 2, 2); }
+  c.fillStyle = "#7a241d"; c.fillRect(0, 0, 512, 130); c.fillStyle = "#ffd35c"; c.font = "900 62px Nunito"; c.textAlign = "center"; c.fillText("DEZEMBRO", 256, 74); c.font = "800 32px Nunito"; c.fillText("2011", 256, 114);
+  if (num) { c.fillStyle = n === 31 ? "#b8303a" : "#3a0f14"; c.font = "900 290px Nunito"; c.fillText(n, 256, 420); } c.strokeStyle = "rgba(122,36,29,.25)"; c.lineWidth = 2; c.beginPath(); c.moveTo(60, 468); c.lineTo(452, 468); c.stroke(); c.fillStyle = "#5a3a3a"; c.font = "800 44px Nunito"; c.fillText(sem, 256, 532); });
+const fol = new THREE.Group(); fol.position.set(.38, 0, 0); fol.rotation.set(0, -.12, 0); gNoite.add(fol);
+const folT = new THREE.Group(); folT.rotation.x = -.14; fol.add(folT);
+const listras = (vert) => tela(256, 256, (c) => { c.fillStyle = "#efe6d6"; c.fillRect(0, 0, 256, 256); for (let k = 0; k < 256; k += 3) { c.fillStyle = `rgba(110,80,50,${k % 9 ? .1 : .22})`; vert ? c.fillRect(k, 0, 1, 256) : c.fillRect(0, k, 256, 1); } });
+const lvM = fis(0xffffff, { map: listras(true), roughness: .8 }), lhM = fis(0xffffff, { map: listras(false), roughness: .8 }), padW = .86, padH = 1.0, padD = .16;
+malha(new THREE.BoxGeometry(padW, padH, padD), [lvM, lvM, lhM, lhM, fis(0xfbf6ee, { roughness: .8 }), fis(0x2a0b10)], folT, 0, .14 + padH / 2, 0);
+malha(new RoundedBoxGeometry(1.06, .14, .5, 3, .03), fis(0x3a0f14, { roughness: .3, clearcoat: 1 }), fol, 0, .07, 0); malha(new THREE.BoxGeometry(1.07, .02, .51), OURO, fol, 0, .125, 0);
+malha(new RoundedBoxGeometry(.94, .12, .24, 3, .03), OURO, folT, 0, .14 + padH + .03, 0); for (const s of [-1, 1]) malha(new THREE.SphereGeometry(.03, 16, 12), OURO2, folT, s * .36, .14 + padH + .03, .125);
+const DIAS = [[29, "QUINTA-FEIRA"], [30, "SEXTA-FEIRA"], [31, "SÁBADO"]], pagT = DIAS.map(([n, s]) => pagDia(n, s)), pag31v = pagDia(31, "SÁBADO", false), pagY = .14 + padH - .03;
+const pags = DIAS.map((_, i) => { const p = new THREE.Group(), z0 = padD / 2 + .005 - i * .0018; p.position.set(0, pagY, z0); folT.add(p); const m = malha(new THREE.PlaneGeometry(padW - .03, padH - .07), fis(0xffffff, { map: pagT[i], roughness: .75, side: 2 }), p, 0, -(padH - .07) / 2, 0, false); m.castShadow = true; p.userData = { m, z0 }; return p; });
+const arranca = (p, d, sem = 1) => { const z0 = p.userData.z0; if (d <= 0) { p.position.set(0, pagY, z0); p.rotation.set(0, 0, 0); p.visible = true; return; } const r = sorteio(sem * 31)(), a = clamp(d / .14); p.visible = d < 1.6; p.rotation.set(-a * .55 - d * 2.2, (r - .5) * d * 2, (r - .3) * d * 1.6); p.position.set((r - .2) * d * .9, pagY + a * .05 + 1.0 * d * d + .4 * d, z0 + 1.4 * d); };
+
+// ================= folha 30 se desfazendo =================
+const ruidoS = tela(512, 512, (c) => { const g = c.createLinearGradient(0, 512, 512, 0); g.addColorStop(0, "#555"); g.addColorStop(1, "#bbb"); c.fillStyle = g; c.fillRect(0, 0, 512, 512); const r = sorteio(30); c.filter = "blur(6px)";
+  for (let i = 0; i < 320; i++) { const x = r() * 512, y = r() * 512, s = 15 + r() * 80, v = r() < .5 ? 0 : 255, gg = c.createRadialGradient(x, y, 0, x, y, s); gg.addColorStop(0, `rgba(${v},${v},${v},.4)`); gg.addColorStop(1, `rgba(${v},${v},${v},0)`); c.fillStyle = gg; c.fillRect(x - s, y - s, 2 * s, 2 * s); } }, false);
+const p30 = new THREE.Group(); gF30.add(p30);
+const m30 = malha(new THREE.PlaneGeometry(.83, .93), fis(0xffffff, { map: pagT[1], alphaMap: ruidoS, alphaTest: .001, roughness: .75, side: 2 }), p30, 0, 0, 0, false);
+const b30 = malha(new THREE.PlaneGeometry(.83, .93), luzM(0xffb040, 4, { alphaMap: ruidoS, alphaTest: .001, side: 2, polygonOffset: true, polygonOffsetFactor: 3, polygonOffsetUnits: 3 }), p30, 0, 0, 0, false);
+
+// ================= ilha ao por do sol =================
+const SOLD = V(-.12, .07, -1).normalize();
+const ondaT = tela(512, 512, (c) => { c.fillStyle = "#808080"; c.fillRect(0, 0, 512, 512); const r = sorteio(12); c.lineCap = "round"; for (let i = 0; i < 600; i++) { const x = r() * 512, y = r() * 512, L = 15 + r() * 60, v = r() < .5 ? 40 : 220, a = .15 + r() * .25, lw = 2 + r() * 5, q = -3 + r() * 6;
+  c.strokeStyle = `rgba(${v},${v},${v},${a})`; c.lineWidth = lw; for (const ox of [-512, 0, 512]) for (const oy of [-512, 0, 512]) { c.beginPath(); c.moveTo(x - L + ox, y + oy); c.quadraticCurveTo(x + ox, y + q + oy, x + L + ox, y + oy); c.stroke(); } } }, false);
+ondaT.wrapS = ondaT.wrapT = THREE.RepeatWrapping; ondaT.repeat.set(70, 70);
+{ const m = malha(new THREE.PlaneGeometry(800, 800), fis(0x0a1822, { roughness: .1, metalness: .2, bumpMap: ondaT, bumpScale: 1.2 }), gIlha, 0, 0, 0); m.rotation.x = -Math.PI / 2; m.castShadow = false; }
+const nI = (x, z) => Math.sin(x * 1.3 + Math.sin(z * .7) * 2) * .5 + Math.sin(z * 1.7 + x * .4) * .3 + Math.sin((x + z) * 3.1) * .12 + Math.sin(x * 5.3 - z * 4.1) * .06;
+{ const g = new THREE.SphereGeometry(1, 96, 32), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), k = 1 + .09 * nI(x * 3, z * 3); p.setXYZ(i, x * 7.2 * k, p.getY(i) * .5, z * 5.2 * k); } g.computeVertexNormals(); malha(g, fis(0xd2ad7c, { roughness: .95 }), gIlha, 0, -.3, 0); }
+const MORROS = [[4.6, 2.5, 3.2, -1.2, -.15, -1.0, 1], [2.6, 1.4, 2.2, 2.8, -.1, -.2, 2]];
+const mMorro = fis(0xffffff, { vertexColors: true, roughness: .92 });
+MORROS.forEach(([sx, sy, sz, x0, y0, z0, sem]) => { const g = new THREE.SphereGeometry(1, 128, 64), p = g.attributes.position, cor = [], r = sorteio(sem), o1 = r() * 9, o2 = r() * 9;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 + .14 * nI(x * 2.2 + o1, z * 2.2 + o2) + .05 * nI(x * 7 + o2, z * 7 + o1), yy = Math.max(y, -.2) * k; p.setXYZ(i, x * sx * k, yy * sy, z * sz * k); const h = clamp(yy); cor.push(mix(.07, .16, h) + .02 * nI(x * 9, z * 9), mix(.15, .26, h), mix(.06, .08, h)); }
+  g.setAttribute("color", new THREE.Float32BufferAttribute(cor, 3)); g.computeVertexNormals(); malha(g, mMorro, gIlha, x0, y0, z0); });
+{ const NCOPA = 420, copa = inst(new THREE.IcosahedronGeometry(.32, 1), fis(0xffffff, { roughness: .85, flatShading: true }), NCOPA, gIlha), r = sorteio(44);
+  for (let i = 0; i < NCOPA; i++) { const [sx, sy, sz, x0, y0, z0] = MORROS[i < 300 ? 0 : 1], a = r() * 6.283, cy = .15 + r() * .85, sr = Math.sqrt(1 - cy * cy), s = .7 + r() * .9;
+    poeI(copa, i, x0 + Math.cos(a) * sr * sx * .94, y0 + cy * sy * .94, z0 + Math.sin(a) * sr * sz * .94, r() * 3, r() * 3, 0, s, s * .8, s); copa.setColorAt(i, new THREE.Color().setHSL(.25 + r() * .08, .45, .07 + r() * .08)); } copa.instanceMatrix.needsUpdate = true; }
+const folhaT = tela(512, 128, (c) => { c.strokeStyle = "#fff"; c.lineCap = "round"; c.lineWidth = 6; c.beginPath(); c.moveTo(0, 64); c.quadraticCurveTo(256, 58, 512, 64); c.stroke(); for (let x = 12; x < 500; x += 13) { const L = 58 * Math.sin(Math.PI * Math.pow(x / 512, .8)) + 6; c.lineWidth = 5; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(x, 64); c.quadraticCurveTo(x + 10, 64 + s * L * .5, x + 22, 64 + s * L); c.stroke(); } } });
+const frondG = (() => { const g = new THREE.PlaneGeometry(1.7, .5, 14, 2); g.translate(.85, 0, 0); g.rotateX(-Math.PI / 2); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const u = p.getX(i) / 1.7; p.setY(i, .35 * u - .9 * u * u + Math.abs(p.getZ(i)) * .35); } g.computeVertexNormals(); return g; })();
+const mFolha = fis(0x355f28, { map: folhaT, alphaTest: .45, side: 2, roughness: .75 }), mTronco = fis(0x6b4a2e, { roughness: .9, bumpMap: tela(64, 256, (c) => { c.fillStyle = "#999"; c.fillRect(0, 0, 64, 256); for (let y = 0; y < 256; y += 10) { c.fillStyle = "#333"; c.fillRect(0, y, 64, 3); } }, false), bumpScale: 2 });
+const palmas = [];
+for (let k = 0; k < 7; k++) { const a = -1.05 + k * .35, r = sorteio(80 + k), alt = 2.2 + r() * 1.1, lean = .2 + r() * .35, g = new THREE.Group(); g.position.set(7.2 * .86 * Math.sin(a), -.06, 5.2 * .86 * Math.cos(a)); g.rotation.y = a - Math.PI / 2; gIlha.add(g);
+  const top = V(lean * alt * .55, alt, 0); malha(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(0, -.1, 0), V(lean * .1, alt * .35, 0), V(lean * .3 * alt, alt * .7, 0), top]), 30, .075, 10), mTronco, g);
+  const coroa = new THREE.Group(); coroa.position.copy(top); g.add(coroa); for (let i = 0; i < 10; i++) { const f = malha(frondG, mFolha, coroa); f.rotation.set(0, i * .628 + r() * .3, (r() - .5) * .5 + .1); f.scale.setScalar(.8 + r() * .4); }
+  for (let i = 0; i < 4; i++) malha(new THREE.SphereGeometry(.07, 12, 10), fis(0x3a2a14, { roughness: .6 }), coroa, Math.cos(i * 1.6) * .08, -.08, Math.sin(i * 1.6) * .08); palmas.push({ coroa, f: r() * 6 }); }
+const lSamoa = texto("SAMOA", 0xffd35c, .8, gIlha, 900, 1.8), lPac = texto("OCEANO PACÍFICO", 0xffe6b0, .3, gIlha, 800, 1.5);
+
+// ================= globo com a linha da data =================
+const RG = 1.6, ll = (la, lo, r = RG) => { const ph = (lo + 180) / 360 * Math.PI * 2, th = (90 - la) / 180 * Math.PI; return V(-r * Math.cos(ph) * Math.sin(th), r * Math.cos(th), r * Math.sin(ph) * Math.sin(th)); };
+const TERRA = [[134, -25, 18, 11], [146, -38, 5, 3], [175.5, -38.5, 2.2, 3.5], [170, -44.5, 2.5, 3.8], [144, -6, 8, 3], [115, -2, 11, 4], [114, 1, 4, 4], [122, 12, 2.5, 6], [105, 48, 48, 20], [110, 25, 13, 9], [78, 20, 8, 11], [138, 37, 3, 7], [143, 52, 4, 6], [-100, 48, 30, 17], [-152, 63, 13, 6], [-95, 20, 9, 6], [-85, 12, 5, 4], [-60, -12, 15, 18], [-68, -38, 7, 14], [178, -17.8, 1.4, 1.2], [-175.2, -21.2, .8, .8], [-157, 20.5, 2, 1.2], [45, 25, 15, 10], [20, 5, 22, 28], [15, 50, 20, 10], [-40, 72, 14, 8], [165.5, -21.3, 1, 2.5], [160, -9, 3, 1.6]];
+const terra = (lo, la) => TERRA.some(([x, y, rx, ry]) => { const dx = ((lo - x + 540) % 360) - 180; return (dx / rx) ** 2 + ((la - y) / ry) ** 2 < 1; });
+const mapaG = (emis) => tela(2048, 1024, (c, w, h) => { if (emis) { c.fillStyle = "#000"; c.fillRect(0, 0, w, h); } else { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#160812"); g.addColorStop(.5, "#2e0f1e"); g.addColorStop(1, "#160812"); c.fillStyle = g; c.fillRect(0, 0, w, h); c.strokeStyle = "rgba(255,211,92,.12)"; c.lineWidth = 1.5;
+    for (let lo = -180; lo <= 180; lo += 15) { const x = (lo + 180) / 360 * w; c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); } for (let la = -75; la <= 75; la += 15) { const y = (90 - la) / 180 * h; c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); } }
+  c.fillStyle = emis ? "#b87a18" : "#f2c050"; for (let la = -80; la <= 80; la += 1.1) { const cl = Math.max(.25, Math.cos(la * Math.PI / 180)); for (let lo = -180; lo < 180; lo += 1.1 / cl) if (terra(lo, la)) { c.beginPath(); c.ellipse((lo + 180) / 360 * w, (90 - la) / 180 * h, 2.4 / cl, 2.4, 0, 0, 7); c.fill(); } } });
+const globo = new THREE.Group(); gGlobo.add(globo);
+malha(new THREE.SphereGeometry(RG, 128, 96), fis(0xffffff, { map: mapaG(false), emissive: 0xffffff, emissiveMap: mapaG(true), emissiveIntensity: .9, roughness: .4, clearcoat: .8, clearcoatRoughness: .2 }), globo);
+const SOMA = { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor };
+globo.add(new THREE.Mesh(new THREE.SphereGeometry(RG * 1.08, 64, 48), new THREE.ShaderMaterial({ vertexShader: "varying vec3 n,vv;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);vv=normalize(-p.xyz);gl_Position=projectionMatrix*p;}", fragmentShader: "varying vec3 n,vv;void main(){float f=pow(1.-abs(dot(n,vv)),2.5);gl_FragColor=vec4(vec3(1.,.6,.25)*f*1.1,0.);}", ...SOMA })));
+let kLinha = -1; const linhaM = luzM(0xffc860, 3.5), linhaG = luzM(0xffa030, 1.2, { ...SOMA, opacity: .35 });
+const linha1 = malha(new THREE.BufferGeometry(), linhaM, globo, 0, 0, 0, false), linha2 = malha(new THREE.BufferGeometry(), linhaG, globo, 0, 0, 0, false);
+const fazLinha = (k) => { k = Math.round(k * 60) / 60; if (k === kLinha) return; kLinha = k; const pts = []; for (let la = 78; la >= -66; la -= 1.5) pts.push(ll(la, 180 + 15 * k * Math.exp(-(((la + 13) / 10) ** 2)), RG + .006)); const c = new THREE.CatmullRomCurve3(pts); linha1.geometry.dispose(); linha2.geometry.dispose(); linha1.geometry = new THREE.TubeGeometry(c, 160, .008, 8); linha2.geometry = new THREE.TubeGeometry(c, 160, .026, 8); };
+const SAM = [-13.8, -172.1], marca = malha(new THREE.SphereGeometry(.03, 20, 14), luzM(0xfff0c0, 4), globo, 0, 0, 0, false); marca.position.copy(ll(...SAM, RG + .005));
+const anel = malha(new THREE.RingGeometry(.036, .046, 48), luzM(0xffd35c, 3, { transparent: true, depthWrite: false, side: 2 }), globo, 0, 0, 0, false); anel.position.copy(ll(...SAM, RG + .004)); anel.lookAt(anel.position.clone().multiplyScalar(2));
+const CID = [[-33.9, 151.2], [-36.85, 174.76]], arcos = CID.map((b) => { const A = ll(...SAM), B = ll(...b), M = A.clone().add(B).multiplyScalar(.5).normalize().multiplyScalar(RG * 1.2); return malha(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(A, M, B), 64, .007, 8), luzM(0xffd35c, 3), globo, 0, 0, 0, false); });
+const cids = CID.map((b) => { const m = malha(new THREE.SphereGeometry(.022, 16, 12), luzM(0xffe6a0, 4), globo, 0, 0, 0, false); m.position.copy(ll(...b, RG + .004)); return m; });
+const lSam2 = texto("SAMOA", 0xffd35c, .13, globo, 900, 2); lSam2.position.copy(ll(-9.5, -165, RG + .08)); const lLinha = texto("LINHA DA DATA", 0xffd35c, .085, globo, 800, 1.8); lLinha.position.copy(ll(36, 171, RG + .08));
+
+// ================= relogio de bolso =================
+const rel = new THREE.Group(); rel.position.set(0, 1.25, 0); gRel.add(rel); const relC = new THREE.Group(); relC.rotation.set(-.08, .25, .05); rel.add(relC);
+{ const c = malha(new THREE.CylinderGeometry(.9, .9, .2, 128), OURO, relC); c.rotation.x = Math.PI / 2; for (const z of [.1, -.1]) malha(new THREE.TorusGeometry(.9, .05, 24, 128), OURO, relC, 0, 0, z);
+  malha(new THREE.TorusGeometry(.82, .03, 16, 128), OURO2, relC, 0, 0, .118); malha(new THREE.CylinderGeometry(.07, .07, .18, 32), OURO2, relC, 0, .98, 0);
+  malha(new THREE.CylinderGeometry(.11, .11, .12, 32), fis(0xffc23e, { metalness: 1, roughness: .35, bumpMap: tela(256, 32, (c) => { for (let x = 0; x < 256; x += 8) { c.fillStyle = "#fff"; c.fillRect(x, 0, 4, 32); } }, false), bumpScale: 2 }), relC, 0, 1.1, 0);
+  malha(new THREE.TorusGeometry(.2, .035, 16, 48), OURO, relC, 0, 1.36, 0);
+  const cur = new THREE.CatmullRomCurve3([V(0, 1.55, 0), V(-.45, 1.8, -.15), V(-1.3, 1.65, -.45), V(-2.6, 2.4, -.9)]); for (let i = 0; i < 48; i++) { const u = i / 47, p = cur.getPointAt(u), tn = cur.getTangentAt(u), l = malha(new THREE.TorusGeometry(.05, .014, 8, 20), OURO, relC, p.x, p.y, p.z); l.scale.set(1.5, 1, 1); l.quaternion.setFromUnitVectors(V(1, 0, 0), tn); if (i % 2) l.rotateX(Math.PI / 2); } }
+const faceP = (dia) => tela(1024, 1024, (c) => { c.translate(512, 512); const g = c.createRadialGradient(0, -40, 40, 0, 0, 512); g.addColorStop(0, "#fffaf0"); g.addColorStop(1, "#e6d2a8"); c.fillStyle = g; c.fillRect(-512, -512, 1024, 1024);
+  c.strokeStyle = "#3a0f14"; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, 440, 0, 7); c.stroke(); c.beginPath(); c.arc(0, 0, 400, 0, 7); c.stroke();
+  for (let i = 0; i < 60; i++) { const a = i * Math.PI / 30, L = i % 5 ? 435 : 440; c.lineWidth = i % 5 ? 3 : 8; c.beginPath(); c.moveTo(Math.sin(a) * 405, -Math.cos(a) * 405); c.lineTo(Math.sin(a) * L, -Math.cos(a) * L); c.stroke(); }
+  const ROM = ["XII", "I", "II", "III", "IIII", "V", "VI", "VII", "VIII", "IX", "X", "XI"]; c.fillStyle = "#3a0f14"; c.font = "800 84px Nunito"; c.textAlign = "center"; c.textBaseline = "middle";
+  ROM.forEach((s, h) => { if (h === 3 || h === 6) return; const a = h * Math.PI / 6; c.save(); c.translate(Math.sin(a) * 330, -Math.cos(a) * 330); c.rotate(a); c.fillText(s, 0, 0); c.restore(); });
+  c.fillStyle = "#fff"; c.strokeStyle = "#b8862a"; c.lineWidth = 8; c.fillRect(250, -50, 130, 100); c.strokeRect(250, -50, 130, 100); c.fillStyle = dia === 31 ? "#b8303a" : "#3a0f14"; c.font = "900 78px Nunito"; c.fillText(dia, 315, 4);
+  c.lineWidth = 3; c.strokeStyle = "#3a0f14"; c.beginPath(); c.arc(0, 220, 95, 0, 7); c.stroke(); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; c.beginPath(); c.moveTo(Math.sin(a) * 80, 220 - Math.cos(a) * 80); c.lineTo(Math.sin(a) * 92, 220 - Math.cos(a) * 92); c.stroke(); } c.font = "700 36px Nunito"; c.fillStyle = "#7a241d"; c.fillText("DEZ", 0, -175); });
+const face29 = faceP(29), face31 = faceP(31), faceM = fis(0xffffff, { map: face29, roughness: .3, clearcoat: 1, clearcoatRoughness: .02 }); malha(new THREE.CircleGeometry(.8, 96), faceM, relC, 0, 0, .101, false);
+const maoG = (L, w) => { const s = new THREE.Shape(); s.moveTo(-w * .6, -L * .18); s.lineTo(w * .6, -L * .18); s.lineTo(w, L * .55); s.lineTo(0, L); s.lineTo(-w, L * .55); s.closePath(); return new THREE.ExtrudeGeometry(s, { depth: .012, bevelEnabled: false }); };
+const mAzul = fis(0x1a1430, { metalness: .9, roughness: .2, clearcoat: 1 }), hH = malha(maoG(.42, .05), mAzul, relC, 0, 0, .12, false), hM = malha(maoG(.66, .035), mAzul, relC, 0, 0, .135, false), hS = malha(maoG(.13, .01), fis(0xb8303a, { roughness: .3 }), relC, 0, -.344, .113, false);
+malha(new THREE.CylinderGeometry(.04, .04, .05, 24), OURO, relC, 0, 0, .15).rotation.x = Math.PI / 2;
+
+// ================= calendario de dezembro com X =================
+const cX = document.createElement("canvas"); cX.width = 512; cX.height = 640; const tX = new THREE.CanvasTexture(cX); tX.colorSpace = THREE.SRGBColorSpace; tX.anisotropy = 8; let xU = -1;
+const pintaX = (n) => { if (n === xU) return; xU = n; const c = cX.getContext("2d"); c.fillStyle = "#fbf6ee"; c.fillRect(0, 0, 512, 640); c.fillStyle = "#7a241d"; c.fillRect(0, 0, 512, 150); c.fillStyle = "#ffd35c"; c.font = "900 62px Nunito"; c.textAlign = "center"; c.fillText("DEZEMBRO", 256, 84); c.font = "800 34px Nunito"; c.fillText("2026", 256, 130);
+  const x0 = 30, y0 = 170, w = 452, d = ["D", "S", "T", "Q", "Q", "S", "S"]; c.font = "800 30px Nunito"; for (let i = 0; i < 7; i++) { c.fillStyle = i ? "#5a3a3a" : "#b8303a"; c.fillText(d[i], x0 + (i + .5) * w / 7, y0 + 34); }
+  c.font = "800 40px Nunito"; for (let k = 1; k <= 31; k++) { const p = k + 1, i = p % 7, j = Math.floor(p / 7), cx = x0 + (i + .5) * w / 7, cy = y0 + 100 + j * 80; if (k === 31) { c.strokeStyle = "#e0a020"; c.lineWidth = 5; c.beginPath(); c.arc(cx, cy - 14, 31, 0, 7); c.stroke(); } c.fillStyle = i ? "#3a2a2a" : "#b8303a"; c.fillText(k, cx, cy);
+    if (k <= n) { const r = sorteio(k * 9); c.strokeStyle = "rgba(176,30,40,.92)"; c.lineWidth = 6; c.lineCap = "round"; c.beginPath(); c.moveTo(cx - 24 + r() * 6, cy - 42 + r() * 6); c.lineTo(cx + 24 - r() * 6, cy + 10 - r() * 6); c.moveTo(cx + 24 - r() * 6, cy - 42 + r() * 6); c.lineTo(cx - 24 + r() * 6, cy + 10 - r() * 6); c.stroke(); } }
+  tX.needsUpdate = true; }; pintaX(0);
+const calX = calendario(gCalX, tX, 1.5, 1.9);
+{ const c = new THREE.Group(); c.position.set(1.05, .03, .55); c.rotation.y = .5; gCalX.add(c); const b = malha(new THREE.CylinderGeometry(.03, .03, .55, 20), fis(0xb02a30, { roughness: .3, clearcoat: 1 }), c); b.rotation.z = Math.PI / 2; const p = malha(new THREE.ConeGeometry(.03, .07, 20), fis(0x2a0b10), c, -.31, 0, 0); p.rotation.z = Math.PI / 2; }
+
+// ================= folha de metas amassando =================
+const papelT = tela(768, 1024, (c) => { c.fillStyle = "#fbf8f0"; c.fillRect(0, 0, 768, 1024); c.strokeStyle = "rgba(90,130,190,.35)"; c.lineWidth = 2; for (let y = 170; y < 1000; y += 62) { c.beginPath(); c.moveTo(0, y); c.lineTo(768, y); c.stroke(); } c.strokeStyle = "rgba(200,60,60,.4)"; c.beginPath(); c.moveTo(96, 0); c.lineTo(96, 1024); c.stroke();
+  c.fillStyle = "#24244a"; c.font = "700 100px Caveat"; c.fillText("Metas 2026", 130, 135); c.font = "600 70px Caveat"; ["sair do aperto", "guardar dinheiro", "ter renda extra", "começar algo meu"].forEach((s, i) => { const y = 290 + i * 124; c.strokeStyle = "#24244a"; c.lineWidth = 4; c.strokeRect(130, y - 42, 42, 42); c.fillText(s, 200, y); });
+  c.fillStyle = "#a02830"; c.font = "700 84px Caveat"; c.save(); c.translate(150, 855); c.rotate(-.05); c.fillText("ano que vem", 0, 0); c.fillText("eu começo...", 40, 86); c.restore(); });
+const folG = new THREE.PlaneGeometry(1.2, 1.6, 48, 64), folB = folG.attributes.position.array.slice(), DIR = Array.from({ length: 8 }, (_, i) => { const r = sorteio(70 + i), a = r() * 6.28; return [Math.cos(a), Math.sin(a), 5 + r() * 9, r() * 6, .4 + r() * .6]; });
+let kAm = -1; const amassa = (k) => { k = Math.round(k * 200) / 200; if (k === kAm) return; kAm = k; const p = folG.attributes.position; for (let i = 0; i < p.count; i++) { const x = folB[i * 3], y = folB[i * 3 + 1]; let cr = 0; for (const [dx, dy, f, ph, a] of DIR) cr += a * (1 - Math.abs(Math.sin((dx * x + dy * y) * f + ph))); const s = 1 - .62 * k * (1 + .12 * Math.sin(x * 11 + y * 7)), xs = x * s, ys = y * s; p.setXYZ(i, xs, ys, k * (cr - 2.0) * .045 + Math.pow(k, 1.3) * (xs * xs + ys * ys) * 1.9 + k * .03); } p.needsUpdate = true; folG.computeVertexNormals(); };
+const metas = new THREE.Group(); gMetas.add(metas); { const m = malha(folG, fis(0xffffff, { map: papelT, roughness: .85, side: 2, flatShading: true }), metas); m.rotation.x = -Math.PI / 2; m.position.y = .006; }
+{ const c = new THREE.Group(); c.position.set(.85, .03, .15); c.rotation.y = -.7; gMetas.add(c); const b = malha(new THREE.CylinderGeometry(.028, .028, .6, 20), fis(0x24244a, { roughness: .25, clearcoat: 1 }), c); b.rotation.z = Math.PI / 2; malha(new THREE.CylinderGeometry(.03, .03, .1, 20), OURO, c, .25, 0, 0).rotation.z = Math.PI / 2; const p = malha(new THREE.ConeGeometry(.028, .08, 20), OURO2, c, -.34, 0, 0); p.rotation.z = Math.PI / 2; }
+
+// ================= o 31 aceso =================
+const g31T = new THREE.Group(); g31.add(g31T); g31.position.copy(fol.position); g31.rotation.copy(fol.rotation); g31T.rotation.x = -.14;
+const OURO31 = OURO.clone(); OURO31.emissive = new THREE.Color(0xffa020); OURO31.emissiveIntensity = .3;
+const n31 = new THREE.Group(); g31T.add(n31); { const g = tg("31", .4); g.computeBoundingBox(); const b = g.boundingBox; g.translate(-(b.min.x + b.max.x) / 2, -(b.min.y + b.max.y) / 2, 0); malha(g, [OURO31, OURO2], n31); }
+const luz31 = new THREE.PointLight(0xffc060, 0, 4, 1.6); g31T.add(luz31);
+const luzT = new THREE.PointLight(0xffe0a0, 0, 9, 1.5); gTicket.add(luzT);
+const moedasT = (t, t0) => { let i = 0; pilhasM.forEach(([x, z], p) => { const n = t0 == null ? 0 : Math.floor(16 * ease(t, t0 + p * .15, t0 + 1.15 + p * .15)); for (let k = 0; k < 16; k++, i++) poeI(moT, i, x + Math.sin(k * 2.3 + p) * .008, .011 + k * .0225, z + Math.cos(k * 1.7) * .008, 0, k, 0, k < n ? 1 : .0001); }); moT.instanceMatrix.needsUpdate = true; };
+[38.8, 39.05, 39.3, 39.55, 39.75, 39.95].forEach((t, i) => ITG[i].ti = t); [47.6, 48.2, 48.8, 49.4].forEach((t, i) => pecas[i].ti = t);
+
+// ================= tomadas =================
+const T_ = [];
+// 1. despertador 23:59 -> folhinha no dia 29
+T_.push({ ini: 0, fim: 3.45, grupos: [gNoite, gMesa, gPo], ...NOITE(), sb: 2.5,
+  estado: (t) => { pags.forEach((p) => arranca(p, -1)); pags[2].userData.m.material.map = pagT[2]; const f = t % 1; hora(11, 59, 48 + Math.floor(t) + suave(f, 0, .08)); despC.rotation.z = 0; despC.position.y = .52; martelo.rotation.z = 0; po(t, V(0, .8, .4), V(3, 1.6, 2), .02, .35); },
+  cam: (t) => { const k = suave(t, .7, 3.35), pos = lerp3([-.2, .6, 1.75], [.22, .82, 2.75], k).add(treme(t, .006)), alvo = lerp3([-.74, .52, .31], [.33, .64, .05], k); return camF(pos, alvo, 38, mix(.035, .06, k), mix(.05, 0, k)); } });
+// 2. arranca o 29 e o 30, sobra o 31; despertador toca
+T_.push({ ini: 3.45, fim: 6.06, grupos: [gNoite, gMesa, gPo], ...NOITE(), sb: 2.5,
+  estado: (t) => { arranca(pags[0], t - 4.12, 1); arranca(pags[1], t - 4.5, 2); arranca(pags[2], -1); pags[2].userData.m.material.map = pagT[2]; const ring = suave(t, 4.3, 4.38) * (1 - suave(t, 5.6, 5.95)); hora(6, 0, Math.floor(t)); despC.rotation.z = Math.sin(t * 95) * .04 * ring; despC.position.y = .52 + Math.abs(Math.sin(t * 47)) * .012 * ring; martelo.rotation.z = Math.sin(t * 150) * .45 * ring; po(t, V(.3, .9, .4), V(3, 2, 2), .02, .4); },
+  cam: (t) => { const k = suave(t, 3.45, 6.1), pos = lerp3([-.35, .95, 3.0], [-.05, .8, 2.65], k).add(treme(t, .008 + .01 * suave(t, 4.3, 4.4) * (1 - suave(t, 5.5, 6)))); return camF(pos, V(.22, .64, .05), 38, .06, mix(-.03, .01, k)); } });
+// 3. a folha do dia 30 se desfaz no ar
+T_.push({ ini: 6.06, fim: 8.29, grupos: [gF30, gPo], ...NOITE({ fundo: { c1: 0x2a0e1c, c2: 0x050207, c3: 0x1a0a14, p: [.5, .5] } }), sb: 2, brilho: 1.3,
+  estado: (t) => { const d = t - 6.06, q = suave(t, 6.85, 7.95), th = .001 + .999 * q; p30.position.set(Math.sin(t * .8) * .04, 1.0 + d * .04, 0); p30.rotation.set(-.25 + Math.sin(t * .7) * .12, -.55 + d * .3, .12 + Math.sin(t * .5) * .08); m30.material.alphaTest = th; b30.material.alphaTest = Math.max(.001, th - .06); p30.visible = q < .999; po(t, V(0, 1, 0), V(1.8, 1.8, 1.2), .025 + .02 * q, .25 + .6 * q); },
+  cam: (t) => { const k = suave(t, 6.06, 8.3), pos = lerp3([.25, 1.1, 2.6], [.05, 1.02, 2.1], k).add(treme(t, .006)); return camF(pos, V(0, 1.0, 0), 38, .05, mix(.04, -.02, k)); } });
+// 4. ilha no Pacifico ao por do sol
+T_.push({ ini: 8.29, fim: 10.55, grupos: [gIlha], fundo: "ceu", vento: (t) => new THREE.Vector2(t * 3, t), topo: -3000, env: K.envCeu(SOLD), envF: 1, sol: { dir: SOLD, cor: 0xff9a55, f: 2.4, macia: 2 }, contra: { dir: V(.4, .5, 1), cor: 0x8a90c8, f: .45 }, sb: 10, borraFundo: 1.5, brilho: 1.1, n: 20, fog: new THREE.FogExp2(0xd9946a, .0055),
+  estado: (t) => { ondaT.offset.set(t * .004, t * .012); palmas.forEach((p) => p.coroa.rotation.z = Math.sin(t * 1.2 + p.f) * .05); const c = T_[3].cam(t); lSamoa.position.copy(hud(c, 0, .3, 14)); lSamoa.lookAt(c.pos); lSamoa.material.opacity = suave(t, 8.55, 8.85); lPac.position.copy(hud(c, 0, .17, 14)); lPac.lookAt(c.pos); lPac.material.opacity = suave(t, 9.65, 9.95); },
+  cam: (t) => { const k = suave(t, 8.0, 10.8), pos = lerp3([8, 3.4, 46], [3, 2.5, 33], k).add(treme(t, .03)); return camF(pos, lerp3([-.5, 2.4, 0], [-.3, 2.0, 0], k), 36, .02, mix(.03, -.01, k)); } });
+// 5. globo: a linha da data passa pro outro lado da ilha
+T_.push({ ini: 10.55, fim: 15.78, grupos: [gGlobo, gPo], ...NOITE({ fundo: { c1: 0x2a0c1a, c2: 0x050207, c3: 0x1a0812, p: [.5, .5] }, sol: { dir: V(-.6, .5, .7), cor: 0xffe6cc, f: 2.2, macia: 2 } }), sb: 3, brilho: 1.2, n: 24,
+  porQuadro: (t) => fazLinha(ease(t, 10.75, 11.45)),
+  estado: (t) => { globo.rotation.set(-.32, Math.PI / 2 + .06 - (t - 10.55) * .025, 0); const pulso = 1 + 1.2 * Math.exp(-Math.pow((t - 11.95) / .25, 2)); linhaM.color.setRGB(3.5 * pulso, 2.6 * pulso, 1.2 * pulso); linhaG.opacity = .3 * pulso;
+    marca.scale.setScalar(1 + .3 * Math.sin(t * 6)); const f = (t * 1.2) % 1; anel.scale.setScalar(1 + f * 2.5); anel.material.opacity = 1 - f; const c = T_[4].cam(t); lSam2.lookAt(c.pos); lSam2.material.opacity = suave(t, 10.7, 10.95); lLinha.lookAt(c.pos); lLinha.material.opacity = suave(t, 11.8, 12.05);
+    arcos.forEach((a, i) => { const k = ease(t, 13.85 + i * .25, 14.6 + i * .25); a.geometry.setDrawRange(0, Math.floor(k * 64) * 48); a.visible = k > 0; cids[i].visible = k > .97; }); po(t, V(0, 0, 0), V(6, 7, 4), .04, .35); },
+  cam: (t) => { const k = suave(t, 10.4, 15.9), pos = lerp3([0, .2, 9.2], [-.1, -.35, 4.9], k).add(treme(t, .012)); return camF(pos, lerp3([0, 0, 0], [-.25, -.15, 0], k), 40, mix(.05, .07, k), mix(.04, -.02, k)); } });
+// 6. relogio de bolso: perderam um dia
+T_.push({ ini: 15.78, fim: 18.36, grupos: [gRel, gPo], ...FRIO({ fundo: { c1: 0x4a1620, c2: 0x0a0306, c3: 0x2a0a10, p: [.5, .5] } }), sb: 3, brilho: 1.2,
+  estado: (t) => { const s = ease(t, 16.0, 17.2); hM.rotation.z = -(10 / 60 + 24 * s) * Math.PI * 2; hH.rotation.z = -((10 + 10 / 60) / 12 + 2 * s) * Math.PI * 2; hS.rotation.z = -(Math.floor(t) + 1800 * s) * Math.PI / 30; faceM.map = s > .985 ? face31 : face29; po(t, V(0, 1.3, 0), V(3.5, 3.5, 2), .03, .4); },
+  cam: (t) => { const k = suave(t, 15.6, 18.5), a = mix(-.5, .45, k), r = 4.7, pos = V(Math.sin(a) * r, 1.6 + .1 * Math.sin(t), Math.cos(a) * r).add(treme(t, .012)); return camF(pos, V(0, 1.45, 0), 38, .07, mix(.05, -.04, k), pos.distanceTo(V(0, 1.25, 0))); } });
+// 7. calendario de dezembro: os dias riscados
+T_.push({ ini: 18.36, fim: 22.7, grupos: [gCalX, gMesa, gPo], ...FRIO({ exp: .95 }), sb: 3, n: 26,
+  porQuadro: (t) => pintaX(Math.floor(30 * Math.pow(clamp((t - 18.7) / 2.3), .85) + 1e-4)),
+  estado: (t) => po(t, V(0, 1, .4), V(4, 2, 3), .03, .35),
+  cam: (t) => { const a = suave(t, 18.36, 21.0), b = suave(t, 20.9, 22.9), pos = lerp3([.5, 1.2, 1.75], [.15, 1.05, 1.9], a).lerp(V(-1.1, 1.9, 5.8), b).add(treme(t, .008)), alvo = lerp3([.15, .95, 0], [0, .9, 0], a).lerp(V(0, .75, 0), b); return camF(pos, alvo, 40, mix(.05, .07, b), mix(.04, -.01, a)); } });
+// 8. folha de metas amassando
+T_.push({ ini: 22.7, fim: 27.25, grupos: [gMetas, gMesa, gPo], ...FRIO({ exp: .95 }), sb: 2.5, n: 24,
+  porQuadro: (t) => amassa(ease(t, 25.2, 26.35)),
+  estado: (t) => { const k = ease(t, 25.2, 26.35); metas.position.set(0, Math.sin(clamp((t - 25.2) / 1.4) * Math.PI) * .12, 0); metas.rotation.y = k * .4; po(t, V(0, .5, 0), V(3, 1.5, 2), .02, .35); },
+  cam: (t) => { const a = suave(t, 22.5, 25.3), b = suave(t, 25.1, 27.4), pos = lerp3([-.15, 2.6, 1.5], [.1, 2.4, 1.4], a).lerp(V(.2, 1.3, 1.65), b).add(treme(t, .006)), alvo = lerp3([0, 0, -.1], [.03, 0, .0], a).lerp(V(0, .15, 0), b); return camF(pos, alvo, 40, mix(.04, .06, b), mix(.04, -.02, a)); } });
+// 9. hoje e dia 31: o numero acende e a camera muda de lado
+T_.push({ ini: 27.25, fim: 31.0, grupos: [gNoite, g31, gMesa, gPo], ...NOITE({ contra: { dir: V(.8, .5, -.6), cor: 0xffb070, f: 1.5 } }), sb: 2.5, brilho: 1.3, flash: (t) => .12 * (suave(t, 28.25, 28.3) - suave(t, 28.3, 28.8)),
+  estado: (t) => { arranca(pags[0], 99); arranca(pags[1], 99); arranca(pags[2], -1); pags[2].userData.m.material.map = pag31v; hora(7, 0, 0); despC.rotation.z = 0; martelo.rotation.z = 0; despC.position.y = .52;
+    const k = ease(t, 27.75, 28.6); n31.position.set(0, mix(.6, .66, k), mix(.06, .3, k) + Math.sin(t * 1.5) * .01); n31.scale.setScalar(mix(.8, 1, k)); n31.rotation.set(0, Math.sin(t * .8) * .08, 0); OURO31.emissiveIntensity = (.3 + .2 * Math.sin(t * 4)) * k; luz31.intensity = 5 * k; luz31.position.set(0, .75, .8); po(t, V(.35, .8, .4), V(2.5, 1.8, 2), .02, .3 + .4 * k); },
+  cam: (t) => { const m = suave(t, 29.4, 31.2), a = mix(-.5, .3, m), z = suave(t, 27.25, 29.4), r = mix(3.0, 2.6, z), c0 = V(.33, .66, .1), pos = V(c0.x + Math.sin(a) * r, .85 + .1 * z, c0.z + Math.cos(a) * r).add(treme(t, .008)); return camF(pos, c0, 38, .06, mix(.03, -.03, m)); } });
+// 10. luz quente: profissao nova em casa (a luminaria acende)
+{ const lig = (t) => suave(t, 31.1, 31.3);
+  T_.push({ ini: 31.0, fim: 34.85, grupos: [gMesa, gTrab, gPo], ...QUENTE(), get exp() { return mix(.55, 1, lig(TT.t)); }, get envF() { return mix(.4, 1, lig(TT.t)); }, sb: 3, n: 24, flash: (t) => .1 * (suave(t, 31.12, 31.17) - suave(t, 31.17, 31.6)),
+    estado: (t) => { luzL.intensity = 9 * lig(t); moedasT(t, null); po(t, V(0, .8, 0), V(4, 2, 3), .03, .5 * lig(t)); },
+    cam: (t) => { const k = suave(t, 30.9, 35.0), pos = lerp3([-1.5, 2.7, 3.0], [-.4, 2.2, 2.75], k).add(treme(t, .01)); return camF(pos, lerp3([-.3, .1, 0], [.1, .1, 0], k), 40, .06, mix(-.04, .03, k)); } }); }
+// 11. ganhou dinheiro: moedas empilhando
+T_.push({ ini: 34.85, fim: 38.7, grupos: [gMesa, gTrab, gPo], ...QUENTE(), sb: 3, n: 24,
+  estado: (t) => { luzL.intensity = 9; moedasT(t, 35.3); po(t, V(.6, .6, .3), V(3, 1.5, 2), .025, .5); },
+  cam: (t) => { const k = suave(t, 34.7, 38.9), pos = lerp3([1.75, .85, 1.6], [.45, 1.75, 2.6], k).add(treme(t, .01)); return camF(pos, lerp3([.85, .22, .3], [.15, .12, .05], k), 40, mix(.04, .06, k), mix(.05, -.01, k)); } });
+// 12. ima de geladeira
+T_.push({ ini: 38.7, fim: 40.75, grupos: [gGel, gChao, gPo], ...QUENTE({ sol: { dir: V(-.5, .7, .9), cor: 0xffd09a, f: 2.6, macia: 3 } }), sb: 3, n: 20,
+  estado: (t) => { ITG.forEach(({ g, x, y, r, ti }) => { const k = ease(t, ti, ti + .32), b = Math.sin(clamp((t - ti - .32) / .25) * Math.PI) * .03; g.visible = t > ti - .05; g.position.set(x + (1 - k) * .5, y + (1 - k) * .2, .02 + (1 - k) * 1.8 + b); g.rotation.set((1 - k) * -.5, (1 - k) * .6, r + (1 - k) * .4); }); po(t, V(0, 1.6, 1.2), V(4, 3, 2), .03, .45); },
+  cam: (t) => { const k = suave(t, 38.6, 40.9), pos = lerp3([1.3, 1.75, 5.0], [.4, 1.6, 4.5], k).add(treme(t, .01)); return camF(pos, lerp3([0, 1.55, 0], [-.05, 1.5, 0], k), 40, .05, mix(.04, -.01, k)); } });
+// 13. calendario com foto + presente
+T_.push({ ini: 40.75, fim: 42.85, grupos: [gMesa, gCalPres, gPo], ...QUENTE(), sb: 2.5,
+  estado: (t) => { const c = ease(t, 40.8, 41.2); cal3.g.position.y = 1.3 * (1 - c) + Math.sin(clamp((t - 41.2) / .2) * Math.PI) * .02; pres.scale.setScalar(Math.max(pop(t, 41.85, .45), 1e-3)); po(t, V(0, .9, 0), V(4, 2, 3), .03, .5); },
+  cam: (t) => { const k = suave(t, 40.6, 43.0), pos = lerp3([-.5, 1.3, 5.8], [.3, 1.45, 5.3], k).add(treme(t, .01)); return camF(pos, V(-.05, .6, 0), 40, .06, mix(-.03, .02, k)); } });
+// 14. caixa abrindo: preparei essa oportunidade
+T_.push({ ini: 42.85, fim: 47.5, grupos: [gMesa, gCaixa, gPo], ...QUENTE(), sb: 2.5, brilho: 1.25, n: 20,
+  estado: (t) => { const k = ease(t, 45.2, 46.15), s = Math.sin(clamp((t - 45.2) / .95) * Math.PI); tampa.position.set(0, cxH + k * .55, -k * 1.25); tampa.rotation.x = -k * .75 + s * .1; luzC.intensity = 9 * suave(t, 45.25, 45.85); raios.material.opacity = .08 * suave(t, 45.35, 46.25); po(t, V(0, cxH + .4 + suave(t, 45.35, 47.5) * .6, 0), V(1.6, 1.4, 1.2), .03, .25 + .45 * suave(t, 45.25, 45.85)); },
+  cam: (t) => { const k = suave(t, 42.7, 47.6), pos = lerp3([1.6, 1.9, 6.2], [0, 2.7, 5.2], k).add(treme(t, .01)); return camF(pos, lerp3([0, .4, 0], [0, .75, -.3], k), 40, .06, mix(.04, 0, k)); } });
+// 15. pecas do kit pousando: mesmo sem nunca ter feito
+{ const tx = (t) => t < 48.0 ? -1.6 : t < 48.6 ? mix(-1.6, -.45, suave(t, 48.0, 48.45)) : t < 49.2 ? mix(-.45, .7, suave(t, 48.6, 49.05)) : mix(.7, 1.75, suave(t, 49.2, 49.65));
+  T_.push({ ini: 47.5, fim: 50.3, grupos: [gMesa, gKit, gPo], ...QUENTE(), sb: 4, n: 24,
+    estado: (t) => { pecas.forEach(({ g, x, z, r, ti }) => { const d = t - ti, k = ease(t, ti, ti + .42), b = Math.max(0, Math.sin(clamp((d - .42) / .22) * Math.PI)) * .04; g.visible = d > -.02; g.position.set(x, (1 - k) * 1.6 + b, z - (1 - k) * .3); g.rotation.set((1 - k) * .7, r + (1 - k) * .5, (1 - k) * -.3); }); po(t, V(tx(t), .7, 0), V(3, 1.6, 2), .025, .45); },
+    cam: (t) => { const x = tx(t), w = suave(t, 49.7, 50.4), pos = V(x - .35, 1.85, 2.2).lerp(V(.1, 4.1, 5.4), w).add(treme(t, .01)), alvo = V(x, .05, .02).lerp(V(.05, .1, 0), w); return camF(pos, alvo, 40, .05, .02 * (1 - w)); } }); }
+// 16. o bilhete: Passe da Virada
+const QT = (o = {}) => QUENTE({ fundo: { c1: 0x7a3414, c2: 0x160605, c3: 0x5a1a10, p: [.5, .5] }, sol: { dir: V(-.5, .7, .9), cor: 0xffd49a, f: 2.6, macia: 3 }, ...o });
+T_.push({ ini: 50.3, fim: 54.2, grupos: [gTicket, gPo], ...QT(), sb: 3, brilho: 1.25,
+  estado: (t) => { const k = ease(t, 50.3, 51.5); ticket.position.set(0, mix(-.5, 0, k) + Math.sin(t * 1.3) * .04, 0); ticket.rotation.set(mix(.5, -.06, k) + Math.sin(t * .9) * .03, mix(-1.2, .1, k) + Math.sin(t * .6) * .1 - .2 * suave(t, 53.0, 54.2), mix(.2, .02, k)); ticket.scale.setScalar(1); lEnc.visible = false; luzT.intensity = 0; po(t, V(0, 0, -1), V(9, 9, 5), .09, .6); },
+  cam: (t) => { const k = suave(t, 50.1, 54.4), pos = lerp3([1.6, .9, 13.8], [-.5, .1, 12.6], k).add(treme(t, .015)); return camF(pos, V(0, -.15, 0), 45, .06, mix(.05, -.02, k)); } });
+// 17. ultima oportunidade: encerra hoje
+T_.push({ ini: 54.2, fim: 57.35, grupos: [gTicket, gPo], ...QT({ sol: { dir: V(.5, .6, .9), cor: 0xffd49a, f: 2.3, macia: 3 } }), sb: 3, brilho: 1.3,
+  estado: (t) => { ticket.position.set(0, .25 + Math.sin(t * 1.3) * .03, 0); ticket.rotation.set(-.1 + Math.sin(t * .9) * .02, -.32 + .2 * suave(t, 54.2, 57.4), .03); ticket.scale.setScalar(1); luzT.intensity = 7; luzT.position.set(mix(-4.5, 4.5, clamp((t - 54.3) / 2.8)), 1.0, 2.2);
+    lEnc.visible = true; lEnc.position.set(0, -1.75, .25); lEnc.material.opacity = suave(t, 56.15, 56.45); lEnc.scale.setScalar(.9 + .1 * ease(t, 56.15, 56.55)); po(t, V(0, 0, -1), V(9, 9, 5), .09, .6); },
+  cam: (t) => { const k = suave(t, 54.0, 57.5), pos = lerp3([-1.8, -1.3, 12.2], [.6, -.5, 11.6], k).add(treme(t, .012)); return camF(pos, V(0, -.35, 0), 45, .06, mix(-.04, .02, k)); } });
+// 18. COMENTA 2027
+T_.push({ ini: 57.35, fim: 99, grupos: [gTicket, gBalao, gPo], ...QT({ sol: { dir: V(-.4, .7, .9), cor: 0xffd49a, f: 2.6, macia: 3 } }), sb: 4, brilho: 1.35, flash: (t) => .18 * (suave(t, 57.45, 57.5) - suave(t, 57.5, 57.9)),
+  estado: (t) => { ticket.position.set(0, -2.05 + Math.sin(t * 1.3) * .03, -.4); ticket.rotation.set(-.12, .12 + Math.sin(t * .6) * .06, .04); ticket.scale.setScalar(.82); lEnc.visible = false; luzT.intensity = 0; const p = pop(t, 57.45, .5); balao.scale.setScalar(Math.max(p, .001)); balao.position.set(-.05, 1.0 + Math.sin(t * 1.6) * .05, .3); balao.rotation.set(Math.sin(t * 1.1) * .03, -.08 + Math.sin(t * .7) * .05, .02);
+    const g = 1.9 + .35 * Math.sin(t * 5); lCom.material.color.setRGB(1.0 * g, .83 * g, .36 * g); l27.material.color.setRGB(1.0 * (g + .3), .9 * (g + .3), .63 * (g + .3)); po(t, V(0, 0, -1), V(9, 9, 5), .09, .65); },
+  cam: (t) => { const k = suave(t, 57.2, 60.6), pos = lerp3([.6, -.2, 13.8], [-.2, -.35, 12.6], k).add(treme(t, .012)); return camF(pos, V(0, -.35, 0), 45, .055, mix(.03, -.01, k)); } });
+
+const leg = document.getElementById("leg"), legenda = legendador(leg, [
+  "Há *15 anos,* | um país inteiro / foi dormir no dia *29* | de dezembro / e acordou no dia *31.*",
+  "O dia *30* / *nunca existiu.*",
+  "Foi em *Samoa,* | uma ilha / no *Pacífico,* | que mudou de lado / na *linha da data* | pra ficar / no mesmo dia | dos países com quem / fazia *negócio.*",
+  "Eles *perderam* / *um dia,* | mas *mudaram* / *de lado.*",
+  "E você, | quantos *dias perdeu* / esse ano | e continua / no *mesmo lugar?*",
+  "Com o mesmo *aperto,* | a mesma *promessa* | e o mesmo / *ano que vem* | eu começo.",
+  "Hoje é *dia 31,* | e ainda dá tempo / de *mudar de lado.*",
+  "Muita gente / mudou em *2026,* | se descobriu / numa *profissão nova* | e ganhou *dinheiro* / com ela: | fazer *personalizados* / em casa.",
+  "É a foto que vira / *ímã de geladeira,* | vira *calendário,* / vira *presente.*",
+  "Por isso eu preparei / essa *oportunidade,* | e separei *tudo* / que você precisa | pra começar, | mesmo sem *nunca* / ter feito | nada parecido.",
+  "Esse é o / *Passe da Virada,* | o seu *bilhete* / pro *outro lado.*",
+  "É a *última* / *oportunidade* do ano, | e *encerra hoje.* | *Comenta 2027* / que eu te ensino."], TEMPOS.cenas);
+window.renderFrame = (t) => { const tm = T_.find((x) => t >= x.ini && t < x.fim) || T_[T_.length - 1]; TT.t = t; K.cena.fog = tm.fog || null; const s = tm.sb || 7, sc = SOL.shadow.camera; sc.left = sc.bottom = -s; sc.right = sc.top = s; sc.updateProjectionMatrix(); if (tm.grupos.includes(gChao)) chaoM.color.set(tm.env === envQ ? 0x2a0e0a : 0x1c080c); K.quadro(t, tm); legenda(t); };
+window.pronto = true;
+</script></body></html>
