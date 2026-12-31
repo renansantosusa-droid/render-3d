@@ -1190,7 +1190,7 @@ const kB = inst(new RoundedBoxGeometry(.5, .13, .24, 2, .045), fis(0xffffff, { m
 const corK = [0x8a1c22, 0xf2b632, 0xf3f1ec, 0x2b2d33, 0x1f3a6a, 0x6a0f18, 0xc9ccd2]; casaP.forEach((c, i) => kB.setColorAt(i, new THREE.Color(corK[(i * 3 + (i >> 2)) % 7])));
 const lotes = new THREE.Group(); gBairro.add(lotes); for (const x of [-.75, .75]) { const m = malha(new THREE.RingGeometry(.62, .66, 4, 1), luzM(0xffd35c, 2, { transparent: true, depthWrite: false }), lotes, x, .005, .75, false); m.rotation.set(-Math.PI / 2, 0, Math.PI / 4); m.scale.set(1, .85, 1); }
 const lVoce = texto("VOCÊ", 0xffd35c, .22, gBairro, 900, 1.5), lMae = texto("MÃE", 0xffd35c, .22, gBairro, 900, 1.5);
-const rot950 = placa(1024, 220, 1.1, 0xffd35c, 1.6); gBairro.add(rot950);
+const rot950 = placa(1024, 220, .78, 0xffd35c, 1.6); gBairro.add(rot950);
 function bairro(t, fC, fK = () => 0, janela = 1.6) {
   casaP.forEach((c, i) => { const k = fC(c, i), s = c.s * k, h = c.h * k; poeI(cB, i, c.x, .31 * h, c.z, 0, 0, 0, s, h, s); poeI(cR, i, c.x, .62 * h, c.z, 0, 0, 0, s, h * (.9 + .2 * ((i * 13) % 3) / 2), s); poeI(cP, i, c.x - .22 * s, .17 * h, c.z + .36 * s + .005, 0, 0, 0, s, h, s); poeI(cW, i, c.x + .2 * s, .38 * h, c.z + .36 * s + .005, 0, 0, 0, s, h, s); poeI(cCh, i, c.x + .25 * s, .82 * h, c.z - .12 * s, 0, 0, 0, k, k, k);
     const q = fK(c, i), dx = typeof q === "object" ? q.dx : 0, kk = typeof q === "object" ? q.k : q, x = c.x + .2 + dx, z = c.z + .66; poeI(kB, i, x, .115, z, 0, 0, 0, kk); poeI(kC, i, x - .02 * kk, .215, z, 0, 0, 0, kk); for (let w = 0; w < 4; w++) poeI(kW, i * 4 + w, x + (w & 1 ? .16 : -.16) * kk, .055, z + (w & 2 ? .115 : -.115) * kk, Math.PI / 2, 0, 0, kk); });
@@ -1221,7 +1221,7 @@ const grade = (c, x, y, w, h, ano) => { c.fillStyle = "#3a0f14"; c.font = `800 $
 const cAno = document.createElement("canvas"); cAno.width = 512; cAno.height = 640; const tAno = new THREE.CanvasTexture(cAno); tAno.colorSpace = THREE.SRGBColorSpace; let anoU = 0;
 const pintaAno = (a) => { if (a === anoU) return; anoU = a; const c = cAno.getContext("2d"); c.fillStyle = "#fbf6ee"; c.fillRect(0, 0, 512, 640); c.fillStyle = "#7a241d"; c.fillRect(0, 0, 512, 150); c.fillStyle = "#ffd35c"; c.font = "900 66px Nunito"; c.textAlign = "center"; c.fillText("JANEIRO", 256, 100); c.fillStyle = "#3a0f14"; c.font = "900 176px Nunito"; c.fillText(a, 256, 360); grade(c, 50, 400, 412, 230); tAno.needsUpdate = true; }; pintaAno(2027);
 const folhaTex = tela(512, 640, (c) => { c.fillStyle = "#fbf6ee"; c.fillRect(0, 0, 512, 640); c.fillStyle = "#7a241d"; c.fillRect(0, 0, 512, 150); c.fillStyle = "#ffd35c"; c.font = "900 66px Nunito"; c.textAlign = "center"; c.fillText("DEZEMBRO", 256, 100); grade(c, 40, 200, 432, 420); });
-const cal1 = calendario(gCal, tAno, 1.5, 1.9); const fPag = Array.from({ length: 14 }, (_, k) => { const m = malha(new THREE.PlaneGeometry(1.42, 1.77), fis(0xffffff, { map: folhaTex, roughness: .7, side: 2 }), gCal, 0, 0, 0, false); m.userData = { ti: 27.35 + 2.3 * Math.pow(k / 14, .75), vx: (rnd() - .5) * 2.4, f: rnd() * 6 }; return m; });
+const cal1 = calendario(gCal, tAno, 1.5, 1.9); const fPag = Array.from({ length: 14 }, (_, k) => { const m = malha(new THREE.PlaneGeometry(1.42, 1.77), fis(0xffffff, { map: folhaTex, roughness: .7, side: 2 }), gCal, 0, 0, 0, false); m.userData = { ti: 27.3 + 1.9 * Math.pow(k / 14, .75), vx: (rnd() - .5) * 2.4, f: rnd() * 6 }; return m; });
 const lAnos = texto("250 ANOS", 0xffd35c, .55, gCal, 900, 1.6);
 const ano27 = tela(512, 640, (c) => { c.fillStyle = "#fbf6ee"; c.fillRect(0, 0, 512, 640); c.fillStyle = "#7a241d"; c.fillRect(0, 0, 512, 150); c.fillStyle = "#ffd35c"; c.font = "900 66px Nunito"; c.textAlign = "center"; c.fillText("JANEIRO", 256, 100); c.fillStyle = "#3a0f14"; c.font = "900 176px Nunito"; c.fillText("2027", 256, 360); grade(c, 50, 400, 412, 230); });
 const cal2 = calendario(gCal2, ano27, .95, 1.2);
@@ -1231,7 +1231,7 @@ const fotoCal = (v, mes = "JANEIRO 2027") => tela(512, 680, (c) => { c.fillStyle
 const MAR = []; for (let j = -34; j <= 34; j++) for (let i = -34; i <= 34; i++) { const x = (i + (j & 1) * .5) * 1.02, z = j * .884; if (Math.hypot(x, z) < 30 && !(i === 0 && j === 0)) MAR.push([x, z]); }
 const mar = inst(new THREE.SphereGeometry(.5, 22, 14), fis(0xffffff, { metalness: .55, roughness: .22, clearcoat: .8 }), MAR.length, gMar);
 MAR.forEach(([x, z], i) => { const r = sorteio(i + 3); poeI(mar, i, x, .5 + (r() - .5) * .08, z, r() * 6, r() * 6, 0, 1); const c = new THREE.Color().setHSL(.03 + r() * .05, .25 + r() * .2, .32 + r() * .22); mar.setColorAt(i, c); });
-const heroi = malha(new THREE.SphereGeometry(.5, 48, 32), fis(0xffffff, { map: bolaTex(27)[0], metalnessMap: bolaTex(27)[1], metalness: 1, roughness: .14, clearcoat: 1, emissive: 0xffa020, emissiveIntensity: .25 }), gMar, 0, .62, 0);
+const heroi = malha(new THREE.SphereGeometry(.5, 48, 32), fis(0xffffff, { map: bolaTex(27)[0], metalnessMap: bolaTex(27)[1], metalness: 1, roughness: .14, clearcoat: 1, emissive: 0xffa020, emissiveIntensity: .55 }), gMar, 0, .62, 0);
 const luzH = new THREE.PointLight(0xffc860, 6, 6, 2); luzH.position.set(0, 1.6, .6); gMar.add(luzH); const lChance = texto("1 EM 50 MILHÕES", 0xffd35c, .3, gMar, 900, 1.6);
 malha(new THREE.PlaneGeometry(200, 200), fis(0x12060a, { roughness: .6 }), gMar, 0, 0, 0).rotation.x = -Math.PI / 2;
 
@@ -1247,7 +1247,7 @@ malha(new RoundedBoxGeometry(.7, 1.08, .03, 3, .012), OURO, gParede, 0, 1.55, .0
 malha(new RoundedBoxGeometry(.32, .54, .04, 3, .015), fis(0xdcd3c4, { roughness: .4 }), gParede, 0, 1.55, .075);
 const tecla = new THREE.Group(); tecla.position.set(0, 1.55, .1); gParede.add(tecla); malha(new RoundedBoxGeometry(.26, .48, .07, 4, .022), fis(0xf6f0e6, { roughness: .25, clearcoat: 1 }), tecla, 0, 0, 0);
 const ponto = malha(new THREE.CircleGeometry(.022, 20), new THREE.MeshBasicMaterial({ color: 0x331a10 }), tecla, 0, .16, .0365, false);
-const luzS = new THREE.PointLight(0xffc070, 0, 12, 1.6); luzS.position.set(-.4, 2.6, 2.2); gParede.add(luzS);
+const luzS = new THREE.PointLight(0xffc070, 0, 12, 1.6); luzS.position.set(-1.2, 2.9, 2.8); gParede.add(luzS);
 
 // ================= mesa de trabalho =================
 const folhaFotos = tela(600, 820, (c) => { c.fillStyle = "#fbfaf6"; c.fillRect(0, 0, 600, 820); for (let k = 0; k < 6; k++) { const x = 40 + (k % 2) * 270, y = 40 + Math.floor(k / 2) * 255; c.fillStyle = "rgba(0,0,0,.08)"; c.fillRect(x + 4, y + 5, 250, 235); emFoto(c, x, y, 250, 235, k); c.strokeStyle = "rgba(120,120,120,.45)"; c.setLineDash([8, 6]); c.lineWidth = 2; c.strokeRect(x - 6, y - 6, 262, 247); c.setLineDash([]); } });
@@ -1268,8 +1268,8 @@ malha(new THREE.BoxGeometry(2.46, .012, .02), fis(0x5a5048, { roughness: .6 }), 
 for (const [y, h] of [[1.55, 1.3], [3.0, .5]]) { malha(new RoundedBoxGeometry(.07, h, .07, 3, .03), fis(0xd8d8dc, { metalness: 1, roughness: .12 }), gGel, 1.02, y, .14); for (const s of [-1, 1]) malha(new THREE.BoxGeometry(.05, .05, .12), fis(0xc8c8cc, { metalness: 1, roughness: .2 }), gGel, 1.02, y + s * (h / 2 - .06), .06); }
 const folhaGel = tela(600, 800, (c) => { c.fillStyle = "#fffdf8"; c.fillRect(0, 0, 600, 800); c.fillStyle = "#7a241d"; c.font = "900 54px Nunito"; c.textAlign = "center"; c.fillText("NOSSA FAMÍLIA", 300, 80); for (let k = 0; k < 4; k++) { const x = 40 + (k % 2) * 270, y = 120 + Math.floor(k / 2) * 330; emFoto(c, x, y, 250, 300, k + 1); } });
 const ITG = [];
-{ const g = new THREE.Group(); gGel.add(g); malha(new THREE.PlaneGeometry(.9, 1.2), fis(0xffffff, { map: folhaGel, roughness: .8, side: 2 }), g, 0, 0, 0); malha(new THREE.CylinderGeometry(.06, .06, .03, 24), OURO, g, 0, .52, .02).rotation.x = Math.PI / 2; ITG.push({ g, x: -.48, y: 1.55, r: .04, ti: 54.55 }); }
-[[.5, 2.1, -.07, 0, 54.95], [.55, 1.45, .06, 2, 55.3], [-.52, 2.32, .05, 3, 56.25], [.15, .85, -.04, 1, 56.5], [-.6, .72, .08, 0, 56.62]].forEach(([x, y, r, v, ti]) => { const g = ima(gGel, v, .58, .46); ITG.push({ g, x, y, r, ti }); });
+{ const g = new THREE.Group(); gGel.add(g); malha(new THREE.PlaneGeometry(.9, 1.2), fis(0xffffff, { map: folhaGel, roughness: .8, side: 2 }), g, 0, 0, 0); malha(new THREE.CylinderGeometry(.06, .06, .03, 24), OURO, g, 0, .52, .02).rotation.x = Math.PI / 2; ITG.push({ g, x: -.48, y: 1.35, r: .04, ti: 54.55 }); }
+[[.5, 1.95, -.07, 0, 54.95], [.55, 1.3, .06, 2, 55.3], [-.4, 2.12, .05, 3, 56.25], [.15, .72, -.04, 1, 56.5], [-.62, .58, .08, 0, 56.62]].forEach(([x, y, r, v, ti]) => { const g = ima(gGel, v, .58, .46); ITG.push({ g, x, y, r, ti }); });
 
 // ================= calendario com foto + presente =================
 const cal3 = calendario(gCalPres, fotoCal(0), .95, 1.26); cal3.g.position.set(-.6, 0, 0); cal3.g.rotation.y = .22;
@@ -1319,9 +1319,9 @@ const balao = new THREE.Group(); gBalao.add(balao); { const g = new THREE.Extrud
 const lCom = texto("COMENTA", 0xffd35c, .82, balao, 900, 1.9), l27 = texto("2027", 0xffe6a0, 1.0, balao, 900, 2.2); lCom.position.set(0, .4, .15); l27.position.set(0, -.36, .15);
 
 // ================= estilos de luz =================
-const envV = K.envEstudio("vinho", [[0xffffff, 5, 24, 5, 0, 26, 4], [0xffb070, 3.2, 5, 24, 26, 6, -2], [0xb8c4ff, 1.8, 5, 24, -26, 8, 6], [0xffffff, 1.2, 14, 3, 6, 4, 28]], 0x0a0306);
+const envV = K.envEstudio("vinho", [[0xffffff, 8, 26, 6, 0, 26, 4], [0xffb070, 6, 6, 26, 26, 6, -2], [0xb8c4ff, 2.6, 5, 24, -26, 8, 6], [0xffe0b0, 3.2, 22, 5, 4, 6, 28], [0xffc080, 2, 20, 4, -6, -2, 26]], 0x0a0306);
 const envQ = K.envEstudio("quente", [[0xffe0a8, 6, 26, 6, 0, 26, 6], [0xffa040, 4, 6, 26, 26, 6, 0], [0xffc070, 2.6, 6, 22, -26, 8, 8], [0xfff0d0, 1.5, 16, 3, 4, 4, 28]], 0x140604);
-const FRIO = (o = {}) => ({ fundo: { c1: 0x40121a, c2: 0x0a0306, c3: 0x2a0a10, p: [.5, .52] }, env: envV, envF: .95, sol: { dir: V(-.5, .9, .6), cor: 0xffe6cc, f: 2.6, macia: 3 }, contra: { dir: V(.7, .45, -.8), cor: 0xb4c2ff, f: 1.3 }, ...o });
+const FRIO = (o = {}) => ({ fundo: { c1: 0x40121a, c2: 0x0a0306, c3: 0x2a0a10, p: [.5, .52] }, env: envV, envF: 1.25, sol: { dir: V(-.5, .9, .6), cor: 0xffe6cc, f: 2.6, macia: 3 }, contra: { dir: V(.7, .45, -.8), cor: 0xb4c2ff, f: 1.3 }, ...o });
 const QUENTE = (o = {}) => ({ fundo: { c1: 0x8a4418, c2: 0x1a0705, c3: 0x7a241d, p: [.5, .52] }, env: envQ, envF: 1.0, sol: { dir: V(-.6, .8, .5), cor: 0xffc884, f: 2.8, macia: 3.5 }, contra: { dir: V(.8, .5, -.7), cor: 0xff9a4a, f: 1.5 }, brilho: 1.15, ...o });
 
 // ================= tomadas =================
@@ -1333,77 +1333,77 @@ T_.push({ ini: 0, fim: 2.95, grupos: [gBolas, gPo], ...FRIO({ fundo: { c1: 0x5a1
 // 2. 1 BILHÃO em metal + chuva de moedas
 T_.push({ ini: 2.95, fim: 8.0, grupos: [gBil, gMoedas, gChao, gBolas, gPo], ...FRIO(), sb: 7, brilho: 1.15,
   estado: (t) => { soBolas(4); [[-2.6, 1.0], [2.5, .7], [-1.2, 1.8], [1.6, 2.1]].forEach(([x, z], i) => { const b = bolas[i]; b.scale.setScalar(.34); b.position.set(x, .34, z); b.rotation.set(0, -.3 + i * .4, 0); }); chuva(t); po(t, V(0, 2, 0), V(9, 6, 6), .07, .45); },
-  cam: (t) => { const a = suave(t, 2.95, 5.5), b = suave(t, 5.4, 8.2); let pos = lerp3([-2.6, .5, 2.9], [0, 1.5, 14.6], a), alvo = lerp3([-1.5, .5, 0], [0, 1.25, 0], a); pos.lerp(V(.4, 3.4, 18.4), b); alvo.lerp(V(0, 1.7, 0), b); pos.add(treme(t, .02)); return camF(pos, alvo, 38, mix(.05, .1, a), mix(.08, 0, a), pos.distanceTo(V(0, .9, 0))); } });
+  cam: (t) => { const a = suave(t, 2.95, 5.5), b = suave(t, 5.4, 8.2); let pos = lerp3([-2.6, .5, 2.9], [0, 1.5, 14.6], a), alvo = lerp3([-1.5, .5, 0], [0, 1.25, 0], a); pos.lerp(V(.4, 2.6, 16.2), b); alvo.lerp(V(0, 1.5, 0), b); pos.add(treme(t, .02)); return camF(pos, alvo, 38, mix(.05, .1, a), mix(.08, 0, a), pos.distanceTo(V(0, .9, 0))); } });
 // 3. duas casas: a sua e a da mãe
-T_.push({ ini: 8.0, fim: 11.45, grupos: [gBairro, gChao, gPo], ...FRIO({ sol: { dir: V(-.6, .8, .55), cor: 0xffe2c0, f: 2.8, macia: 3 } }), sb: 3.5,
+T_.push({ ini: 8.0, fim: 11.45, grupos: [gBairro, gChao, gPo], ...FRIO({ sol: { dir: V(-.6, .8, .55), cor: 0xffe2c0, f: 2.8, macia: 3 } }), sb: 3.5, n: 24,
   estado: (t) => { bairro(t, (c) => c.r === 0 ? pop(t, 8.75, .5) : c.r === 1 ? pop(t, 10.6, .5) : 0); lotes.visible = true; lotes.children.forEach((m, i) => m.material.opacity = (1 - suave(t, i ? 10.55 : 8.7, i ? 10.9 : 9.05)) * suave(t, 8.0, 8.3)); const cs = casaP.filter((c) => c.r < 2).sort((a, b) => a.x - b.x);
     lVoce.visible = lMae.visible = true; lVoce.position.set(cs[0].x, 1.32, cs[0].z); lMae.position.set(cs[1].x, 1.32, cs[1].z); lVoce.material.opacity = suave(t, 9.6, 9.9); lMae.material.opacity = suave(t, 11.0, 11.3); po(t, V(0, .8, .5), V(5, 2, 3), .03, .4); },
-  cam: (t) => { const k = suave(t, 8.0, 11.6), pos = lerp3([-1.0, 1.0, 3.9], [.1, 1.9, 7.6], k).add(treme(t, .01)); return camF(pos, lerp3([-.6, .42, .75], [0, .6, .75], k), 40, .05); } });
+  cam: (t) => { const k = suave(t, 8.0, 11.6), pos = lerp3([-1.0, 1.0, 4.2], [0, 2.3, 9.8], k).add(treme(t, .01)); return camF(pos, lerp3([-.6, .42, .75], [0, .75, .75], k), 40, .05); } });
 // 4. bairro brotando
-T_.push({ ini: 11.45, fim: 14.1, grupos: [gBairro, gChao, gPo], ...FRIO({ sol: { dir: V(-.6, .8, .55), cor: 0xffe2c0, f: 2.8, macia: 3 } }), sb: 7.5,
+T_.push({ ini: 11.45, fim: 14.1, grupos: [gBairro, gChao, gPo], ...FRIO({ sol: { dir: V(-.6, .8, .55), cor: 0xffe2c0, f: 2.8, macia: 3 } }), sb: 7.5, n: 16,
   estado: (t) => { bairro(t, (c) => c.r < 2 ? 1 : pop(t, 11.75 + Math.pow((c.r - 2) / 97, .8) * 2.0, .4)); po(t, V(0, 1, 0), V(10, 3, 10), .05, .35); },
   cam: (t) => { const k = suave(t, 11.2, 14.3), pos = lerp3([1.8, 1.3, 6.4], [5.2, 6.8, 12.5], k).add(treme(t, .015)); return camF(pos, lerp3([0, .4, .6], [0, 0, 0], k), 40, .06, mix(-.03, .02, k)); } });
 // 5. vista aerea + 950 milhoes
-T_.push({ ini: 14.1, fim: 17.45, grupos: [gBairro, gChao, gPo], ...FRIO({ sol: { dir: V(-.7, .7, .4), cor: 0xffdcb0, f: 3.0, macia: 3 } }), sb: 8,
+T_.push({ ini: 14.1, fim: 17.45, grupos: [gBairro, gChao, gPo], ...FRIO({ sol: { dir: V(-.7, .7, .4), cor: 0xffdcb0, f: 3.0, macia: 3 } }), sb: 8, n: 16,
   estado: (t) => { bairro(t, () => 1); rot950.visible = true; const n = Math.round(950 * ease(t, 15.05, 16.45)); rot950.userData.pinta(n + " MILHÕES"); rot950.material.opacity = suave(t, 15.0, 15.25); const c = T_[4].cam(t); rot950.position.set(0, 2.6, 1.2); rot950.lookAt(c.pos); },
   cam: (t) => { const a = mix(-.55, .05, suave(t, 13.8, 17.8)), pos = V(Math.sin(a) * 11.5, mix(10.5, 9.2, suave(t, 14, 17.5)), Math.cos(a) * 11.5).add(treme(t, .02)); return camF(pos, V(0, .6, .4), 40, .05, .02); } });
 // 6. carros nas portas + 940 milhoes
-T_.push({ ini: 17.45, fim: 22.98, grupos: [gBairro, gChao, gPo], ...FRIO({ sol: { dir: V(-.5, .75, .65), cor: 0xffe2c0, f: 2.9, macia: 3 } }), sb: 7.5,
+T_.push({ ini: 17.45, fim: 22.98, grupos: [gBairro, gChao, gPo], ...FRIO({ sol: { dir: V(-.5, .75, .65), cor: 0xffe2c0, f: 2.9, macia: 3 } }), sb: 7.5, n: 16,
   estado: (t) => { bairro(t, () => 1, (c) => c.r === 0 ? { k: 1, dx: 3.6 * Math.pow(1 - clamp((t - 17.55) / 1.1), 3) } : { k: pop(t, 18.75 + Math.pow((c.r - 1) / 98, .7) * 1.35, .35), dx: .6 * (1 - ease(t, 18.75 + Math.pow((c.r - 1) / 98, .7) * 1.35, 19.4 + Math.pow((c.r - 1) / 98, .7) * 1.35)) });
     rot950.visible = true; rot950.userData.pinta(Math.round(950 - 10 * ease(t, 20.6, 21.6)) + " MILHÕES"); rot950.material.opacity = suave(t, 20.45, 20.7); const c = T_[5].cam(t); rot950.position.set(0, 2.4, 1.6); rot950.lookAt(c.pos); },
   cam: (t) => { const h = casaP.find((c) => c.r === 0), k = suave(t, 18.6, 21.4), pos = lerp3([h.x + 1.9, .5, h.z + 2.5], [-4.8, 6.4, 12.2], k).add(treme(t, .012)), alvo = lerp3([h.x + .2, .22, h.z + .55], [0, .3, .6], k); return camF(pos, alvo, 40, mix(.035, .06, k), mix(.04, -.02, k)); } });
 // 7. pilha de notas gastando
-T_.push({ ini: 22.98, fim: 26.65, grupos: [gNotas, gChao, gPo], ...FRIO(), sb: 3.5,
+T_.push({ ini: 22.98, fim: 26.65, grupos: [gNotas, gChao, gPo], ...FRIO(), sb: 3.5, n: 22,
   estado: (t) => { notasEm(t); po(t, V(0, 1, 0), V(5, 3, 4), .04, .4); },
   cam: (t) => { const k = suave(t, 22.98, 26.8), pos = lerp3([1.9, 1.15, 3.4], [.5, 2.3, 4.9], k).add(treme(t, .012)); return camF(pos, lerp3([0, .45, 0], [0, 1.0, .3], k), 40, .07, mix(.05, -.02, k), pos.distanceTo(V(0, .5, 0))); } });
 // 8. calendario voando: 250 anos
 T_.push({ ini: 26.65, fim: 30.55, grupos: [gCal, gChao, gPo], ...FRIO(), sb: 3, brilho: 1.2,
   porQuadro: (t) => pintaAno(2027 + Math.round(250 * Math.pow(clamp((t - 27.3) / 2.5), 1.6))),
-  estado: (t) => { const vel = clamp((t - 27.3) / 2.5); fPag.forEach((m) => { const u = m.userData, d = t - u.ti; m.visible = d > 0 && d < 2.2; if (!m.visible) return; const fr = cal1.fr; m.position.set(u.vx * d * .6, cal1.top - Math.cos(.24) * 1.9 * .5 + .02 + 1.2 * d + .9 * d * d, .3 + 1.8 * d); m.rotation.set(.24 - 1.4 * d, Math.sin(u.f) * .6 * d, u.vx * d * .6); });
-    lAnos.position.set(0, 2.55, .3); lAnos.material.opacity = suave(t, 29.75, 30.0); lAnos.scale.setScalar(.85 + .15 * ease(t, 29.75, 30.1)); po(t, V(0, 1.5, 0), V(4, 4, 3), .04, .45); },
-  cam: (t) => { const k = suave(t, 26.65, 30.7), pos = lerp3([.6, 1.25, 4.2], [-.2, 1.45, 5.4], k).add(treme(t, .012)); return camF(pos, V(0, 1.2, 0), 40, .07, mix(-.03, .02, k), pos.distanceTo(V(0, .95, .2))); } });
+  estado: (t) => { const vel = clamp((t - 27.3) / 2.5); fPag.forEach((m) => { const u = m.userData, d = t - u.ti; m.visible = d > 0 && d < 1.3; if (!m.visible) return; const fr = cal1.fr; m.position.set(u.vx * d * .6, cal1.top - Math.cos(.24) * 1.9 * .5 + .02 + 1.2 * d + .9 * d * d, .3 + 1.8 * d); m.rotation.set(.24 - 1.4 * d, Math.sin(u.f) * .6 * d, u.vx * d * .6); });
+    lAnos.position.set(0, 2.22, .3); lAnos.material.opacity = suave(t, 29.75, 30.0); lAnos.scale.setScalar(.85 + .15 * ease(t, 29.75, 30.1)); po(t, V(0, 1.5, 0), V(4, 4, 3), .04, .45); },
+  cam: (t) => { const k = suave(t, 26.65, 30.7), pos = lerp3([.6, 1.25, 4.6], [-.2, 1.5, 6.2], k).add(treme(t, .012)); return camF(pos, lerp3([0, 1.15, 0], [0, 1.4, 0], k), 40, .07, mix(-.03, .02, k), pos.distanceTo(V(0, .95, .2))); } });
 // 9. uma bolinha dourada num mar infinito
-T_.push({ ini: 30.55, fim: 34.33, grupos: [gMar], ...FRIO({ fundo: { c1: 0x2a0a10, c2: 0x0a0306, c3: 0x1a0608, p: [.5, .4] }, sol: { dir: V(-.4, .9, .3), cor: 0xffe6cc, f: 2.2, macia: 3 } }), sb: 9, n: 22, fog: new THREE.FogExp2(0x12050a, .025),
+T_.push({ ini: 30.55, fim: 34.33, grupos: [gMar], ...FRIO({ fundo: { c1: 0x2a0a10, c2: 0x0a0306, c3: 0x1a0608, p: [.5, .4] }, sol: { dir: V(-.4, .9, .3), cor: 0xffe6cc, f: 2.2, macia: 3 } }), sb: 9, n: 16, fog: new THREE.FogExp2(0x12050a, .025),
   estado: (t) => { heroi.rotation.set(.1, -.4 + t * .15, 0); luzH.intensity = 4 + 2 * Math.sin(t * 3); const c = T_[8].cam(t), d = c.pos.distanceTo(heroi.position); lChance.position.set(0, .62 + .9 + d * .07, 0); lChance.scale.setScalar(.35 + d * .09); lChance.lookAt(c.pos); lChance.material.opacity = suave(t, 32.7, 33.0); },
   cam: (t) => { const k = Math.pow(suave(t, 30.55, 34.0), 1.3), pos = lerp3([.0, 1.15, 2.2], [0, 15, 13], k).add(treme(t, .01)); return camF(pos, lerp3([0, .62, 0], [0, 0, -1.5], k), 40, mix(.04, .12, k), mix(.05, 0, k), pos.distanceTo(heroi.position)); } });
 // 10. globo do sorteio, uma bolinha cai
 T_.push({ ini: 34.33, fim: 37.25, grupos: [gGlobo, gBolas, gChao, gPo], ...FRIO(), sb: 4,
   estado: (t) => { soBolas(17); globo.rotation.x = t * 1.5; bolas.forEach((b, i) => { if (i > 16) return; b.scale.setScalar(.24); if (i === 16) { const d = t - 36.35; if (d < 0) { b.position.set(0, .85, 0); b.visible = false; return; } const z = Math.min(d, 1.2) * 1.4 + Math.max(0, d - 1.2) * .5, by = Math.abs(Math.cos(d * 7)) * .5 * Math.exp(-d * 3); b.position.set(.1 * d, Math.max(.24, .6 - 4.9 * d * d) * (d < .16 ? 1 : 0) + (d >= .16 ? .24 + by : 0), z); b.rotation.set(z / .24, 0, 0); return; }
       const r = sorteio(i * 13), f = r() * 6, a = t * (2 + r()) + f, rr = .5 + r() * .45; b.position.set(Math.cos(a) * rr * .9, 2.0 - .45 + Math.sin(t * (3 + r() * 2) + f) * .5 * rr, Math.sin(a) * rr * .9); b.rotation.set(t * 3 + f, t * 2, 0); }); po(t, V(0, 2, 0), V(6, 4, 4), .05, .4); },
-  cam: (t) => { const k = suave(t, 34.2, 37.4), pos = lerp3([2.8, 2.9, 7.6], [1.0, 1.4, 6.4], k).add(treme(t, .015)); return camF(pos, lerp3([0, 1.9, 0], [0, 1.2, .8], k), 40, .07, mix(.04, -.02, k)); } });
+  cam: (t) => { const k = suave(t, 34.2, 37.4), pos = lerp3([3.2, 3.0, 9.6], [1.2, 1.6, 8.0], k).add(treme(t, .015)); return camF(pos, lerp3([0, 1.9, 0], [0, 1.2, .8], k), 40, .07, mix(.04, -.02, k)); } });
 // 11. o 2027 equilibrado numa bolinha
 T_.push({ ini: 37.25, fim: 39.64, grupos: [gBolas, gCal2, gChao, gPo], ...FRIO(), sb: 3, brilho: 1.15,
   estado: (t) => { soBolas(1); const b = bolas[0], x = .18 * Math.sin((t - 37.25) * 2.2); b.scale.setScalar(.9); b.position.set(x, .9, 0); b.rotation.set(0, 0, -x / .9 - .3); const amp = .08 + .14 * suave(t, 37.3, 39.4); cal2.g.position.set(x, 1.8, 0); cal2.g.rotation.set(0, .18, Math.sin((t - 37.25) * 3.4) * amp); po(t, V(0, 1.5, 0), V(5, 4, 3), .04, .4); },
   cam: (t) => { const k = suave(t, 37.0, 39.9), pos = lerp3([-.8, .75, 5.4], [.5, 1.45, 6.4], k).add(treme(t, .015)); return camF(pos, V(0, 1.55, 0), 40, .07, mix(-.06, .02, k)); } });
 // 12. interruptor: a decisao (a luz vira dourada)
 { const lig = (t) => suave(t, 45.45, 45.62), T12 = { ini: 39.64, fim: 46.55, grupos: [gParede, gChao, gBolas, gPo], fundo: { c1: 0x2a0a10, c2: 0x0a0306, c3: 0x1a0608 }, env: envV, sb: 4,
-    get envF() { return mix(.32, 1.0, lig(TT.t)); }, get exp() { return mix(.95, 1.08, lig(TT.t)); }, sol: { dir: V(-.45, .8, .9), get cor() { return lig(TT.t) > .5 ? 0xffc884 : 0xffe6d0; }, get f() { return mix(.9, 2.6, lig(TT.t)); }, macia: 3 }, contra: { dir: V(.8, .4, .5), cor: 0xa8b8ff, get f() { return mix(1.4, .3, lig(TT.t)); } },
+    get envF() { return mix(.32, .8, lig(TT.t)); }, get exp() { return mix(.95, 1.0, lig(TT.t)); }, n: 20, sol: { dir: V(-.45, .8, .9), get cor() { return lig(TT.t) > .5 ? 0xffc884 : 0xffe6d0; }, get f() { return mix(.9, 2.0, lig(TT.t)); }, macia: 3 }, contra: { dir: V(.8, .4, .5), cor: 0xa8b8ff, get f() { return mix(1.4, .3, lig(TT.t)); } },
     flash: (t) => .22 * (suave(t, 45.45, 45.5) - suave(t, 45.5, 45.9)),
-    estado: (t) => { soBolas(1); const b = bolas[0], k = clamp((t - 42.6) / 1.9), x = -3 + 6.5 * k * k; b.visible = k > 0 && k < 1; b.scale.setScalar(.2); b.position.set(x, .2, .9); b.rotation.set(0, 0, -x / .2); const l = lig(t); tecla.rotation.x = mix(.17, -.17, l); luzS.intensity = 28 * l; ponto.material.color.setRGB(mix(.2, 2.4, l), mix(.1, 1.6, l), mix(.06, .4, l)); chaoM.color.set(0x1c080c); po(t, V(0, 1.6, 1.2), V(4, 3, 2), .03, .5 * l); },
+    estado: (t) => { soBolas(1); const b = bolas[0], k = clamp((t - 42.6) / 1.9), x = -3 + 6.5 * k * k; b.visible = k > 0 && k < 1; b.scale.setScalar(.2); b.position.set(x, .2, .9); b.rotation.set(0, 0, -x / .2); const l = lig(t); tecla.rotation.x = mix(.17, -.17, l); luzS.intensity = 5 * l; ponto.material.color.setRGB(mix(.2, 2.4, l), mix(.1, 1.6, l), mix(.06, .4, l)); chaoM.color.set(0x1c080c); po(t, V(0, 1.6, 1.2), V(4, 3, 2), .03, .5 * l); },
     cam: (t) => { const k = suave(t, 39.4, 45.3), z = suave(t, 45.4, 46.7), pos = lerp3([1.5, 1.05, 4.8], [.35, 1.5, 2.15], k).add(V(0, 0, -.25 * z)).add(treme(t, .01 + .03 * (suave(t, 45.45, 45.5) - suave(t, 45.5, 46)))); return camF(pos, lerp3([.1, 1.2, .3], [0, 1.53, .05], k), 40, mix(.06, .035, k)); } }; T_.push(T12); }
 // 13. trabalho em casa (luz quente)
-T_.push({ ini: 46.55, fim: 51.2, grupos: [gMesa, gTrab, gPo], ...QUENTE(), sb: 3,
+T_.push({ ini: 46.55, fim: 51.2, grupos: [gMesa, gTrab, gPo], ...QUENTE(), sb: 3, n: 24,
   estado: (t) => { let i = 0; pilhasM.forEach(([x, z], p) => { const n = Math.floor(16 * ease(t, 49.75 + p * .15, 50.9 + p * .15)); for (let k = 0; k < 16; k++, i++) poeI(moT, i, x + Math.sin(k * 2.3 + p) * .008, .011 + k * .0225, z + Math.cos(k * 1.7) * .008, 0, k, 0, k < n ? 1 : .0001); }); moT.instanceMatrix.needsUpdate = true; po(t, V(0, .8, 0), V(4, 2, 3), .03, .5); },
   cam: (t) => { const k = suave(t, 46.4, 51.4), pos = lerp3([-1.4, 2.6, 2.9], [.6, 1.9, 2.7], k).add(treme(t, .01)); return camF(pos, lerp3([-.3, .1, 0], [.35, .15, .1], k), 40, .06, mix(-.04, .03, k)); } });
 // 14. em casa: janela acesa
-T_.push({ ini: 51.2, fim: 54.1, grupos: [gBairro, gChao, gPo], ...QUENTE({ fundo: { c1: 0x6a3014, c2: 0x140504, c3: 0x5a1a10, p: [.5, .45] }, sol: { dir: V(.8, .35, .4), cor: 0xffb070, f: 2.6, macia: 3 } }), sb: 4,
+T_.push({ ini: 51.2, fim: 54.1, grupos: [gBairro, gChao, gPo], ...QUENTE({ fundo: { c1: 0x6a3014, c2: 0x140504, c3: 0x5a1a10, p: [.5, .45] }, sol: { dir: V(.8, .35, .4), cor: 0xffb070, f: 2.6, macia: 3 } }), sb: 4, n: 18,
   estado: (t) => { bairro(t, () => 1, () => 0, 4.2); po(t, V(0, .8, 1), V(5, 2, 4), .03, .5); },
-  cam: (t) => { const h = casaP.find((c) => c.r === 0), k = suave(t, 51.0, 54.4), pos = lerp3([h.x + 2.0, 1.2, h.z + 4.0], [h.x + .55, .55, h.z + 1.7], k).add(treme(t, .008)); return camF(pos, lerp3([h.x, .45, h.z], [h.x + .15, .38, h.z + .36], k), 40, mix(.05, .03, k)); } });
+  cam: (t) => { const h = casaP.find((c) => c.r === 0), k = suave(t, 51.0, 54.4), pos = lerp3([h.x + 2.0, 1.2, h.z + 4.0], [h.x + .95, .75, h.z + 2.7], k).add(treme(t, .008)); return camF(pos, lerp3([h.x, .45, h.z], [h.x + .1, .42, h.z + .3], k), 40, mix(.05, .035, k)); } });
 // 15. geladeira com fotos
-T_.push({ ini: 54.1, fim: 57.3, grupos: [gGel, gChao, gPo], ...QUENTE({ sol: { dir: V(-.5, .7, .9), cor: 0xffd09a, f: 2.6, macia: 3 } }), sb: 3,
+T_.push({ ini: 54.1, fim: 57.3, grupos: [gGel, gChao, gPo], ...QUENTE({ sol: { dir: V(-.5, .7, .9), cor: 0xffd09a, f: 2.6, macia: 3 } }), sb: 3, n: 20,
   estado: (t) => { chaoM.color.set(0x1c080c); ITG.forEach(({ g, x, y, r, ti }) => { const k = ease(t, ti, ti + .32), b = Math.sin(clamp((t - ti - .32) / .25) * Math.PI) * .03; g.visible = t > ti - .05; g.position.set(x + (1 - k) * .5, y + (1 - k) * .2, .02 + (1 - k) * 1.8 + b); g.rotation.set((1 - k) * -.5, (1 - k) * .6, r + (1 - k) * .4); }); po(t, V(0, 1.6, 1.2), V(4, 3, 2), .03, .45); },
   cam: (t) => { const k = suave(t, 54.0, 57.5), pos = lerp3([1.4, 1.75, 4.9], [.35, 1.6, 4.4], k).add(treme(t, .01)); return camF(pos, lerp3([0, 1.6, 0], [-.05, 1.5, 0], k), 40, .05, mix(.04, -.01, k)); } });
 // 16. calendario com foto + presente
 T_.push({ ini: 57.3, fim: 59.2, grupos: [gMesa, gCalPres, gPo], ...QUENTE(), sb: 2.5,
   estado: (t) => { const p = pop(t, 58.05, .45); pres.scale.setScalar(p); pres.position.y = 0; porta.visible = true; po(t, V(0, .9, 0), V(4, 2, 3), .03, .5); },
-  cam: (t) => { const k = suave(t, 57.1, 59.4), pos = lerp3([-.6, 1.15, 4.6], [.35, 1.3, 4.2], k).add(treme(t, .01)); return camF(pos, V(0, .52, 0), 40, .06, mix(-.03, .02, k)); } });
+  cam: (t) => { const k = suave(t, 57.1, 59.4), pos = lerp3([-.5, 1.3, 5.8], [.3, 1.45, 5.3], k).add(treme(t, .01)); return camF(pos, V(-.05, .55, 0), 40, .06, mix(-.03, .02, k)); } });
 // 17. caixa abrindo: separei tudo
-T_.push({ ini: 59.2, fim: 63.8, grupos: [gMesa, gCaixa, gPo], ...QUENTE(), sb: 2.5, brilho: 1.25,
+T_.push({ ini: 59.2, fim: 63.8, grupos: [gMesa, gCaixa, gPo], ...QUENTE(), sb: 2.5, brilho: 1.25, n: 20,
   estado: (t) => { const k = ease(t, 61.35, 62.3), s = Math.sin(clamp((t - 61.35) / .95) * Math.PI); tampa.position.set(0, cxH + k * .55, -k * 1.25); tampa.rotation.x = -k * .75 + s * .1; luzC.intensity = 9 * suave(t, 61.4, 62); raios.material.opacity = .22 * suave(t, 61.5, 62.4); po(t, V(0, cxH + .4 + suave(t, 61.5, 63.8) * .6, 0), V(1.6, 1.4, 1.2), .03, .7 * suave(t, 61.4, 62)); },
-  cam: (t) => { const k = suave(t, 59.0, 63.9), pos = lerp3([1.3, 1.5, 4.4], [0, 3.0, 3.2], k).add(treme(t, .01)); return camF(pos, lerp3([0, .4, 0], [0, .45, 0], k), 40, .06, mix(.04, 0, k)); } });
+  cam: (t) => { const k = suave(t, 59.0, 63.9), pos = lerp3([1.3, 1.5, 4.6], [0, 2.3, 4.0], k).add(treme(t, .01)); return camF(pos, lerp3([0, .4, 0], [0, .75, -.3], k), 40, .06, mix(.04, 0, k)); } });
 // 18. pecas do kit pousando na mesa
 { const tx = (t) => t < 64.6 ? -1.6 : t < 66.3 ? mix(-1.6, -.45, suave(t, 64.5, 65.1)) : t < 68.0 ? mix(-.45, .7, suave(t, 66.3, 66.9)) : t < 69.2 ? mix(.7, 1.75, suave(t, 68.0, 68.5)) : 1.75;
-  T_.push({ ini: 63.8, fim: 70.22, grupos: [gMesa, gKit, gPo], ...QUENTE(), sb: 4,
+  T_.push({ ini: 63.8, fim: 70.22, grupos: [gMesa, gKit, gPo], ...QUENTE(), sb: 4, n: 24,
     estado: (t) => { pecas.forEach(({ g, x, z, r, ti }) => { const d = t - ti, k = ease(t, ti, ti + .42), b = Math.max(0, Math.sin(clamp((d - .42) / .22) * Math.PI)) * .04; g.visible = d > -.02; g.position.set(x, (1 - k) * 1.6 + b, z - (1 - k) * .3); g.rotation.set((1 - k) * .7, r + (1 - k) * .5, (1 - k) * -.3); }); po(t, V(tx(t), .7, 0), V(3, 1.6, 2), .025, .45); },
     cam: (t) => { const x = tx(t), w = suave(t, 69.2, 70.3), pos = V(x - .35, 1.85, 2.2).lerp(V(.1, 3.6, 4.6), w).add(treme(t, .01)), alvo = V(x, .05, .02).lerp(V(.05, .1, 0), w); return camF(pos, alvo, 40, .05, .02 * (1 - w)); } }); }
 // 19. o bilhete: Passe da Virada
