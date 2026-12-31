@@ -1345,15 +1345,15 @@ T_.push({ ini: 11.45, fim: 14.1, grupos: [gBairro, gChao, gPo], ...FRIO({ sol: {
   cam: (t) => { const k = suave(t, 11.2, 14.3), pos = lerp3([1.8, 1.3, 6.4], [5.2, 6.8, 12.5], k).add(treme(t, .015)); return camF(pos, lerp3([0, .4, .6], [0, 0, 0], k), 40, .06, mix(-.03, .02, k)); } });
 // 5. vista aerea + 950 milhoes
 T_.push({ ini: 14.1, fim: 17.45, grupos: [gBairro, gChao, gPo], ...FRIO({ sol: { dir: V(-.7, .7, .4), cor: 0xffdcb0, f: 3.0, macia: 3 } }), sb: 8, n: 16,
-  estado: (t) => { bairro(t, () => 1); rot950.visible = true; const n = Math.round(950 * ease(t, 15.05, 16.45)); rot950.userData.pinta(n + " MILHÕES"); rot950.material.opacity = suave(t, 15.0, 15.25); const c = T_[4].cam(t); rot950.position.set(0, 2.6, 1.2); rot950.lookAt(c.pos); },
+  estado: (t) => { bairro(t, () => 1); rot950.visible = true; const n = Math.round(950 * ease(t, 15.05, 16.45)); rot950.userData.pinta(n + " MILHÕES"); rot950.material.opacity = suave(t, 15.0, 15.25); const c = T_[4].cam(t); rot950.position.copy(c.alvo).lerp(c.pos, .35); rot950.position.y += .5; rot950.lookAt(c.pos); },
   cam: (t) => { const a = mix(-.55, .05, suave(t, 13.8, 17.8)), pos = V(Math.sin(a) * 11.5, mix(10.5, 9.2, suave(t, 14, 17.5)), Math.cos(a) * 11.5).add(treme(t, .02)); return camF(pos, V(0, .6, .4), 40, .05, .02); } });
 // 6. carros nas portas + 940 milhoes
 T_.push({ ini: 17.45, fim: 22.98, grupos: [gBairro, gChao, gPo], ...FRIO({ sol: { dir: V(-.5, .75, .65), cor: 0xffe2c0, f: 2.9, macia: 3 } }), sb: 7.5, n: 16,
   estado: (t) => { bairro(t, () => 1, (c) => c.r === 0 ? { k: 1, dx: 3.6 * Math.pow(1 - clamp((t - 17.55) / 1.1), 3) } : { k: pop(t, 18.75 + Math.pow((c.r - 1) / 98, .7) * 1.35, .35), dx: .6 * (1 - ease(t, 18.75 + Math.pow((c.r - 1) / 98, .7) * 1.35, 19.4 + Math.pow((c.r - 1) / 98, .7) * 1.35)) });
-    rot950.visible = true; rot950.userData.pinta(Math.round(950 - 10 * ease(t, 20.6, 21.6)) + " MILHÕES"); rot950.material.opacity = suave(t, 20.45, 20.7); const c = T_[5].cam(t); rot950.position.set(0, 2.4, 1.6); rot950.lookAt(c.pos); },
-  cam: (t) => { const h = casaP.find((c) => c.r === 0), k = suave(t, 18.6, 21.4), pos = lerp3([h.x + 1.9, .5, h.z + 2.5], [-4.8, 6.4, 12.2], k).add(treme(t, .012)), alvo = lerp3([h.x + .2, .22, h.z + .55], [0, .3, .6], k); return camF(pos, alvo, 40, mix(.035, .06, k), mix(.04, -.02, k)); } });
+    rot950.visible = true; rot950.userData.pinta(Math.round(950 - 10 * ease(t, 20.6, 21.6)) + " MILHÕES"); rot950.material.opacity = suave(t, 20.45, 20.7); const c = T_[5].cam(t); rot950.position.copy(c.alvo).lerp(c.pos, .4); rot950.position.y += .55; rot950.lookAt(c.pos); },
+  cam: (t) => { const h = casaP.find((c) => c.r === 0), k = suave(t, 18.6, 21.4), pos = lerp3([h.x + .75, 1.25, h.z + 1.05], [-4.8, 6.4, 12.2], k).add(treme(t, .012)), alvo = lerp3([h.x + .25, .15, h.z + .62], [0, .3, .6], k); return camF(pos, alvo, 40, mix(.035, .06, k), mix(.04, -.02, k)); } });
 // 7. pilha de notas gastando
-T_.push({ ini: 22.98, fim: 26.65, grupos: [gNotas, gChao, gPo], ...FRIO(), sb: 3.5, n: 22,
+T_.push({ ini: 22.98, fim: 26.65, grupos: [gNotas, gChao, gPo], ...FRIO(), sb: 3.5, n: 14,
   estado: (t) => { notasEm(t); po(t, V(0, 1, 0), V(5, 3, 4), .04, .4); },
   cam: (t) => { const k = suave(t, 22.98, 26.8), pos = lerp3([1.9, 1.15, 3.4], [.5, 2.3, 4.9], k).add(treme(t, .012)); return camF(pos, lerp3([0, .45, 0], [0, 1.0, .3], k), 40, .07, mix(.05, -.02, k), pos.distanceTo(V(0, .5, 0))); } });
 // 8. calendario voando: 250 anos
@@ -1363,9 +1363,9 @@ T_.push({ ini: 26.65, fim: 30.55, grupos: [gCal, gChao, gPo], ...FRIO(), sb: 3, 
     lAnos.position.set(0, 2.22, .3); lAnos.material.opacity = suave(t, 29.75, 30.0); lAnos.scale.setScalar(.85 + .15 * ease(t, 29.75, 30.1)); po(t, V(0, 1.5, 0), V(4, 4, 3), .04, .45); },
   cam: (t) => { const k = suave(t, 26.65, 30.7), pos = lerp3([.6, 1.25, 4.6], [-.2, 1.5, 6.2], k).add(treme(t, .012)); return camF(pos, lerp3([0, 1.15, 0], [0, 1.4, 0], k), 40, .07, mix(-.03, .02, k), pos.distanceTo(V(0, .95, .2))); } });
 // 9. uma bolinha dourada num mar infinito
-T_.push({ ini: 30.55, fim: 34.33, grupos: [gMar], ...FRIO({ fundo: { c1: 0x2a0a10, c2: 0x0a0306, c3: 0x1a0608, p: [.5, .4] }, sol: { dir: V(-.4, .9, .3), cor: 0xffe6cc, f: 2.2, macia: 3 } }), sb: 9, n: 16, fog: new THREE.FogExp2(0x12050a, .025),
+T_.push({ ini: 30.55, fim: 34.33, grupos: [gMar], ...FRIO({ fundo: { c1: 0x2a0a10, c2: 0x0a0306, c3: 0x1a0608, p: [.5, .4] }, sol: { dir: V(-.4, .9, .3), cor: 0xffe6cc, f: 2.2, macia: 3 } }), sb: 9, n: 12, fog: new THREE.FogExp2(0x12050a, .025),
   estado: (t) => { heroi.rotation.set(.1, -.4 + t * .15, 0); luzH.intensity = 4 + 2 * Math.sin(t * 3); const c = T_[8].cam(t), d = c.pos.distanceTo(heroi.position); lChance.position.set(0, .62 + .9 + d * .07, 0); lChance.scale.setScalar(.35 + d * .09); lChance.lookAt(c.pos); lChance.material.opacity = suave(t, 32.7, 33.0); },
-  cam: (t) => { const k = Math.pow(suave(t, 30.55, 34.0), 1.3), pos = lerp3([.0, 1.15, 2.2], [0, 15, 13], k).add(treme(t, .01)); return camF(pos, lerp3([0, .62, 0], [0, 0, -1.5], k), 40, mix(.04, .12, k), mix(.05, 0, k), pos.distanceTo(heroi.position)); } });
+  cam: (t) => { const k = Math.pow(suave(t, 30.55, 34.0), 1.3), pos = lerp3([.0, 1.45, 3.6], [0, 15, 13], k).add(treme(t, .01)); return camF(pos, lerp3([0, .62, 0], [0, 0, -1.5], k), 40, mix(.04, .12, k), mix(.05, 0, k), pos.distanceTo(heroi.position)); } });
 // 10. globo do sorteio, uma bolinha cai
 T_.push({ ini: 34.33, fim: 37.25, grupos: [gGlobo, gBolas, gChao, gPo], ...FRIO(), sb: 4,
   estado: (t) => { soBolas(17); globo.rotation.x = t * 1.5; bolas.forEach((b, i) => { if (i > 16) return; b.scale.setScalar(.24); if (i === 16) { const d = t - 36.35; if (d < 0) { b.position.set(0, .85, 0); b.visible = false; return; } const z = Math.min(d, 1.2) * 1.4 + Math.max(0, d - 1.2) * .5, by = Math.abs(Math.cos(d * 7)) * .5 * Math.exp(-d * 3); b.position.set(.1 * d, Math.max(.24, .6 - 4.9 * d * d) * (d < .16 ? 1 : 0) + (d >= .16 ? .24 + by : 0), z); b.rotation.set(z / .24, 0, 0); return; }
@@ -1388,7 +1388,7 @@ T_.push({ ini: 46.55, fim: 51.2, grupos: [gMesa, gTrab, gPo], ...QUENTE(), sb: 3
 // 14. em casa: janela acesa
 T_.push({ ini: 51.2, fim: 54.1, grupos: [gBairro, gChao, gPo], ...QUENTE({ fundo: { c1: 0x6a3014, c2: 0x140504, c3: 0x5a1a10, p: [.5, .45] }, sol: { dir: V(.8, .35, .4), cor: 0xffb070, f: 2.6, macia: 3 } }), sb: 4, n: 18,
   estado: (t) => { bairro(t, () => 1, () => 0, 4.2); po(t, V(0, .8, 1), V(5, 2, 4), .03, .5); },
-  cam: (t) => { const h = casaP.find((c) => c.r === 0), k = suave(t, 51.0, 54.4), pos = lerp3([h.x + 2.0, 1.2, h.z + 4.0], [h.x + .95, .75, h.z + 2.7], k).add(treme(t, .008)); return camF(pos, lerp3([h.x, .45, h.z], [h.x + .1, .42, h.z + .3], k), 40, mix(.05, .035, k)); } });
+  cam: (t) => { const h = casaP.find((c) => c.r === 0), k = suave(t, 51.0, 54.4), pos = lerp3([h.x + 1.3, 2.7, h.z + 3.3], [h.x + .95, .75, h.z + 2.7], k).add(treme(t, .008)); return camF(pos, lerp3([h.x, .45, h.z], [h.x + .1, .42, h.z + .3], k), 40, mix(.05, .035, k)); } });
 // 15. geladeira com fotos
 T_.push({ ini: 54.1, fim: 57.3, grupos: [gGel, gChao, gPo], ...QUENTE({ sol: { dir: V(-.5, .7, .9), cor: 0xffd09a, f: 2.6, macia: 3 } }), sb: 3, n: 20,
   estado: (t) => { chaoM.color.set(0x1c080c); ITG.forEach(({ g, x, y, r, ti }) => { const k = ease(t, ti, ti + .32), b = Math.sin(clamp((t - ti - .32) / .25) * Math.PI) * .03; g.visible = t > ti - .05; g.position.set(x + (1 - k) * .5, y + (1 - k) * .2, .02 + (1 - k) * 1.8 + b); g.rotation.set((1 - k) * -.5, (1 - k) * .6, r + (1 - k) * .4); }); po(t, V(0, 1.6, 1.2), V(4, 3, 2), .03, .45); },
@@ -1399,13 +1399,13 @@ T_.push({ ini: 57.3, fim: 59.2, grupos: [gMesa, gCalPres, gPo], ...QUENTE(), sb:
   cam: (t) => { const k = suave(t, 57.1, 59.4), pos = lerp3([-.5, 1.3, 5.8], [.3, 1.45, 5.3], k).add(treme(t, .01)); return camF(pos, V(-.05, .55, 0), 40, .06, mix(-.03, .02, k)); } });
 // 17. caixa abrindo: separei tudo
 T_.push({ ini: 59.2, fim: 63.8, grupos: [gMesa, gCaixa, gPo], ...QUENTE(), sb: 2.5, brilho: 1.25, n: 20,
-  estado: (t) => { const k = ease(t, 61.35, 62.3), s = Math.sin(clamp((t - 61.35) / .95) * Math.PI); tampa.position.set(0, cxH + k * .55, -k * 1.25); tampa.rotation.x = -k * .75 + s * .1; luzC.intensity = 9 * suave(t, 61.4, 62); raios.material.opacity = .22 * suave(t, 61.5, 62.4); po(t, V(0, cxH + .4 + suave(t, 61.5, 63.8) * .6, 0), V(1.6, 1.4, 1.2), .03, .7 * suave(t, 61.4, 62)); },
-  cam: (t) => { const k = suave(t, 59.0, 63.9), pos = lerp3([1.3, 1.5, 4.6], [0, 2.3, 4.0], k).add(treme(t, .01)); return camF(pos, lerp3([0, .4, 0], [0, .75, -.3], k), 40, .06, mix(.04, 0, k)); } });
+  estado: (t) => { const k = ease(t, 61.35, 62.3), s = Math.sin(clamp((t - 61.35) / .95) * Math.PI); tampa.position.set(0, cxH + k * .55, -k * 1.25); tampa.rotation.x = -k * .75 + s * .1; luzC.intensity = 9 * suave(t, 61.4, 62); raios.material.opacity = .08 * suave(t, 61.5, 62.4); po(t, V(0, cxH + .4 + suave(t, 61.5, 63.8) * .6, 0), V(1.6, 1.4, 1.2), .03, .7 * suave(t, 61.4, 62)); },
+  cam: (t) => { const k = suave(t, 59.0, 63.9), pos = lerp3([1.6, 1.9, 6.2], [0, 2.7, 5.2], k).add(treme(t, .01)); return camF(pos, lerp3([0, .4, 0], [0, .75, -.3], k), 40, .06, mix(.04, 0, k)); } });
 // 18. pecas do kit pousando na mesa
 { const tx = (t) => t < 64.6 ? -1.6 : t < 66.3 ? mix(-1.6, -.45, suave(t, 64.5, 65.1)) : t < 68.0 ? mix(-.45, .7, suave(t, 66.3, 66.9)) : t < 69.2 ? mix(.7, 1.75, suave(t, 68.0, 68.5)) : 1.75;
   T_.push({ ini: 63.8, fim: 70.22, grupos: [gMesa, gKit, gPo], ...QUENTE(), sb: 4, n: 24,
     estado: (t) => { pecas.forEach(({ g, x, z, r, ti }) => { const d = t - ti, k = ease(t, ti, ti + .42), b = Math.max(0, Math.sin(clamp((d - .42) / .22) * Math.PI)) * .04; g.visible = d > -.02; g.position.set(x, (1 - k) * 1.6 + b, z - (1 - k) * .3); g.rotation.set((1 - k) * .7, r + (1 - k) * .5, (1 - k) * -.3); }); po(t, V(tx(t), .7, 0), V(3, 1.6, 2), .025, .45); },
-    cam: (t) => { const x = tx(t), w = suave(t, 69.2, 70.3), pos = V(x - .35, 1.85, 2.2).lerp(V(.1, 3.6, 4.6), w).add(treme(t, .01)), alvo = V(x, .05, .02).lerp(V(.05, .1, 0), w); return camF(pos, alvo, 40, .05, .02 * (1 - w)); } }); }
+    cam: (t) => { const x = tx(t), w = suave(t, 69.2, 70.3), pos = V(x - .35, 1.85, 2.2).lerp(V(.1, 5.4, 6.6), w).add(treme(t, .01)), alvo = V(x, .05, .02).lerp(V(.05, .1, 0), w); return camF(pos, alvo, 40, .05, .02 * (1 - w)); } }); }
 // 19. o bilhete: Passe da Virada
 T_.push({ ini: 70.22, fim: 77.75, grupos: [gTicket, gPo], ...QUENTE({ fundo: { c1: 0x7a3414, c2: 0x160605, c3: 0x5a1a10, p: [.5, .5] }, sol: { dir: V(-.5, .7, .9), cor: 0xffd49a, f: 2.6, macia: 3 } }), sb: 3, brilho: 1.25,
   estado: (t) => { const k = ease(t, 70.22, 71.5); ticket.position.set(0, mix(-.5, 0, k) + Math.sin(t * 1.3) * .04, 0); ticket.rotation.set(mix(.5, -.06, k) + Math.sin(t * .9) * .03, mix(-1.2, .1, k) + Math.sin(t * .6) * .1 - .12 * suave(t, 72, 76), mix(.2, .02, k)); ticket.scale.setScalar(1);
