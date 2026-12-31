@@ -1102,7 +1102,7 @@ const luz31 = new THREE.PointLight(0xffc060, 0, 4, 1.6); g31T.add(luz31);
 const luzT = new THREE.PointLight(0xffe0a0, 0, 9, 1.5); gTicket.add(luzT);
 moT.material.color.set(0xffd36a); moT.material.roughness = .32; moT.material.emissive = new THREE.Color(0x4a2a00);
 const moedasT = (t, t0) => { let i = 0; pilhasM.forEach(([x, z], p) => { const n = t0 == null ? 0 : Math.floor(16 * ease(t, t0 + p * .15, t0 + 1.15 + p * .15)); for (let k = 0; k < 16; k++, i++) poeI(moT, i, x + Math.sin(k * 2.3 + p) * .008, .011 + k * .0225, z + Math.cos(k * 1.7) * .008, 0, k, 0, k < n ? 1 : .0001); }); moT.instanceMatrix.needsUpdate = true; };
-[38.8, 39.05, 39.3, 39.55, 39.75, 39.95].forEach((t, i) => ITG[i].ti = t); [47.6, 48.2, 48.8, 49.4].forEach((t, i) => pecas[i].ti = t);
+[38.8, 39.05, 39.3, 39.55, 39.75, 39.95].forEach((t, i) => ITG[i].ti = t); [47.4, 48.2, 48.8, 49.4].forEach((t, i) => pecas[i].ti = t); pecas[2].g.traverse((o) => o.material && o.material.color.set(0xc9c1b4));
 
 // ================= tomadas =================
 const T_ = [];
@@ -1146,7 +1146,7 @@ T_.push({ ini: 22.7, fim: 27.25, grupos: [gMetas, gMesa, gPo], ...FRIO({ exp: .8
 // 9. hoje e dia 31: o numero acende e a camera muda de lado
 T_.push({ ini: 27.25, fim: 31.0, grupos: [gNoite, g31, gMesa, gPo], ...NOITE({ contra: { dir: V(.8, .5, -.6), cor: 0xffb070, f: 1.5 } }), sb: 2.5, brilho: 1.3, flash: (t) => .12 * (suave(t, 28.25, 28.3) - suave(t, 28.3, 28.8)),
   estado: (t) => { arranca(pags[0], 99); arranca(pags[1], 99); arranca(pags[2], -1); pags[2].userData.m.material.map = pag31v; hora(7, 0, 0); despC.rotation.z = 0; martelo.rotation.z = 0; despC.position.y = .52;
-    const k = ease(t, 27.75, 28.6); n31.position.set(0, mix(.6, .66, k), mix(.06, .3, k) + Math.sin(t * 1.5) * .01); n31.scale.setScalar(mix(.6, .74, k)); n31.rotation.set(0, Math.sin(t * .8) * .08, 0); OURO31.emissiveIntensity = (.3 + .2 * Math.sin(t * 4)) * k; luz31.intensity = 5 * k; luz31.position.set(0, .75, .8); po(t, V(.35, .8, .4), V(2.5, 1.8, 2), .02, .3 + .4 * k); },
+    const k = ease(t, 27.75, 28.6); n31.position.set(0, mix(.6, .66, k), mix(.06, .3, k) + Math.sin(t * 1.5) * .01); n31.scale.setScalar(mix(.6, .74, k)); n31.rotation.set(0, Math.sin(t * .8) * .08, 0); OURO31.emissiveIntensity = (.18 + .1 * Math.sin(t * 4)) * k; luz31.intensity = 2.2 * k; luz31.position.set(0, .75, .8); po(t, V(.35, .8, .4), V(2.5, 1.8, 2), .02, .3 + .4 * k); },
   cam: (t) => { const m = suave(t, 29.4, 31.2), a = mix(-.5, .3, m), z = suave(t, 27.25, 29.4), r = mix(3.0, 2.6, z), c0 = V(.33, .66, .1), pos = V(c0.x + Math.sin(a) * r, .85 + .1 * z, c0.z + Math.cos(a) * r).add(treme(t, .008)); return camF(pos, c0, 38, .06, mix(.03, -.03, m)); } });
 // 10. luz quente: profissao nova em casa (a luminaria acende)
 { const lig = (t) => suave(t, 31.1, 31.3);
