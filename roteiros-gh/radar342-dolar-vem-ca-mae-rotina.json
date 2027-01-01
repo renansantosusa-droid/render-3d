@@ -1,0 +1,23 @@
+{
+ "nome": "radar342-dolar-vem-ca-mae-rotina",
+ "obs": "01/01/2027 leva 4: gancho dos campeoes (322, 308, 314) em takes novos e cores novas. Sem Etsy. Mudo, musica no agendamento. Dolar 5,70.",
+ "trechos": [
+  {
+   "arquivo": "IMG_0086_0_5.MOV",
+   "inicio": 0,
+   "duracao": 5,
+   "zoom": 1.25,
+   "ancoraY": 0
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Vem cá, mãe! 2027 já começou\nFaça isso hoje, de casa:\n\n1 - Crie um *quadro de rotina infantil* no ChatGPT.\n\n2 - Salve em *PDF* e venda em dólar por *US$ 3,99*.\n\n# Se vender 300 no mês: US$ 1.197\nSão cerca de *R$ 6.822* em vendas\n\n> Comenta *DÓLAR* que eu te mando como",
+   "estilo": "blocos",
+   "x": 0.07,
+   "y": 0.07,
+   "tamanho": 34,
+   "cor": "verde"
+  }
+ ]
+}
