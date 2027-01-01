@@ -1,0 +1,21 @@
+{
+ "nome": "radar330-dolar-2027-chegou-metas",
+ "obs": "01/01/2027 leva 4: gancho dos campeoes (322, 308, 314) em takes novos e cores novas. Sem Etsy. Mudo, musica no agendamento. Dolar 5,70.",
+ "trechos": [
+  {
+   "arquivo": "IMG_3743_0.5_7.MOV",
+   "inicio": 0,
+   "duracao": 7
+  }
+ ],
+ "textos": [
+  {
+   "texto": "2027 já chegou!\nQuer vender em dólar? Faça isso:\n\n1 - Crie um *planner de metas*\nno ChatGPT.\n\n2 - Junte tudo em um *PDF*.\n\n3 - Venda em dólar por *US$ 3,99*.\n\n# Se vender 300 no mês: US$ 1.197\nSão cerca de *R$ 6.822* em vendas\n\n> Comenta *DÓLAR* que eu te mando como",
+   "estilo": "blocos",
+   "x": 0.07,
+   "y": 0.37,
+   "tamanho": 38,
+   "cor": "terracota"
+  }
+ ]
+}
