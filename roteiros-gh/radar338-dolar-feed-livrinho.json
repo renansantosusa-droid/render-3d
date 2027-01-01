@@ -1,0 +1,21 @@
+{
+ "nome": "radar338-dolar-feed-livrinho",
+ "obs": "01/01/2027 leva 4: gancho dos campeoes (322, 308, 314) em takes novos e cores novas. Sem Etsy. Mudo, musica no agendamento. Dolar 5,70.",
+ "trechos": [
+  {
+   "arquivo": "IMG_3539_0.2_7.MOV",
+   "inicio": 0,
+   "duracao": 7
+  }
+ ],
+ "textos": [
+  {
+   "texto": "Em vez de rolar o feed hoje,\nfaça isso aí do Brasil 🇧🇷\n\n1 - Abra o ChatGPT e crie um\n*livrinho bíblico* para colorir.\n\n2 - Junte tudo em um *PDF*.\n\n3 - Venda em dólar por *US$ 3,99*.\n\n# Se vender 300 no mês: US$ 1.197\nSão cerca de *R$ 6.822* em vendas\n\n> Comenta *DÓLAR* que eu te mando como",
+   "estilo": "blocos",
+   "x": 0.07,
+   "y": 0.09,
+   "tamanho": 38,
+   "cor": "azul"
+  }
+ ]
+}
